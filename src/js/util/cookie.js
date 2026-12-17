@@ -1,11 +1,11 @@
 /**
- * Сохраняет значение cookie с префиксом `bvi_` на один день.
+ * Сохраняет значение cookie с префиксом `bvi_` на 30 дней.
  * @param {string} name - Имя cookie без префикса.
  * @param {string|number|boolean} [value=''] - Значение, преобразуемое в строку.
  * @returns {void}
  */
 const setCookie = function (name = '', value = '') {
-  const expires = new Date(Date.now() + 24 * 60 * 60 * 1000)
+  const expires = new Date(Date.now() + 30 * 24 * 60 * 60 * 1000)
 
   document.cookie = `bvi_${name}=${encodeURIComponent(value)};path=/;expires=${expires.toUTCString()};SameSite=Lax`
 }

@@ -10,7 +10,7 @@ body {
     &[data-bvi-lineheight='average']:not(.bvi-no-styles) {
       line-height: 2 !important;
 
-      *:not(.bvi-no-styles):not(.bvi-link) {
+      *:not(.bvi-no-styles, .bvi-no-styles *, .bvi-link) {
         line-height: 2 !important;
       }
     }
@@ -18,7 +18,7 @@ body {
     &[data-bvi-lineheight='big']:not(.bvi-no-styles) {
       line-height: 2.5 !important;
 
-      *:not(.bvi-no-styles):not(.bvi-link) {
+      *:not(.bvi-no-styles, .bvi-no-styles *, .bvi-link) {
         line-height: 2.5 !important;
       }
     }
@@ -30,7 +30,7 @@ body {
     &[data-bvi-letterspacing='average']:not(.bvi-no-styles) {
       letter-spacing: .125rem !important;
 
-      *:not(.bvi-no-styles):not(.bvi-link) {
+      *:not(.bvi-no-styles, .bvi-no-styles *, .bvi-link) {
         letter-spacing: .125rem !important;
       }
     }
@@ -38,7 +38,7 @@ body {
     &[data-bvi-letterspacing='big']:not(.bvi-no-styles) {
       letter-spacing: .25rem !important;
 
-      *:not(.bvi-no-styles):not(.bvi-link) {
+      *:not(.bvi-no-styles, .bvi-no-styles *, .bvi-link) {
         letter-spacing: .25rem !important;
       }
     }
@@ -46,7 +46,7 @@ body {
     &[data-bvi-fontfamily='arial']:not(.bvi-no-styles) {
       font-family: Arial, sans-serif !important;
 
-      *:not(i):not(span):not(.bvi-no-styles):not(.bvi-link) {
+      *:not(.bvi-no-styles, .bvi-no-styles *, .bvi-link, [class*="icon"], [class^="fa"], [class*=" fa-"], .bvi-images) {
         font-family: Arial, sans-serif !important;
       }
     }
@@ -54,7 +54,7 @@ body {
     &[data-bvi-fontfamily='times']:not(.bvi-no-styles) {
       font-family: "Times New roman", serif !important;
 
-      *:not(i):not(span):not(.bvi-no-styles):not(.bvi-link) {
+      *:not(.bvi-no-styles, .bvi-no-styles *, .bvi-link, [class*="icon"], [class^="fa"], [class*=" fa-"], .bvi-images) {
         font-family: "Times New roman", serif !important;
       }
     }

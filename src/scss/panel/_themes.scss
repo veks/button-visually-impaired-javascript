@@ -2,6 +2,11 @@
 /// @group panel
 
 @each $name in ("white", "black", "blue", "brown", "green") {
+  .bvi-panel[data-bvi-theme="#{$name}"] {
+    --bvi-site-bg: var(--bvi-theme-#{$name}-bg);
+    --bvi-site-color: var(--bvi-theme-#{$name}-color);
+  }
+
   html:has(.bvi-body[data-bvi-theme="#{$name}"]) {
     --bvi-site-bg: var(--bvi-theme-#{$name}-bg);
     --bvi-site-color: var(--bvi-theme-#{$name}-color);

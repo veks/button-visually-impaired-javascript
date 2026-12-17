@@ -1,6 +1,6 @@
 {
   "name": "bvi",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "description": "Button visually impaired - is a plugin that automatically changes the visually impaired version of your site. The panel on the site for the visually impaired allows the color scheme of the site, font sizes, the synthesizer reads aloud settings changes. Thanks to it, you can use the functions of the site that meet the needs of people with disabilities.",
   "license": "MIT",
   "type": "module",
@@ -76,22 +76,22 @@
     "url": "https://github.com/veks/button-visually-impaired-javascript/issues"
   },
   "devDependencies": {
-    "@babel/core": "^7.29.7",
-    "@babel/preset-env": "^7.29.7",
+    "@babel/core": "^7.29.20",
+    "@babel/preset-env": "^7.29.20",
     "@eslint/js": "^10.0.1",
-    "@playwright/test": "^1.63.0",
-    "@rollup/plugin-babel": "^7.1.0",
-    "@rollup/plugin-json": "^6.1.0",
-    "@rollup/plugin-node-resolve": "^16.0.3",
+    "@playwright/test": "^1.66.0",
+    "@rollup/plugin-babel": "^7.2.1",
+    "@rollup/plugin-json": "^6.2.0",
+    "@rollup/plugin-node-resolve": "^16.1.0",
     "clean-css-cli": "^5.6.3",
-    "eslint": "^10.11.0",
-    "globals": "^17.12.0",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.0",
     "nodemon": "^3.1.14",
-    "npm-check-updates": "^23.1.0",
+    "npm-check-updates": "^23.1.1",
     "npm-run-all": "^4.1.5",
-    "rollup": "^4.63.4",
-    "sass": "^1.104.1",
-    "terser": "^5.51.2"
+    "rollup": "^4.71.1",
+    "sass": "^2.1.0",
+    "terser": "^5.51.4"
   },
   "files": [
     "dist/css",

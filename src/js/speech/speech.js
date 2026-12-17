@@ -12,6 +12,8 @@ import {
   Manipulator,
   removeElement,
   SelectorEngine,
+  isGlobalDefined,
+  isNull,
   stringToBoolean,
   synth,
   unwrap,
@@ -87,7 +89,7 @@ class Speech {
   }
 
   /**
-   * Удаляет контролы речи и восстанавливает исходный текст.
+   * Снимает подсветку, разворачивает обёртку текста и удаляет кнопки озвучки.
    * @returns {void}
    */
   destroyControls () {
@@ -143,6 +145,7 @@ class Speech {
       return
     }
 
+    this._restoreHighlightedText(this._playback && this._playback.target)
     this._restoreAllHighlightedText()
     this._cancelSpeech()
     this._startPlayback(String(text), element, echo)
@@ -174,7 +177,7 @@ class Speech {
 
     this._playback = playback
 
-    chunks.forEach((chunk, index) => {
+    for (const [index, chunk] of chunks.entries()) {
       const utter = this._createUtterance(chunk.text)
 
       if (target) {
@@ -186,8 +189,9 @@ class Speech {
       } catch (error) {
         this._playback = null
         this._restoreAllHighlightedText()
+        return
       }
-    })
+    }
   }
 
   /**
@@ -410,12 +414,12 @@ class Speech {
    * @returns {boolean} `true`, если браузер — Firefox.
    */
   _needsCancelForPause () {
-    return typeof navigator !== 'undefined' && /firefox/i.test(navigator.userAgent)
+    return isGlobalDefined('navigator') && /firefox/i.test(navigator.userAgent)
   }
 
   /**
-   * Вычисляет позицию продолжения: ближайшая граница слова после последней произнесённой позиции,
-   * чтобы озвучка не начиналась с середины слова.
+   * Возвращает начало слова, на котором остановилась озвучка,
+   * чтобы продолжение не начиналось с середины этого слова.
    * @private
    * @returns {number} Индекс символа в полном тексте блока; `0`, если воспроизведения нет.
    */
@@ -424,20 +428,12 @@ class Speech {
       return 0
     }
 
-    const position = Number(this._playback.position) || 0
+    const position = Math.max(0, Number(this._playback.position) || 0)
     const text = this._playback.text
+    const before = text.slice(0, position)
+    const wordStart = before.search(/\S*$/)
 
-    if (position <= 0) {
-      return 0
-    }
-
-    const nextSpace = text.slice(position).search(/\s/)
-
-    if (nextSpace < 0) {
-      return position
-    }
-
-    return Math.min(position + nextSpace + 1, text.length)
+    return wordStart < 0 ? position : wordStart
   }
 
   /**
@@ -461,20 +457,17 @@ class Speech {
     while (value.length > 0) {
       const match = value.match(patternRegex)
 
-      if (!match) {
-        chunks.push({
-          start: startOffset + String(text).length - value.length,
-          text: value.slice(0, chunkLength),
-        })
-        value = value.slice(chunkLength)
-        continue
-      }
+      const raw = match ? match[0] : value.slice(0, chunkLength)
+      const lead = raw.length - raw.trimStart().length
+      const chunk = raw.trimStart()
 
-      chunks.push({
-        start: startOffset + String(text).length - value.length,
-        text: match[0],
-      })
-      value = value.substring(match[0].length)
+      if (chunk.trim()) {
+        chunks.push({
+          start: startOffset + String(text).length - value.length + lead,
+          text: chunk,
+        })
+      }
+      value = value.slice(raw.length)
     }
 
     return chunks
@@ -488,7 +481,7 @@ class Speech {
    * @returns {SpeechSynthesisUtterance} Реплика с громкостью, скоростью, тоном, языком и голосом.
    */
   _createUtterance (text) {
-    const utter = new SpeechSynthesisUtterance(text.trim())
+    const utter = new SpeechSynthesisUtterance(text.trimEnd())
     const voices = synth().getVoices()
     const selectedVoice = getCookie('speechVoice')
 
@@ -530,39 +523,37 @@ class Speech {
 
   /**
    * Оборачивает каждое слово блока в `span.bvi-speech-word` с границами в `data-bvi-start` и `data-bvi-end`,
-   * чтобы подсвечивать произносимое слово. Исходный HTML сохраняется для восстановления.
+   * чтобы подсвечивать произносимое слово, сохраняя остальные узлы блока.
    * @private
    * @param {HTMLElement} element - Блок с текстом.
    * @returns {HTMLElement} Тот же блок, готовый к подсветке.
    */
   _prepareHighlighting (element) {
-    if (!Manipulator.getData(element, 'originalHtml')) {
-      Manipulator.setData(element, 'originalHtml', element.innerHTML)
+    const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT)
+    const nodes = []
+    while (walker.nextNode()) {
+      nodes.push(walker.currentNode)
     }
-
-    const text = element.textContent
-    const fragment = document.createDocumentFragment()
-    const tokens = text.match(/\S+|\s+/g) || []
     let offset = 0
 
-    tokens.forEach(token => {
-      if (/^\s+$/.test(token)) {
-        fragment.appendChild(document.createTextNode(token))
-      } else {
-        const word = createElement('span')
-
-        word.className = 'bvi-speech-word'
-        Manipulator.setData(word, 'start', offset)
-        Manipulator.setData(word, 'end', offset + token.length)
-        word.textContent = token
-        fragment.appendChild(word)
-      }
-
-      offset += token.length
+    nodes.forEach(node => {
+      const fragment = document.createDocumentFragment()
+      const tokens = node.data.match(/\S+|\s+/g) || []
+      tokens.forEach(token => {
+        if (/^\s+$/.test(token)) {
+          fragment.appendChild(document.createTextNode(token))
+        } else {
+          const word = createElement('span')
+          word.className = 'bvi-speech-word'
+          Manipulator.setData(word, 'start', offset)
+          Manipulator.setData(word, 'end', offset + token.length)
+          word.textContent = token
+          fragment.appendChild(word)
+        }
+        offset += token.length
+      })
+      node.replaceWith(fragment)
     })
-
-    element.innerHTML = ''
-    element.appendChild(fragment)
     Manipulator.addClass(element, 'bvi-highlighting')
 
     return element
@@ -570,7 +561,7 @@ class Speech {
 
   /**
    * Подписывает реплику на события синтезатора: `onboundary` подсвечивает слово и запоминает позицию,
-   * `onend` последней реплики убирает подсветку. Если границы слов не приходят 700 мс (браузер не даёт их),
+   * `onend` последней реплики убирает подсветку. Если через 700 мс после `onstart` границы слов так и не пришли,
    * включается запасная подсветка блока целиком.
    * @private
    * @param {SpeechSynthesisUtterance} utter - Реплика фрагмента.
@@ -582,17 +573,24 @@ class Speech {
    */
   _addHighlighting (utter, element, offset = 0, isLast = false, playback = null) {
     let hasBoundary = false
-    const fallbackTimer = setTimeout(() => {
-      if (!hasBoundary) {
-        Manipulator.addClass(element, 'bvi-highlighting-fallback')
-      }
-    }, 700)
+    let fallbackTimer = null
 
     /**
      * Относится ли событие к воспроизведению, которое уже прервали или заменили новым.
      * @returns {boolean} `true`, если событие устарело и его нужно игнорировать.
      */
-    const isStale = () => playback !== null && this._playback !== playback
+    const isStale = () => !isNull(playback) && this._playback !== playback
+
+    utter.onstart = () => {
+      if (isStale()) {
+        return
+      }
+      fallbackTimer = setTimeout(() => {
+        if (!hasBoundary && !isStale()) {
+          Manipulator.addClass(element, 'bvi-highlighting-fallback')
+        }
+      }, 700)
+    }
 
     utter.onboundary = event => {
       if (isStale()) {
@@ -664,18 +662,18 @@ class Speech {
   }
 
   /**
-   * Снимает подсветку во всех блоках озвучки и возвращает им исходный HTML.
+   * Снимает подсветку со всех блоков `.bvi-highlighting`.
    * @private
    * @returns {void}
    */
   _restoreAllHighlightedText () {
-    SelectorEngine.all('.bvi-speech-text.bvi-highlighting').forEach(element => {
+    SelectorEngine.all('.bvi-highlighting').forEach(element => {
       this._restoreHighlightedText(element)
     })
   }
 
   /**
-   * Возвращает блоку исходный HTML и убирает классы подсветки.
+   * Убирает классы подсветки и заменяет каждый `span.bvi-speech-word` его текстовыми узлами, затем вызывает `normalize()`.
    * @private
    * @param {HTMLElement|null} element - Блок озвучки; `null` игнорируется.
    * @returns {void}
@@ -687,12 +685,10 @@ class Speech {
 
     Manipulator.removeClass(element, 'bvi-highlighting', 'bvi-highlighting-fallback')
 
-    const original = Manipulator.getData(element, 'originalHtml')
-
-    if (original) {
-      element.innerHTML = original
-      Manipulator.removeData(element, 'originalHtml')
-    }
+    SelectorEngine.all('.bvi-speech-word', element).forEach(word => {
+      word.replaceWith(...word.childNodes)
+    })
+    element.normalize()
   }
 
   /**

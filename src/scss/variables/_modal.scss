@@ -2,18 +2,18 @@
 /// @group variables
 
 $modal-z-index: 1050 !default;
-$modal-overlay-color: color-mix(in oklch, #000 50%, transparent) !default;
+$modal-overlay-color: rgba(0, 0, 0, .5) !default;
 $modal-transition-duration: 200ms !default;
 $modal-transition-easing: ease-in !default;
 $modal-max-width: 31.25rem !default;
 $modal-dialog-margin: 1.75rem !default;
 $modal-dialog-vertical-offset: 3.5rem !default;
-$modal-border-color: color-mix(in oklch, var(--bvi-site-color) 40%, transparent) !default;
+$modal-border-color: var(--bvi-site-color) !default;
 $modal-border-width: .0625rem !default;
 $modal-radius: 1rem !default;
 /// Тень окна.
-$modal-shadow: 0 1.5rem 3.5rem -.5rem color-mix(in oklch, #000 40%, transparent) !default;
-$modal-divider-color: color-mix(in oklch, var(--bvi-site-color) 30%, transparent) !default;
+$modal-shadow: 0 1.5rem 3.5rem -.5rem rgba(0, 0, 0, .4) !default;
+$modal-divider-color: var(--bvi-site-color) !default;
 $modal-header-footer-padding: 1rem 1.25rem !default;
 /// Промежуток в подвале.
 $modal-footer-gap: .5rem !default;

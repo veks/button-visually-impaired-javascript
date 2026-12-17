@@ -24,6 +24,6 @@ body {
     @include mixins.loop-theme('blue', variables.$theme-bg-blue, variables.$theme-color-blue);
     @include mixins.loop-theme('brown', variables.$theme-bg-brown, variables.$theme-color-brown);
     @include mixins.loop-theme('green', variables.$theme-bg-green, variables.$theme-color-green);
-    @include mixins.loop-size(40);
+    @include mixins.loop-size(39);
   }
 }

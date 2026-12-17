@@ -27,7 +27,7 @@ const getFilePath = url => {
   const safePath = path.normalize(pathname).replace(/^(\.\.[/\\])+/, '')
   const filePath = path.join(root, safePath)
 
-  if (!filePath.startsWith(root)) {
+  if (filePath !== root && !filePath.startsWith(root + path.sep)) {
     return null
   }
 
@@ -64,6 +64,6 @@ const server = http.createServer((request, response) => {
   })
 })
 
-server.listen(port, () => {
+server.listen(port, '127.0.0.1', () => {
   console.log(`Server started: http://localhost:${port}/test/`)
 })

@@ -4,9 +4,9 @@
 body {
   .bvi-body {
     &[data-bvi-images='true']:not(.bvi-no-styles) {
-      .bvi-background-image:not(.bvi-no-styles),
-      img.bvi-background-image:not(.bvi-no-styles),
-      img.bvi-img:not(.bvi-no-styles) {
+      .bvi-background-image:not(.bvi-no-styles, .bvi-no-styles *),
+      img.bvi-background-image:not(.bvi-no-styles, .bvi-no-styles *),
+      img.bvi-img:not(.bvi-no-styles, .bvi-no-styles *) {
         -webkit-filter: grayscale(0);
         filter: grayscale(0);
         visibility: visible;
@@ -18,15 +18,15 @@ body {
     }
 
     &[data-bvi-images='false']:not(.bvi-no-styles) {
-      img.bvi-img:not(.bvi-no-styles) {
+      img.bvi-img:not(.bvi-no-styles, .bvi-no-styles *) {
         display: none;
       }
 
-      .bvi-background-image:not(.bvi-no-styles) {
+      .bvi-background-image:not(.bvi-no-styles, .bvi-no-styles *) {
         background-image: none !important;
       }
 
-      .bvi-img-caption {
+      .bvi-img-caption:not(.bvi-no-styles *) {
         display: inline-block;
         max-width: 100%;
         margin: .25rem;
@@ -42,9 +42,9 @@ body {
     }
 
     &[data-bvi-images='grayscale']:not(.bvi-no-styles) {
-      .bvi-background-image:not(.bvi-no-styles),
-      img.bvi-background-image:not(.bvi-no-styles),
-      img.bvi-img:not(.bvi-no-styles) {
+      .bvi-background-image:not(.bvi-no-styles, .bvi-no-styles *),
+      img.bvi-background-image:not(.bvi-no-styles, .bvi-no-styles *),
+      img.bvi-img:not(.bvi-no-styles, .bvi-no-styles *) {
         -webkit-filter: grayscale(1);
         filter: grayscale(1);
         visibility: visible;

@@ -101,5 +101,10 @@
 @supports (color: color-mix(in oklch, #000, #fff)) {
   :root {
     --bvi-link-hover: color-mix(in oklch, var(--bvi-link-bg) 88%, var(--bvi-panel-accent));
+    --bvi-modal-overlay-color: color-mix(in oklch, #000 50%, transparent);
+    --bvi-modal-border-color: color-mix(in oklch, var(--bvi-site-color) 40%, transparent);
+    --bvi-modal-shadow: 0 1.5rem 3.5rem -.5rem color-mix(in oklch, #000 40%, transparent);
+    --bvi-modal-divider-color: color-mix(in oklch, var(--bvi-site-color) 30%, transparent);
+    --bvi-panel-shadow: 0 1.125rem 3rem -.375rem color-mix(in oklch, #676f7b 12%, transparent);
   }
 }

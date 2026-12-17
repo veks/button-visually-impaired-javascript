@@ -18,7 +18,7 @@
     text-shadow: none !important;
   }
 
-  &[data-bvi-theme='#{$name}'] *:not(.bvi-no-styles) {
+  &[data-bvi-theme='#{$name}'] *:not(.bvi-no-styles, .bvi-no-styles *) {
     background-color: var(--bvi-site-bg) !important;
     color: var(--bvi-site-color) !important;
     fill: var(--bvi-site-color) !important;
@@ -186,7 +186,10 @@
       background-color: var(--bvi-site-bg);
     }
 
-    & progress::-webkit-progress-value,
+    & progress::-webkit-progress-value {
+      background-color: var(--bvi-site-color);
+    }
+
     & progress::-moz-progress-bar {
       background-color: var(--bvi-site-color);
     }
@@ -201,7 +204,7 @@
       outline-offset: .125rem;
     }
 
-    .bvi-link:not(.bvi-no-styles) {
+    .bvi-link:not(.bvi-no-styles, .bvi-no-styles *) {
       color: var(--bvi-site-color) !important;
       background-color: transparent !important;
       outline: 0 !important;
@@ -245,7 +248,7 @@
       color: var(--bvi-site-bg) !important;
     }
 
-    & a:not(.bvi-no-styles) {
+    & a:not(.bvi-no-styles, .bvi-no-styles *) {
       color: var(--bvi-site-color) !important;
       background-color: transparent !important;
 
@@ -259,7 +262,7 @@
         background-color: var(--bvi-site-bg) !important;
       }
 
-      &:hover:not(.bvi-no-styles) {
+      &:hover:not(.bvi-no-styles, .bvi-no-styles *) {
         color: var(--bvi-site-bg) !important;
         background-color: var(--bvi-site-color) !important;
 
@@ -277,29 +280,14 @@
       }
     }
 
-    & button:not(.bvi-no-styles):not(.bvi-link),
-    & input[type="submit"]:not(.bvi-no-styles),
-    & input[type="button"]:not(.bvi-no-styles),
-    & button[type="submit"]:not(.bvi-no-styles):not(.bvi-link),
-    & button[type="button"]:not(.bvi-no-styles):not(.bvi-link) {
+    & :is(button, input[type="submit"], input[type="button"]):not(.bvi-no-styles, .bvi-no-styles *, .bvi-link) {
       color: var(--bvi-site-bg) !important;
       background-color: var(--bvi-site-color) !important;
     }
 
-    & button:hover:not(.bvi-link),
-    & input[type="button"]:hover:not(.bvi-no-styles),
-    & input[type="submit"]:hover:not(.bvi-no-styles),
-    & button[type="submit"]:hover:not(.bvi-no-styles):not(.bvi-link),
-    & button[type="button"]:hover:not(.bvi-no-styles):not(.bvi-link) {
-      &.active {
-        color: var(--bvi-site-bg) !important;
-        background-color: var(--bvi-site-color) !important;
-      }
-
-      &:hover {
-          color: var(--bvi-site-bg) !important;
-          background-color: var(--bvi-site-color) !important;
-      }
+    & :is(button, input[type="button"], input[type="submit"]):not(.bvi-no-styles, .bvi-no-styles *, .bvi-link):is(:hover, .active) {
+      color: var(--bvi-site-bg) !important;
+      background-color: var(--bvi-site-color) !important;
     }
   }
 }

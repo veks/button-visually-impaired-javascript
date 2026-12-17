@@ -12,6 +12,11 @@ import {
   Manipulator,
   removeElement,
   SelectorEngine,
+  isFiniteNumber,
+  isFunction,
+  isGlobalDefined,
+  isNull,
+  isUndefined,
   stringToBoolean,
   unwrap,
   wrapInner,
@@ -32,7 +37,7 @@ import {
  * Параметры инициализации плагина.
  * @typedef {Object} BviOptions
  * @property {string} [target='.bvi-open'] - Селектор элементов открытия режима.
- * @property {number} [fontSize=16] - Базовый размер шрифта.
+ * @property {number} [fontSize=16] - Начальный размер шрифта, от 1 до 39.
  * @property {'white'|'black'|'blue'|'brown'|'green'} [theme='white'] - Цветовая тема.
  * @property {boolean|'grayscale'} [images='grayscale'] - Режим показа изображений.
  * @property {'normal'|'average'|'big'} [letterSpacing='normal'] - Межбуквенный интервал.
@@ -40,9 +45,10 @@ import {
  * @property {boolean} [speech=true] - Использовать синтез речи.
  * @property {string} [speechVoice=''] - Идентификатор голоса.
  * @property {'arial'|'times'} [fontFamily='arial'] - Семейство шрифта.
- * @property {boolean} [builtElements=false] - Стилизовать встроенные элементы.
+ * @property {boolean} [builtElements=false] - Показывать встроенные элементы. `false` скрывает iframe, video и остальные медиа.
  * @property {boolean} [panelFixed=true] - Закреплять панель при прокрутке.
  * @property {boolean} [panelHide=false] - Скрывать панель при запуске.
+ * @property {boolean} [panelMenuOpen=false] - Сразу показать группы настроек и скрыть кнопку «Меню». В cookie не сохраняется.
  * @property {boolean} [reload=false] - Перезагружать страницу при отключении.
  * @property {'ru-RU'|'en-US'|'es-ES'|'de-DE'|'fr-FR'|'pt-BR'|'it-IT'|'tr-TR'|'pl-PL'|'zh-CN'|'ja-JP'} [lang='ru-RU'] - Язык интерфейса.
  * @property {boolean} [copyright=true] - Показывать ссылку на проект.
@@ -53,6 +59,13 @@ import {
  * @type {Record<string, number>}
  */
 const ARROW_STEPS = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }
+
+/**
+ * Параметры сайта, а не выбора посетителя. Их не пишут в cookie: иначе новая опция
+ * выглядит как неполный набор настроек и выключает уже включённый режим.
+ * @type {Set<string>}
+ */
+const SITE_OPTIONS = new Set(['panelMenuOpen'])
 
 /**
  * Управляет режимом сайта для слабовидящих: панелью, настройками, DOM и синтезом речи.
@@ -99,6 +112,8 @@ class Bvi {
       return
     }
 
+    this._eachStoredSetting(key => setCookie(key, getCookie(key)))
+    setCookie('panelActive', true)
     this._set()
     this._renderPanel()
     this._addPanelListeners()
@@ -174,7 +189,7 @@ class Bvi {
   _observePanelSize () {
     const panel = SelectorEngine.one('.bvi-panel')
 
-    if (!panel || typeof ResizeObserver === 'undefined') {
+    if (!panel || !isGlobalDefined('ResizeObserver')) {
       return
     }
 
@@ -242,11 +257,13 @@ class Bvi {
 
       const config = /** @type {Record<string, string|number|boolean>} */ (this._config)
 
-      getObject(config, key => {
+      this._eachStoredSetting(key => {
         this._setSetting(key, config[key])
       })
 
       this._setActiveControls()
+      this._speech.mount()
+      this._speech.startStatusTimer()
     })
   }
 
@@ -282,7 +299,7 @@ class Bvi {
 
     const synth = window.speechSynthesis
 
-    if (typeof synth.addEventListener === 'function') {
+    if (isFunction(synth.addEventListener)) {
       this._panelListeners.on(synth, 'voiceschanged', this._onVoicesChanged)
     } else {
       synth.onvoiceschanged = this._onVoicesChanged
@@ -437,7 +454,7 @@ class Bvi {
   }
 
   /**
-   * Раскрывает или сворачивает группы настроек на узких экранах.
+   * Раскрывает или сворачивает группы настроек по кнопке «Меню». При `panelMenuOpen` эта кнопка скрыта.
    * @private
    * @param {HTMLElement} toggle - Кнопка меню.
    * @returns {void}
@@ -463,7 +480,11 @@ class Bvi {
   _bindModalOverlay () {
     const modal = SelectorEngine.one('.bvi-modal')
 
-    this._onClick(modal, (element, event) => {
+    if (!modal) {
+      return
+    }
+
+    this._panelListeners.on(modal, 'click', event => {
       if (event.target === modal) {
         this._hideModal()
       }
@@ -479,7 +500,8 @@ class Bvi {
    * @returns {void}
    */
   _changeFontSize (delta, activeElement, speechKey) {
-    const size = parseFloat(getCookie('fontSize') || '') + delta
+    const current = parseFloat(getCookie('fontSize') || '')
+    const size = (isFiniteNumber(current) ? current : this._config.fontSize) + delta
 
     if (size <= 0 || size >= 40) {
       return
@@ -577,8 +599,9 @@ class Bvi {
 
     const panelHidden = stringToBoolean(getCookie('panelHide'))
 
-    insert(bviBody, 'beforebegin', getPanelTemplate(this._i18n, panelHidden, this._config.copyright))
+    insert(bviBody, 'beforebegin', getPanelTemplate(this._i18n, panelHidden, this._config.copyright, this._config.panelMenuOpen))
     insert(bviBody, 'afterbegin', getPanelShowLinkTemplate(this._i18n, panelHidden))
+    this._setAttrDataBviBody('theme', getCookie('theme'))
     this._handlePanelScroll()
   }
 
@@ -594,7 +617,7 @@ class Bvi {
       return
     }
 
-    const scrollTop = window.pageYOffset !== undefined
+    const scrollTop = !isUndefined(window.pageYOffset)
       ? window.pageYOffset
       : (document.documentElement || document.body.parentNode || document.body).scrollTop
 
@@ -661,7 +684,7 @@ class Bvi {
       wrapInner(document.body, 'div', 'bvi-body')
     }
 
-    getObject(this._config, key => this._setAttrDataBviBody(key, getCookie(key)))
+    this._eachStoredSetting(key => this._setAttrDataBviBody(key, getCookie(key)))
     getArray(this._elements, element => {
       Manipulator.setStyle(element, 'display', 'none')
     })
@@ -729,61 +752,93 @@ class Bvi {
    * @returns {void}
    */
   _remove () {
+    const reload = Boolean(SelectorEngine.one('.bvi-body')) && stringToBoolean(getCookie('reload'))
     this._teardown()
-    this._speech.speak(this._i18n.voice('panelOff'))
+    if (!reload) {
+      this._speech.speak(this._i18n.voice('panelOff'))
+    }
+    this._eachStoredSetting(key => removeCookie(key))
+    removeCookie('panelActive')
 
-    if (stringToBoolean(getCookie('reload'))) {
+    if (reload) {
       document.location.reload()
     }
-
-    getObject(this._config, key => removeCookie(key))
-    removeCookie('panelActive')
   }
 
   /**
-   * Маркирует изображения для применения специальных стилей.
+   * Помечает изображения классами стилей и подписями, пропускает `.bvi-no-styles`
+   * и повторяет обработку для узлов, добавленных в `.bvi-body` позже.
    * @private
    * @returns {void}
    */
   _images () {
-    SelectorEngine.all('img').forEach(element => {
-      if (!Manipulator.hasClass(element, 'bvi-no-style')) {
-        Manipulator.addClass(element, 'bvi-img')
-      }
+    const body = SelectorEngine.one('.bvi-body')
+
+    if (!body) {
+      return
+    }
+
+    this._processImages(body)
+    const observer = new MutationObserver(records => {
+      records.forEach(record => {
+        record.addedNodes.forEach(node => {
+          if (node.nodeType === Node.ELEMENT_NODE && node.isConnected) {
+            this._processImages(/** @type {Element} */ (node))
+          }
+        })
+      })
     })
+    observer.observe(body, { childList: true, subtree: true })
+    this._panelListeners.add(() => observer.disconnect())
+  }
 
-    this._renderImageCaptions()
+  /**
+   * Помечает изображения и фоны внутри элемента. Сам элемент и потомки `.bvi-no-styles` пропускаются.
+   * @private
+   * @param {Element} root - Корень обхода: `.bvi-body` или добавленный узел.
+   * @returns {void}
+   */
+  _processImages (root) {
+    const elements = [root, ...root.querySelectorAll('*')]
 
-    SelectorEngine.all('.bvi-body *').forEach(element => {
+    elements.forEach(element => {
+      if (element.closest('.bvi-no-styles')) {
+        return
+      }
+
+      if (element.tagName === 'IMG' && !element.classList.contains('bvi-img')) {
+        Manipulator.addClass(element, 'bvi-img')
+        this._renderImageCaption(element)
+      }
+
       const style = getComputedStyle(element)
-      const hasBackgroundImage = style.backgroundImage !== 'none' && style.background !== 'none'
+      const hasBackgroundImage = style.backgroundImage !== 'none'
 
-      if (hasBackgroundImage && !Manipulator.hasClass(element, 'bvi-no-style')) {
+      if (hasBackgroundImage) {
         Manipulator.addClass(element, 'bvi-background-image')
       }
     })
   }
 
   /**
-   * Добавляет подписи к содержательным изображениям. Декоративные (`alt=""`) остаются без подписи.
+   * Добавляет подпись после изображения или его `<picture>`. Декоративное изображение (`alt=""`) остаётся без подписи.
    * @private
+   * @param {Element} image - Элемент `img`.
    * @returns {void}
    */
-  _renderImageCaptions () {
-    SelectorEngine.all('.bvi-body img.bvi-img').forEach(image => {
-      const alt = Manipulator.getAttr(image, 'alt')
+  _renderImageCaption (image) {
+    const alt = Manipulator.getAttr(image, 'alt')
 
-      if (alt !== null && !alt.trim()) {
-        return
-      }
+    if (!isNull(alt) && !alt.trim()) {
+      return
+    }
 
-      const caption = createElement('span', 'bvi-img-caption')
+    const caption = createElement('span', 'bvi-img-caption')
 
-      Manipulator.setData(caption, 'caption', alt === null
-        ? this._i18n.text('imageWithoutDescription')
-        : `${this._i18n.text('imageCaption')}: ${alt.trim()}`)
-      insert(image, 'afterend', caption)
-    })
+    Manipulator.setData(caption, 'caption', isNull(alt)
+      ? this._i18n.text('imageWithoutDescription')
+      : `${this._i18n.text('imageCaption')}: ${alt.trim()}`)
+    insert(image.closest('picture') || image, 'afterend', caption)
   }
 
   /**
@@ -869,7 +924,7 @@ class Bvi {
     const step = ARROW_STEPS[event.key]
     const edge = event.key === 'Home' || event.key === 'End'
 
-    if ((step === undefined && !edge) || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) {
+    if ((isUndefined(step) && !edge) || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) {
       return
     }
 
@@ -894,7 +949,7 @@ class Bvi {
 
     let target = event.key === 'Home' ? 0 : buttons.length - 1
 
-    if (step !== undefined) {
+    if (!isUndefined(step)) {
       target = (index + step + buttons.length) % buttons.length
     }
 
@@ -1002,14 +1057,28 @@ class Bvi {
   }
 
   /**
-   * Сохраняет исходные значения конфигурации.
+   * Перебирает настройки, которые сохраняются в cookie.
+   * @private
+   * @param {(key: string) => void} callback - Функция для каждого сохраняемого параметра.
+   * @returns {void}
+   */
+  _eachStoredSetting (callback) {
+    getObject(this._config, key => {
+      if (!SITE_OPTIONS.has(key)) {
+        callback(key)
+      }
+    })
+  }
+
+  /**
+   * Записывает в cookie значения конфигурации. Параметры из `SITE_OPTIONS` не записывает.
    * @private
    * @returns {void}
    */
   _saveDefaultSettings () {
     const config = /** @type {Record<string, string|number|boolean>} */ (this._config)
 
-    getObject(config, key => setCookie(key, config[key]))
+    this._eachStoredSetting(key => setCookie(key, config[key]))
   }
 
   /**
@@ -1018,8 +1087,8 @@ class Bvi {
    * @returns {void}
    */
   _disablePanelIfSettingsAreMissing () {
-    getObject(this._config, key => {
-      if (typeof getCookie(key) === 'undefined') {
+    this._eachStoredSetting(key => {
+      if (isUndefined(getCookie(key))) {
         removeCookie('panelActive')
       }
     })
@@ -1047,7 +1116,7 @@ class Bvi {
   }
 
   /**
-   * Устанавливает атрибут `data-bvi-*` на контейнере режима.
+   * Устанавливает атрибут `data-bvi-*` на `.bvi-body`. Для темы то же значение копируется на `.bvi-panel`.
    * @private
    * @param {string} [name=''] - Имя настройки.
    * @param {string|number|boolean} [value=''] - Значение настройки.
@@ -1058,6 +1127,14 @@ class Bvi {
 
     if (bviBody) {
       Manipulator.setData(bviBody, name, value)
+    }
+
+    if (name === 'theme') {
+      const panel = SelectorEngine.one('.bvi-panel')
+
+      if (panel) {
+        Manipulator.setData(panel, name, value)
+      }
     }
   }
 

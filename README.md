@@ -12,31 +12,33 @@ every change and any text you mark.
 * Disable embedded elements (videos, maps, etc.);
 * Speech synthesizer: reads aloud the changes and any text in a `.bvi-speech` block, highlights the words and lets you choose a voice;
 * Interface and speech in 11 languages;
-* Works on any screen: on phones and tablets the panel collapses into a menu;
+* Works on any screen: on phones and tablets the panel collapses into a menu (`panelMenuOpen: true` shows the controls immediately);
 * Accessible: keyboard navigation, a visible focus ring, controls of at least 44×44 px, markup for screen readers;
-* Settings are remembered for a day (cookies);
+* Settings are remembered for 30 days after the last visit (cookies);
 * No dependencies; ES modules, CommonJS and `<script>`, TypeScript types, easy to use with React, Vue and Next.js (`destroy()`, SSR-safe import);
 * Modern browsers: Chrome, Edge, Opera, Firefox, Safari (Internet Explorer is not supported).
 
+When the mode is enabled or disabled, the plugin moves the page content into or out of its styling container. This can reload embedded iframes and interrupt playing media.
+
 ### Demo
 
-view demo version [here](https://bvi.isvek.ru/demo/).
+[Try the live demo](https://bvi.isvek.ru/demo/).
 
 The test pages with ready-made scenarios and every kind of form control are on GitHub Pages:
 [English](https://veks.github.io/button-visually-impaired-javascript/test/en.html) and
 [Русский](https://veks.github.io/button-visually-impaired-javascript/test/).
 
-### NPM
+### npm
 
 ```
-$ npm install bvi
+npm install bvi
 ```
 
 ``` javascript
 import Bvi from "bvi"
 import "bvi/style" // styles (bvi/dist/css/bvi.min.css)
 
-new Bvi({ target: ".bvi-open" })
+new Bvi({ target: ".bvi-open", lang: "en-US" })
 ```
 
 The package ships ES modules (`import`), CommonJS (`require`) and TypeScript types. `import * as isvek from "bvi"` and
@@ -125,7 +127,7 @@ import "bvi/style"
 
 export default {
   mounted() {
-    this.bvi = new Bvi({ target: ".bvi-open" })
+    this.bvi = new Bvi({ target: ".bvi-open", lang: "en-US" })
   },
   beforeDestroy() {
     this.bvi.destroy()
@@ -171,102 +173,82 @@ its color for every scheme.
 
 ### Browser Usage
 
-Download the [latest package](https://github.com/veks/button-visually-impaired-javascript/archive/master.zip). unpack
-and inspect the contents. You need to copy the `bvi.min.js` and `bvi.min.css` or their minified variations to your app `dist`
-folders as follows. Link the required CSS in your document `<head>` tag
+Download the [project archive](https://github.com/veks/button-visually-impaired-javascript/archive/master.zip) and copy `dist/css/bvi.min.css` and `dist/js/bvi.min.js` to your site. Adjust the paths below to match their location.
+
+Place the stylesheet in `<head>`. Add the button to the page and load both scripts just before `</body>`.
 
 ```html
-
-<link href="dist/css/bvi.min.css" rel="stylesheet">
+<link rel="stylesheet" href="dist/css/bvi.min.css">
 ```
 
-Link the required JS in your document at the end of the pages, right before the closing `</body>` tag
-
 ```html
+<button type="button" class="bvi-open">Accessibility settings</button>
 
 <script src="dist/js/bvi.min.js"></script>
-```
-
-Run function with default settings
-
-```html
-
 <script>
-  new isvek.Bvi();
+  const bvi = new isvek.Bvi({ lang: "en-US" })
 </script>
 ```
 
-Run function with your settings
+The default selector is `.bvi-open`. Create one instance after the buttons are in the DOM. To show the controls immediately below `78rem`, replace the initialization line above with the following code.
 
-```html
-
-<script>
-  new isvek.Bvi({
-    target: '.className',
-    fontSize: 24,
-    theme: 'black'
-    //...etc
-  });
-</script>
+```js
+const bvi = new isvek.Bvi({
+  lang: "en-US",
+  panelMenuOpen: true,
+  fontSize: 20,
+  theme: "black"
+})
 ```
 
-### Html class
+### HTML classes
 
-Arbitrary links
-
-```html
-<a href="#" class="className">version for visually impaired</a>
-```
-
-Speech synthesis
+Wrap the text to read aloud in `.bvi-speech`. Playback controls appear when speech is enabled and the browser supports speech synthesis.
 
 ```html
-
 <div class="bvi-speech">
-  Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's
-  standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a
-  type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining
-  essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum
-  passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum.
+  <p>The library is open Monday through Friday from 9 am to 6 pm.</p>
 </div>
 ```
 
-Hide element
+Use `.bvi-hide` to hide content while the mode is active. To show a message only in this mode, hide it initially with CSS and add `.bvi-show`.
 
 ```html
-
-<div class="bvi-hide">The text will be hidden when the plugin is enabled.</div>
+<p class="bvi-hide">Standard view</p>
+<p class="bvi-show" style="display: none">Accessibility mode is on.</p>
 ```
 
-Show element
+Use `.bvi-no-styles` to keep the original colors of an image and skip automatic captions.
 
 ```html
-
-<div class="bvi-show">The text will be shown when the plugin is enabled.</div>
+<div class="bvi-no-styles">
+  <img src="chart.png" alt="Sales grew by 12% in May">
+</div>
 ```
 
-Disable styles div block
+### Integration notes
 
-```html
-
-<div class="bvi-no-styles">Plugin styles will not be applied in this block.</div>
-```
+* Some form controls inside `.bvi-no-styles`, including nested checkboxes, can still be styled by the active theme.
+* BVI processes new `<img>` elements added to `.bvi-body`. Set background images before inserting an element. Changing only its background later may leave the image visible even with `images: false`.
+* Reset restores the options passed to the constructor. With `speech: false`, reset turns speech off. The available voices depend on the browser and operating system.
 
 ### Settings
 
 Option | Type | Default value| Value options | Description
 ------ | ---- | ------- | -------------- | -----------
-target | string |  '.bvi-open' | '.className' | Plugin initialization class |
+target | string | '.bvi-open' | CSS selector | Buttons that activate accessibility mode. |
 fontSize | number |  16 | 1-39 | Font size  |
 theme | string |  'white' |  (`white`&#124;`black`&#124;`blue`&#124;`brown`&#124;`green`) | Color spectrum |
-images |(string&#124;boolean) | 'grayscale' |  (`true`&#124;`false`&#124;`grayscale`) | Adapting images |
+images | (string&#124;boolean) | 'grayscale' |  (`true`&#124;`false`&#124;`grayscale`) | Adapting images |
 letterSpacing | string | 'normal' | (`normal`&#124;`average`&#124;`big`) | Letter spacing |
 lineHeight | string | 'normal' | (`normal`&#124;`average`&#124;`big`) | Line spacing |
 speech | boolean | true | (`true`&#124;`false`) | Speech synthesis |
+speechVoice | string | `''` | `voiceURI` or voice name | An empty string selects a voice automatically based on `lang`. |
 fontFamily | string | 'arial' |  (`arial`&#124;`times`) | Fonts |
-builtElements | boolean | false | (`true`&#124;`false`) | Inline elements are a component of an HTML element that allows you to embed documents, videos, maps, and interactive media into a page.|
+builtElements | boolean | false | `true`&#124;`false` | Set to `true` to keep embedded content such as videos and maps visible. |
 panelFixed | boolean | true | (`true`&#124;`false`) | Fixing the panel for the visually impaired at the top of the page. |
 panelHide | boolean | false | (`true`&#124;`false`) | Hides the panel for the visually impaired and shows the panel icon. |
+panelMenuOpen | boolean | false | (`true`&#124;`false`) | Shows the settings controls immediately and hides the Menu button. `false` collapses them behind Menu on a narrow screen. |
 reload | boolean | false | (`true`&#124;`false`) | Enable / Disable page reload when switching to the regular version of the site. |
 lang | string | 'ru-RU' | (`ru-RU`&#124;`en-US`&#124;`es-ES`&#124;`de-DE`&#124;`fr-FR`&#124;`pt-BR`&#124;`it-IT`&#124;`tr-TR`&#124;`pl-PL`&#124;`zh-CN`&#124;`ja-JP`) | Interface and speech language: Russian, English, Spanish, German, French, Brazilian Portuguese, Italian, Turkish, Polish, Simplified Chinese, Japanese. |
 copyright | boolean | true | (`true`&#124;`false`) | Shows the link to bvi.isvek.ru in the settings window. Set `false` to hide it. |
@@ -279,11 +261,27 @@ Method | Description
 
 ### Keyboard
 
-* `Tab` / `Shift+Tab` — move between the controls (all of them are native `<button>` elements).
+* `Tab` / `Shift+Tab` — move between controls, including the voice selector.
 * `←` `→` `↑` `↓` — move between the buttons of the panel, of the settings window or of the speech controls (wraps around). `Home` / `End` — first / last button.
 * `Space` / `Enter` — press the button. `Esc` — close the settings window (focus returns to the button that opened it).
 
 ### Changelog
+
+#### 2.1.0
+
+**Added**
+
+* Option `panelMenuOpen` (default `false`). `true` shows the font size, colors and the other controls immediately and hides the Menu button, including on a narrow screen. `false` keeps those controls behind the Menu button below `$breakpoint-desktop`. The option comes from the site configuration and is not stored in a cookie.
+
+**Fixed**
+
+* The link to bvi.isvek.ru in the settings window opens. The window closes only when the backdrop itself is clicked.
+* A `<figure>` that holds an image, quote or table stays visible. A figure whose direct child is `iframe`, `video`, `audio`, `embed` or `object` is hidden with the other embedded elements.
+* Images marked with `bvi-no-styles` or nested inside a marked block skip image processing and captions.
+* The font-size control scales headings, including a heading that is a direct child of the page. A missing `fontSize` cookie no longer produces `NaN`.
+* Reset restores the speech buttons when speech is enabled in the site configuration. After a pause, reading continues from the current word. Highlighting a spoken word no longer rebuilds the block's DOM.
+* Unknown option values (`theme: 'whitesmoke'`, `target: ''`) throw `TypeError`. Captions are inserted after `<picture>`. Images that appear later are processed. Decorative images (`alt=""`) get no caption.
+* The panel follows the page color scheme. `progress` bars receive the scheme color. Saved settings last 30 days from the last visit.
 
 #### 2.0.0
 

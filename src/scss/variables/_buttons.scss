@@ -11,7 +11,7 @@ $link-color: panel.$panel-color !default;
 $link-bg: var(--bvi-site-bg) !default;
 /// Цвет фона кнопок при наведении.
 /// @type Color
-$link-hover: color-mix(in oklch, $link-bg 88%, panel.$panel-accent) !default;
+$link-hover: var(--bvi-site-bg) !default;
 /// Цвет рамки кнопок.
 /// @type Color
 $link-border-color: panel.$panel-accent !default;

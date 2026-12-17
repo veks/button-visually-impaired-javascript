@@ -18,18 +18,19 @@ body {
         padding: .7rem;
       }
 
-      .bvi-highlighting {
-        &.bvi-highlighting-fallback {
-          outline: .125rem solid currentColor;
-          outline-offset: .125rem;
-        }
+    }
 
-        .bvi-speech-word-active {
-          font-weight: bold;
-          outline: .125rem solid currentColor;
-          outline-offset: .125rem;
-          text-decoration: underline;
-        }
+    .bvi-highlighting {
+      &.bvi-highlighting-fallback {
+        outline: .125rem solid currentColor;
+        outline-offset: .125rem;
+      }
+
+      .bvi-speech-word-active {
+        font-weight: bold;
+        outline: .125rem solid currentColor;
+        outline-offset: .125rem;
+        text-decoration: underline;
       }
     }
   }

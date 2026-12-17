@@ -35,6 +35,8 @@ export interface BviOptions {
   panelFixed?: boolean
   /** Скрывать панель. */
   panelHide?: boolean
+  /** На узком экране сразу раскрывать меню настроек, а не прятать его за кнопкой «Меню». */
+  panelMenuOpen?: boolean
   /** Перезагружать страницу при выключении версии для слабовидящих. */
   reload?: boolean
   /** Язык панели и голосовых сообщений. */
@@ -81,5 +83,7 @@ export class Speech {
 
 export default Bvi
 
-/** Глобальная переменная при подключении через `<script src="bvi.min.js">`: `isvek.Bvi`. */
-export as namespace isvek
+/** Глобальная переменная при подключении через `<script src="bvi.min.js">`. */
+declare global {
+  const isvek: { Bvi: typeof Bvi, Speech: typeof Speech }
+}

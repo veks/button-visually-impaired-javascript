@@ -1,4 +1,5 @@
 import { SelectorEngine } from './selector-engine'
+import { isObjectLike, isString, isUndefined } from './types'
 
 /**
  * Проверяет, является ли значение DOM-элементом.
@@ -6,11 +7,11 @@ import { SelectorEngine } from './selector-engine'
  * @returns {boolean} Является ли значение DOM-элементом.
  */
 const isElement = object => {
-  if (!object || typeof object !== 'object') {
+  if (!isObjectLike(object) || isUndefined(object.nodeType)) {
     return false
   }
 
-  return typeof object.nodeType !== 'undefined'
+  return true
 }
 
 /**
@@ -24,7 +25,7 @@ const getElement = (object, root = document) => {
     return /** @type {Element} */ (object)
   }
 
-  return typeof object === 'string' && object.length > 0 ? SelectorEngine.one(object, root) : null
+  return isString(object) && object.length > 0 ? SelectorEngine.one(object, root) : null
 }
 
 /**
@@ -51,7 +52,7 @@ const createElement = (tag, className = '') => {
  * @returns {void}
  */
 const insert = (target, position, content) => {
-  if (typeof content === 'string') {
+  if (isString(content)) {
     target.insertAdjacentHTML(position, content)
   } else {
     target.insertAdjacentElement(position, content)
@@ -77,7 +78,7 @@ const removeElement = element => {
  * @returns {void}
  */
 const wrapInner = (parent, wrapper, className) => {
-  if (typeof wrapper === 'string') {
+  if (isString(wrapper)) {
     wrapper = createElement(wrapper)
   }
 

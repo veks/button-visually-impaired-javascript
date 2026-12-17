@@ -1,4 +1,5 @@
 import { isElement } from './dom'
+import { isNull, isUndefined } from './types'
 
 /**
  * Определяет нормализованный тип JavaScript-значения.
@@ -6,7 +7,7 @@ import { isElement } from './dom'
  * @returns {string} Имя типа в нижнем регистре.
  */
 const toType = obj => {
-  if (obj === null || obj === undefined) {
+  if (isNull(obj) || isUndefined(obj)) {
     return `${obj}`
   }
 
@@ -29,7 +30,7 @@ const checkConfig = (config, configTypes, configOptions) => {
     const value = config[key]
     const valueType = value && isElement(value) ? 'element' : toType(value)
 
-    if (!new RegExp(expectedTypes).test(valueType)) {
+    if (!new RegExp(`^(?:${expectedTypes})$`).test(valueType)) {
       throw new TypeError(
         `Bvi console: Опция "${key}" предоставленный тип "${valueType}", ожидаемый тип "${expectedTypes}".`,
       )
@@ -40,7 +41,7 @@ const checkConfig = (config, configTypes, configOptions) => {
     const expectedOptions = configOptions[key]
     const value = config[key]
 
-    if (!new RegExp(expectedOptions).test(value)) {
+    if (expectedOptions && !new RegExp(`^(?:${expectedOptions})$`).test(String(value))) {
       throw new TypeError(
         `Bvi console: Опция "${key}" параметр "${value}", ожидаемый параметр "${expectedOptions}".`,
       )

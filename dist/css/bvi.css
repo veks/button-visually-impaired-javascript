@@ -1,5 +1,5 @@
 /*!
- * Button visually impaired v2.0.0 (https://bvi.isvek.ru/)
+ * Button visually impaired v2.1.0 (https://bvi.isvek.ru/)
  * Copyright 2014-2026 <bvi@isvek.ru>
  * Licensed under MIT (https://github.com/veks/button-visually-impaired-javascript/blob/master/LICENSE.md)
  */
@@ -26,7 +26,7 @@ html body .bvi-panel {
   line-height: normal;
   border: 0;
   background-color: var(--bvi-panel-bg, var(--bvi-site-bg));
-  box-shadow: var(--bvi-panel-shadow, 0 1.125rem 3rem -0.375rem color-mix(in oklch, #676f7b 12%, transparent));
+  box-shadow: var(--bvi-panel-shadow, 0 1.125rem 3rem -0.375rem rgba(103, 111, 123, 0.12));
   z-index: var(--bvi-panel-z-index, 999999) !important;
   max-width: 100%;
   overflow-wrap: anywhere;
@@ -134,7 +134,7 @@ html body .bvi-panel .bvi-link::after {
   content: "";
 }
 html body .bvi-panel .bvi-link:hover, html body .bvi-panel .bvi-link:focus {
-  background-color: var(--bvi-link-hover, color-mix(in oklch, var(--bvi-site-bg) 88%, var(--bvi-site-color))) !important;
+  background-color: var(--bvi-link-hover, var(--bvi-site-bg)) !important;
   transition: var(--bvi-link-transition, background-color 0.15s ease-in-out);
 }
 html body .bvi-panel .bvi-link:focus-visible {
@@ -291,7 +291,7 @@ html body .bvi-panel .bvi-select {
   transition: var(--bvi-link-transition, background-color 0.15s ease-in-out);
 }
 html body .bvi-panel .bvi-select:hover {
-  background-color: var(--bvi-link-hover, color-mix(in oklch, var(--bvi-site-bg) 88%, var(--bvi-site-color))) !important;
+  background-color: var(--bvi-link-hover, var(--bvi-site-bg)) !important;
 }
 html body .bvi-panel .bvi-select:focus-visible {
   outline: var(--bvi-link-focus-width, 0.1875rem) solid var(--bvi-panel-color, var(--bvi-site-color)) !important;
@@ -335,6 +335,19 @@ html body .bvi-panel.bvi-menu-open > .bvi-menu > .bvi-blocks {
 }
 html body .bvi-panel.bvi-menu-open > .bvi-menu-toggle {
   margin-bottom: var(--bvi-panel-blocks-mobile-gap, 0.25rem);
+}
+html body .bvi-panel.bvi-menu-expanded .bvi-menu-toggle {
+  display: none;
+}
+html body .bvi-panel.bvi-menu-expanded .bvi-menu {
+  display: contents;
+}
+html body .bvi-panel.bvi-menu-expanded .bvi-menu > .bvi-blocks {
+  min-height: auto;
+  padding: 0;
+  overflow: visible;
+  visibility: visible;
+  opacity: 1;
 }
 @media (prefers-reduced-motion: reduce) {
   html body .bvi-panel .bvi-menu,
@@ -396,7 +409,7 @@ html body .bvi-panel .bvi-modal {
   z-index: var(--bvi-modal-z-index, 1050);
   outline: 0;
   opacity: 0;
-  background: var(--bvi-modal-overlay-color, color-mix(in oklch, #000 50%, transparent));
+  background: var(--bvi-modal-overlay-color, rgba(0, 0, 0, 0.5));
   transition: opacity var(--bvi-modal-transition-duration, 200ms) var(--bvi-modal-transition-easing, ease-in);
 }
 html body .bvi-panel .bvi-modal.show {
@@ -424,9 +437,9 @@ html body .bvi-panel .bvi-modal .bvi-modal-content {
   pointer-events: auto;
   background-color: var(--bvi-panel-contrast-color, var(--bvi-site-bg));
   background-clip: padding-box;
-  border: var(--bvi-modal-border-width, 0.0625rem) solid var(--bvi-modal-border-color, color-mix(in oklch, var(--bvi-site-color) 40%, transparent));
+  border: var(--bvi-modal-border-width, 0.0625rem) solid var(--bvi-modal-border-color, var(--bvi-site-color));
   border-radius: var(--bvi-modal-radius, 1rem);
-  box-shadow: var(--bvi-modal-shadow, 0 1.5rem 3.5rem -0.5rem color-mix(in oklch, #000 40%, transparent));
+  box-shadow: var(--bvi-modal-shadow, 0 1.5rem 3.5rem -0.5rem rgba(0, 0, 0, 0.4));
   outline: 0;
   max-height: 100%;
   overflow: hidden;
@@ -437,7 +450,7 @@ html body .bvi-panel .bvi-modal .bvi-modal-header {
   align-items: center;
   justify-content: space-between;
   padding: var(--bvi-modal-header-footer-padding, 1rem 1.25rem);
-  border-bottom: var(--bvi-modal-border-width, 0.0625rem) solid var(--bvi-modal-divider-color, color-mix(in oklch, var(--bvi-site-color) 30%, transparent));
+  border-bottom: var(--bvi-modal-border-width, 0.0625rem) solid var(--bvi-modal-divider-color, var(--bvi-site-color));
   border-top-left-radius: calc(var(--bvi-modal-radius, 1rem) - var(--bvi-modal-border-width, 0.0625rem));
   border-top-right-radius: calc(var(--bvi-modal-radius, 1rem) - var(--bvi-modal-border-width, 0.0625rem));
 }
@@ -461,7 +474,7 @@ html body .bvi-panel .bvi-modal .bvi-modal-body::-webkit-scrollbar {
   opacity: 0;
 }
 html body .bvi-panel .bvi-modal .bvi-modal-body::-webkit-scrollbar-thumb {
-  background-color: var(--bvi-modal-divider-color, color-mix(in oklch, var(--bvi-site-color) 30%, transparent));
+  background-color: var(--bvi-modal-divider-color, var(--bvi-site-color));
   border-radius: var(--bvi-modal-scrollbar-radius, 0.25rem);
 }
 html body .bvi-panel .bvi-modal .bvi-blocks {
@@ -484,7 +497,7 @@ html body .bvi-panel .bvi-modal .bvi-modal-footer {
   justify-content: flex-end;
   gap: var(--bvi-modal-footer-gap, 0.5rem);
   padding: var(--bvi-modal-header-footer-padding, 1rem 1.25rem);
-  border-top: var(--bvi-modal-border-width, 0.0625rem) solid var(--bvi-modal-divider-color, color-mix(in oklch, var(--bvi-site-color) 30%, transparent));
+  border-top: var(--bvi-modal-border-width, 0.0625rem) solid var(--bvi-modal-divider-color, var(--bvi-site-color));
   border-bottom-right-radius: calc(var(--bvi-modal-radius, 1rem) - var(--bvi-modal-border-width, 0.0625rem));
   border-bottom-left-radius: calc(var(--bvi-modal-radius, 1rem) - var(--bvi-modal-border-width, 0.0625rem));
 }
@@ -543,9 +556,19 @@ html body .bvi-panel .bvi-modal .bvi-modal-close:focus, html body .bvi-panel .bv
   }
 }
 
+.bvi-panel[data-bvi-theme=white] {
+  --bvi-site-bg: var(--bvi-theme-white-bg);
+  --bvi-site-color: var(--bvi-theme-white-color);
+}
+
 html:has(.bvi-body[data-bvi-theme=white]) {
   --bvi-site-bg: var(--bvi-theme-white-bg);
   --bvi-site-color: var(--bvi-theme-white-color);
+}
+
+.bvi-panel[data-bvi-theme=black] {
+  --bvi-site-bg: var(--bvi-theme-black-bg);
+  --bvi-site-color: var(--bvi-theme-black-color);
 }
 
 html:has(.bvi-body[data-bvi-theme=black]) {
@@ -553,14 +576,29 @@ html:has(.bvi-body[data-bvi-theme=black]) {
   --bvi-site-color: var(--bvi-theme-black-color);
 }
 
+.bvi-panel[data-bvi-theme=blue] {
+  --bvi-site-bg: var(--bvi-theme-blue-bg);
+  --bvi-site-color: var(--bvi-theme-blue-color);
+}
+
 html:has(.bvi-body[data-bvi-theme=blue]) {
   --bvi-site-bg: var(--bvi-theme-blue-bg);
   --bvi-site-color: var(--bvi-theme-blue-color);
 }
 
+.bvi-panel[data-bvi-theme=brown] {
+  --bvi-site-bg: var(--bvi-theme-brown-bg);
+  --bvi-site-color: var(--bvi-theme-brown-color);
+}
+
 html:has(.bvi-body[data-bvi-theme=brown]) {
   --bvi-site-bg: var(--bvi-theme-brown-bg);
   --bvi-site-color: var(--bvi-theme-brown-color);
+}
+
+.bvi-panel[data-bvi-theme=green] {
+  --bvi-site-bg: var(--bvi-theme-green-bg);
+  --bvi-site-color: var(--bvi-theme-green-color);
 }
 
 html:has(.bvi-body[data-bvi-theme=green]) {
@@ -590,7 +628,7 @@ body .bvi-body[data-bvi-theme=white]:not(.bvi-no-styles) {
   box-shadow: none !important;
   text-shadow: none !important;
 }
-body .bvi-body[data-bvi-theme=white] *:not(.bvi-no-styles) {
+body .bvi-body[data-bvi-theme=white] *:not(.bvi-no-styles, .bvi-no-styles *) {
   background-color: var(--bvi-site-bg) !important;
   color: var(--bvi-site-color) !important;
   fill: var(--bvi-site-color) !important;
@@ -598,11 +636,11 @@ body .bvi-body[data-bvi-theme=white] *:not(.bvi-no-styles) {
   box-shadow: none !important;
   text-shadow: none !important;
 }
-body .bvi-body[data-bvi-theme=white] *:not(.bvi-no-styles) .bvi-speech-link,
-body .bvi-body[data-bvi-theme=white] *:not(.bvi-no-styles) .bvi-speech-text {
+body .bvi-body[data-bvi-theme=white] *:not(.bvi-no-styles, .bvi-no-styles *) .bvi-speech-link,
+body .bvi-body[data-bvi-theme=white] *:not(.bvi-no-styles, .bvi-no-styles *) .bvi-speech-text {
   border-color: var(--bvi-site-color);
 }
-body .bvi-body[data-bvi-theme=white] *:not(.bvi-no-styles) input[type=checkbox], body .bvi-body[data-bvi-theme=white] *:not(.bvi-no-styles) input[type=radio] {
+body .bvi-body[data-bvi-theme=white] *:not(.bvi-no-styles, .bvi-no-styles *) input[type=checkbox], body .bvi-body[data-bvi-theme=white] *:not(.bvi-no-styles, .bvi-no-styles *) input[type=radio] {
   -webkit-appearance: none;
   appearance: none;
   display: inline-grid;
@@ -616,27 +654,27 @@ body .bvi-body[data-bvi-theme=white] *:not(.bvi-no-styles) input[type=checkbox],
   border-radius: 0.125rem;
   cursor: pointer;
 }
-body .bvi-body[data-bvi-theme=white] *:not(.bvi-no-styles) input[type=checkbox]::before, body .bvi-body[data-bvi-theme=white] *:not(.bvi-no-styles) input[type=radio]::before {
+body .bvi-body[data-bvi-theme=white] *:not(.bvi-no-styles, .bvi-no-styles *) input[type=checkbox]::before, body .bvi-body[data-bvi-theme=white] *:not(.bvi-no-styles, .bvi-no-styles *) input[type=radio]::before {
   width: 0.625rem;
   height: 0.625rem;
   content: "";
   background-color: var(--bvi-site-color);
   transform: scale(0);
 }
-body .bvi-body[data-bvi-theme=white] *:not(.bvi-no-styles) input[type=checkbox]:checked::before, body .bvi-body[data-bvi-theme=white] *:not(.bvi-no-styles) input[type=radio]:checked::before {
+body .bvi-body[data-bvi-theme=white] *:not(.bvi-no-styles, .bvi-no-styles *) input[type=checkbox]:checked::before, body .bvi-body[data-bvi-theme=white] *:not(.bvi-no-styles, .bvi-no-styles *) input[type=radio]:checked::before {
   transform: scale(1);
 }
-body .bvi-body[data-bvi-theme=white] *:not(.bvi-no-styles) input[type=checkbox]:focus-visible, body .bvi-body[data-bvi-theme=white] *:not(.bvi-no-styles) input[type=radio]:focus-visible {
+body .bvi-body[data-bvi-theme=white] *:not(.bvi-no-styles, .bvi-no-styles *) input[type=checkbox]:focus-visible, body .bvi-body[data-bvi-theme=white] *:not(.bvi-no-styles, .bvi-no-styles *) input[type=radio]:focus-visible {
   outline: 0.1875rem solid var(--bvi-site-color);
   outline-offset: 0.125rem;
 }
-body .bvi-body[data-bvi-theme=white] *:not(.bvi-no-styles) input[type=radio] {
+body .bvi-body[data-bvi-theme=white] *:not(.bvi-no-styles, .bvi-no-styles *) input[type=radio] {
   border-radius: 50%;
 }
-body .bvi-body[data-bvi-theme=white] *:not(.bvi-no-styles) input[type=radio]::before {
+body .bvi-body[data-bvi-theme=white] *:not(.bvi-no-styles, .bvi-no-styles *) input[type=radio]::before {
   border-radius: 50%;
 }
-body .bvi-body[data-bvi-theme=white] *:not(.bvi-no-styles) input:is([type=email],
+body .bvi-body[data-bvi-theme=white] *:not(.bvi-no-styles, .bvi-no-styles *) input:is([type=email],
 [type=number],
 [type=password],
 [type=search],
@@ -647,26 +685,26 @@ body .bvi-body[data-bvi-theme=white] *:not(.bvi-no-styles) input:is([type=email]
 [type=datetime-local],
 [type=month],
 [type=time],
-[type=week]), body .bvi-body[data-bvi-theme=white] *:not(.bvi-no-styles) select, body .bvi-body[data-bvi-theme=white] *:not(.bvi-no-styles) textarea {
+[type=week]), body .bvi-body[data-bvi-theme=white] *:not(.bvi-no-styles, .bvi-no-styles *) select, body .bvi-body[data-bvi-theme=white] *:not(.bvi-no-styles, .bvi-no-styles *) textarea {
   color: var(--bvi-site-color) !important;
   caret-color: var(--bvi-site-color);
   background-color: var(--bvi-site-bg) !important;
   border-color: var(--bvi-site-color) !important;
 }
-body .bvi-body[data-bvi-theme=white] *:not(.bvi-no-styles) select option, body .bvi-body[data-bvi-theme=white] *:not(.bvi-no-styles) select optgroup {
+body .bvi-body[data-bvi-theme=white] *:not(.bvi-no-styles, .bvi-no-styles *) select option, body .bvi-body[data-bvi-theme=white] *:not(.bvi-no-styles, .bvi-no-styles *) select optgroup {
   color: var(--bvi-site-color) !important;
   background-color: var(--bvi-site-bg) !important;
 }
-body .bvi-body[data-bvi-theme=white] *:not(.bvi-no-styles) input::placeholder, body .bvi-body[data-bvi-theme=white] *:not(.bvi-no-styles) textarea::placeholder {
+body .bvi-body[data-bvi-theme=white] *:not(.bvi-no-styles, .bvi-no-styles *) input::placeholder, body .bvi-body[data-bvi-theme=white] *:not(.bvi-no-styles, .bvi-no-styles *) textarea::placeholder {
   color: var(--bvi-site-color) !important;
   opacity: 0.75;
 }
-body .bvi-body[data-bvi-theme=white] *:not(.bvi-no-styles) input:-webkit-autofill, body .bvi-body[data-bvi-theme=white] *:not(.bvi-no-styles) input:-webkit-autofill:hover, body .bvi-body[data-bvi-theme=white] *:not(.bvi-no-styles) input:-webkit-autofill:focus {
+body .bvi-body[data-bvi-theme=white] *:not(.bvi-no-styles, .bvi-no-styles *) input:-webkit-autofill, body .bvi-body[data-bvi-theme=white] *:not(.bvi-no-styles, .bvi-no-styles *) input:-webkit-autofill:hover, body .bvi-body[data-bvi-theme=white] *:not(.bvi-no-styles, .bvi-no-styles *) input:-webkit-autofill:focus {
   -webkit-text-fill-color: var(--bvi-site-color);
   box-shadow: 0 0 0 100rem var(--bvi-site-bg) inset !important;
   caret-color: var(--bvi-site-color);
 }
-body .bvi-body[data-bvi-theme=white] *:not(.bvi-no-styles) input[type=color] {
+body .bvi-body[data-bvi-theme=white] *:not(.bvi-no-styles, .bvi-no-styles *) input[type=color] {
   width: 2.75rem;
   min-height: 2.25rem;
   padding: 0.125rem;
@@ -675,19 +713,19 @@ body .bvi-body[data-bvi-theme=white] *:not(.bvi-no-styles) input[type=color] {
   border-radius: 0.125rem;
   cursor: pointer;
 }
-body .bvi-body[data-bvi-theme=white] *:not(.bvi-no-styles) input[type=file] {
+body .bvi-body[data-bvi-theme=white] *:not(.bvi-no-styles, .bvi-no-styles *) input[type=file] {
   color: var(--bvi-site-color) !important;
   background-color: var(--bvi-site-bg) !important;
   border: 0.125rem solid var(--bvi-site-color) !important;
 }
-body .bvi-body[data-bvi-theme=white] *:not(.bvi-no-styles) input[type=file]::file-selector-button {
+body .bvi-body[data-bvi-theme=white] *:not(.bvi-no-styles, .bvi-no-styles *) input[type=file]::file-selector-button {
   margin-right: 0.5rem;
   color: var(--bvi-site-bg);
   background-color: var(--bvi-site-color);
   border: 0.125rem solid var(--bvi-site-color);
   cursor: pointer;
 }
-body .bvi-body[data-bvi-theme=white] *:not(.bvi-no-styles) input[type=range] {
+body .bvi-body[data-bvi-theme=white] *:not(.bvi-no-styles, .bvi-no-styles *) input[type=range] {
   height: 1.5rem;
   padding: 0;
   appearance: none;
@@ -695,11 +733,11 @@ body .bvi-body[data-bvi-theme=white] *:not(.bvi-no-styles) input[type=range] {
   border: 0 !important;
   cursor: pointer;
 }
-body .bvi-body[data-bvi-theme=white] *:not(.bvi-no-styles) input[type=range]::-webkit-slider-runnable-track {
+body .bvi-body[data-bvi-theme=white] *:not(.bvi-no-styles, .bvi-no-styles *) input[type=range]::-webkit-slider-runnable-track {
   height: 0.25rem;
   background-color: var(--bvi-site-color);
 }
-body .bvi-body[data-bvi-theme=white] *:not(.bvi-no-styles) input[type=range]::-webkit-slider-thumb {
+body .bvi-body[data-bvi-theme=white] *:not(.bvi-no-styles, .bvi-no-styles *) input[type=range]::-webkit-slider-thumb {
   width: 1rem;
   height: 1rem;
   margin-top: -0.375rem;
@@ -708,43 +746,46 @@ body .bvi-body[data-bvi-theme=white] *:not(.bvi-no-styles) input[type=range]::-w
   border: 0.125rem solid var(--bvi-site-color);
   border-radius: 50%;
 }
-body .bvi-body[data-bvi-theme=white] *:not(.bvi-no-styles) input[type=range]::-moz-range-track {
+body .bvi-body[data-bvi-theme=white] *:not(.bvi-no-styles, .bvi-no-styles *) input[type=range]::-moz-range-track {
   height: 0.25rem;
   background-color: var(--bvi-site-color);
 }
-body .bvi-body[data-bvi-theme=white] *:not(.bvi-no-styles) input[type=range]::-moz-range-thumb {
+body .bvi-body[data-bvi-theme=white] *:not(.bvi-no-styles, .bvi-no-styles *) input[type=range]::-moz-range-thumb {
   width: 0.75rem;
   height: 0.75rem;
   background-color: var(--bvi-site-bg);
   border: 0.125rem solid var(--bvi-site-color);
   border-radius: 50%;
 }
-body .bvi-body[data-bvi-theme=white] *:not(.bvi-no-styles) progress, body .bvi-body[data-bvi-theme=white] *:not(.bvi-no-styles) meter {
+body .bvi-body[data-bvi-theme=white] *:not(.bvi-no-styles, .bvi-no-styles *) progress, body .bvi-body[data-bvi-theme=white] *:not(.bvi-no-styles, .bvi-no-styles *) meter {
   accent-color: var(--bvi-site-color);
   background-color: var(--bvi-site-bg) !important;
   border: 0.125rem solid var(--bvi-site-color) !important;
 }
-body .bvi-body[data-bvi-theme=white] *:not(.bvi-no-styles) progress::-webkit-progress-bar {
+body .bvi-body[data-bvi-theme=white] *:not(.bvi-no-styles, .bvi-no-styles *) progress::-webkit-progress-bar {
   background-color: var(--bvi-site-bg);
 }
-body .bvi-body[data-bvi-theme=white] *:not(.bvi-no-styles) progress::-webkit-progress-value, body .bvi-body[data-bvi-theme=white] *:not(.bvi-no-styles) progress::-moz-progress-bar {
+body .bvi-body[data-bvi-theme=white] *:not(.bvi-no-styles, .bvi-no-styles *) progress::-webkit-progress-value {
   background-color: var(--bvi-site-color);
 }
-body .bvi-body[data-bvi-theme=white] *:not(.bvi-no-styles) :disabled {
+body .bvi-body[data-bvi-theme=white] *:not(.bvi-no-styles, .bvi-no-styles *) progress::-moz-progress-bar {
+  background-color: var(--bvi-site-color);
+}
+body .bvi-body[data-bvi-theme=white] *:not(.bvi-no-styles, .bvi-no-styles *) :disabled {
   opacity: 0.65;
   cursor: not-allowed;
 }
-body .bvi-body[data-bvi-theme=white] *:not(.bvi-no-styles) :is(input, select, textarea, button):focus-visible {
+body .bvi-body[data-bvi-theme=white] *:not(.bvi-no-styles, .bvi-no-styles *) :is(input, select, textarea, button):focus-visible {
   outline: 0.1875rem solid var(--bvi-site-color) !important;
   outline-offset: 0.125rem;
 }
-body .bvi-body[data-bvi-theme=white] *:not(.bvi-no-styles) .bvi-link:not(.bvi-no-styles) {
+body .bvi-body[data-bvi-theme=white] *:not(.bvi-no-styles, .bvi-no-styles *) .bvi-link:not(.bvi-no-styles, .bvi-no-styles *) {
   color: var(--bvi-site-color) !important;
   background-color: transparent !important;
   outline: 0 !important;
   text-decoration: none !important;
 }
-body .bvi-body[data-bvi-theme=white] *:not(.bvi-no-styles) .bvi-link:not(.bvi-no-styles).disabled {
+body .bvi-body[data-bvi-theme=white] *:not(.bvi-no-styles, .bvi-no-styles *) .bvi-link:not(.bvi-no-styles, .bvi-no-styles *).disabled {
   color: var(--bvi-site-color) !important;
   border: 0.125rem dashed var(--bvi-site-color) !important;
   opacity: 0.8;
@@ -752,64 +793,60 @@ body .bvi-body[data-bvi-theme=white] *:not(.bvi-no-styles) .bvi-link:not(.bvi-no
   cursor: no-drop;
   text-decoration: none !important;
 }
-body .bvi-body[data-bvi-theme=white] *:not(.bvi-no-styles) .bvi-link:not(.bvi-no-styles).disabled:focus {
+body .bvi-body[data-bvi-theme=white] *:not(.bvi-no-styles, .bvi-no-styles *) .bvi-link:not(.bvi-no-styles, .bvi-no-styles *).disabled:focus {
   color: var(--bvi-site-color) !important;
   border: 0.125rem dashed var(--bvi-site-color) !important;
   text-decoration: none !important;
 }
-body .bvi-body[data-bvi-theme=white] *:not(.bvi-no-styles) .bvi-link:not(.bvi-no-styles):hover {
+body .bvi-body[data-bvi-theme=white] *:not(.bvi-no-styles, .bvi-no-styles *) .bvi-link:not(.bvi-no-styles, .bvi-no-styles *):hover {
   color: var(--bvi-site-bg) !important;
   background-color: var(--bvi-site-color) !important;
   text-decoration: none !important;
 }
-body .bvi-body[data-bvi-theme=white] *:not(.bvi-no-styles) .bvi-link:not(.bvi-no-styles):focus {
+body .bvi-body[data-bvi-theme=white] *:not(.bvi-no-styles, .bvi-no-styles *) .bvi-link:not(.bvi-no-styles, .bvi-no-styles *):focus {
   color: var(--bvi-site-color) !important;
   background-color: var(--bvi-site-bg) !important;
   text-decoration: none !important;
 }
-body .bvi-body[data-bvi-theme=white] *:not(.bvi-no-styles) .bvi-link:not(.bvi-no-styles):focus-visible {
+body .bvi-body[data-bvi-theme=white] *:not(.bvi-no-styles, .bvi-no-styles *) .bvi-link:not(.bvi-no-styles, .bvi-no-styles *):focus-visible {
   outline: 0.1875rem solid var(--bvi-site-color) !important;
   outline-offset: 0.125rem;
 }
-body .bvi-body[data-bvi-theme=white] *:not(.bvi-no-styles)::selection {
+body .bvi-body[data-bvi-theme=white] *:not(.bvi-no-styles, .bvi-no-styles *)::selection {
   background-color: var(--bvi-site-color) !important;
   color: var(--bvi-site-bg) !important;
 }
-body .bvi-body[data-bvi-theme=white] *:not(.bvi-no-styles) a:not(.bvi-no-styles) {
+body .bvi-body[data-bvi-theme=white] *:not(.bvi-no-styles, .bvi-no-styles *) a:not(.bvi-no-styles, .bvi-no-styles *) {
   color: var(--bvi-site-color) !important;
   background-color: transparent !important;
 }
-body .bvi-body[data-bvi-theme=white] *:not(.bvi-no-styles) a:not(.bvi-no-styles):focus-visible {
+body .bvi-body[data-bvi-theme=white] *:not(.bvi-no-styles, .bvi-no-styles *) a:not(.bvi-no-styles, .bvi-no-styles *):focus-visible {
   outline: 0.1875rem solid var(--bvi-site-color) !important;
   outline-offset: 0.125rem;
 }
-body .bvi-body[data-bvi-theme=white] *:not(.bvi-no-styles) a:not(.bvi-no-styles).active {
+body .bvi-body[data-bvi-theme=white] *:not(.bvi-no-styles, .bvi-no-styles *) a:not(.bvi-no-styles, .bvi-no-styles *).active {
   color: var(--bvi-site-color) !important;
   background-color: var(--bvi-site-bg) !important;
 }
-body .bvi-body[data-bvi-theme=white] *:not(.bvi-no-styles) a:not(.bvi-no-styles):hover:not(.bvi-no-styles) {
+body .bvi-body[data-bvi-theme=white] *:not(.bvi-no-styles, .bvi-no-styles *) a:not(.bvi-no-styles, .bvi-no-styles *):hover:not(.bvi-no-styles, .bvi-no-styles *) {
   color: var(--bvi-site-bg) !important;
   background-color: var(--bvi-site-color) !important;
 }
-body .bvi-body[data-bvi-theme=white] *:not(.bvi-no-styles) a:not(.bvi-no-styles):hover:not(.bvi-no-styles):after {
+body .bvi-body[data-bvi-theme=white] *:not(.bvi-no-styles, .bvi-no-styles *) a:not(.bvi-no-styles, .bvi-no-styles *):hover:not(.bvi-no-styles, .bvi-no-styles *):after {
   background-color: transparent !important;
   color: var(--bvi-site-bg) !important;
   border-color: transparent !important;
 }
-body .bvi-body[data-bvi-theme=white] *:not(.bvi-no-styles) a:not(.bvi-no-styles):hover:not(.bvi-no-styles):before {
+body .bvi-body[data-bvi-theme=white] *:not(.bvi-no-styles, .bvi-no-styles *) a:not(.bvi-no-styles, .bvi-no-styles *):hover:not(.bvi-no-styles, .bvi-no-styles *):before {
   background-color: transparent !important;
   color: var(--bvi-site-bg) !important;
   border-color: transparent !important;
 }
-body .bvi-body[data-bvi-theme=white] *:not(.bvi-no-styles) button:not(.bvi-no-styles):not(.bvi-link), body .bvi-body[data-bvi-theme=white] *:not(.bvi-no-styles) input[type=submit]:not(.bvi-no-styles), body .bvi-body[data-bvi-theme=white] *:not(.bvi-no-styles) input[type=button]:not(.bvi-no-styles), body .bvi-body[data-bvi-theme=white] *:not(.bvi-no-styles) button[type=submit]:not(.bvi-no-styles):not(.bvi-link), body .bvi-body[data-bvi-theme=white] *:not(.bvi-no-styles) button[type=button]:not(.bvi-no-styles):not(.bvi-link) {
+body .bvi-body[data-bvi-theme=white] *:not(.bvi-no-styles, .bvi-no-styles *) :is(button, input[type=submit], input[type=button]):not(.bvi-no-styles, .bvi-no-styles *, .bvi-link) {
   color: var(--bvi-site-bg) !important;
   background-color: var(--bvi-site-color) !important;
 }
-body .bvi-body[data-bvi-theme=white] *:not(.bvi-no-styles) button:hover:not(.bvi-link).active, body .bvi-body[data-bvi-theme=white] *:not(.bvi-no-styles) input[type=button]:hover:not(.bvi-no-styles).active, body .bvi-body[data-bvi-theme=white] *:not(.bvi-no-styles) input[type=submit]:hover:not(.bvi-no-styles).active, body .bvi-body[data-bvi-theme=white] *:not(.bvi-no-styles) button[type=submit]:hover:not(.bvi-no-styles):not(.bvi-link).active, body .bvi-body[data-bvi-theme=white] *:not(.bvi-no-styles) button[type=button]:hover:not(.bvi-no-styles):not(.bvi-link).active {
-  color: var(--bvi-site-bg) !important;
-  background-color: var(--bvi-site-color) !important;
-}
-body .bvi-body[data-bvi-theme=white] *:not(.bvi-no-styles) button:hover:not(.bvi-link):hover, body .bvi-body[data-bvi-theme=white] *:not(.bvi-no-styles) input[type=button]:hover:not(.bvi-no-styles):hover, body .bvi-body[data-bvi-theme=white] *:not(.bvi-no-styles) input[type=submit]:hover:not(.bvi-no-styles):hover, body .bvi-body[data-bvi-theme=white] *:not(.bvi-no-styles) button[type=submit]:hover:not(.bvi-no-styles):not(.bvi-link):hover, body .bvi-body[data-bvi-theme=white] *:not(.bvi-no-styles) button[type=button]:hover:not(.bvi-no-styles):not(.bvi-link):hover {
+body .bvi-body[data-bvi-theme=white] *:not(.bvi-no-styles, .bvi-no-styles *) :is(button, input[type=button], input[type=submit]):not(.bvi-no-styles, .bvi-no-styles *, .bvi-link):is(:hover, .active) {
   color: var(--bvi-site-bg) !important;
   background-color: var(--bvi-site-color) !important;
 }
@@ -823,7 +860,7 @@ body .bvi-body[data-bvi-theme=black]:not(.bvi-no-styles) {
   box-shadow: none !important;
   text-shadow: none !important;
 }
-body .bvi-body[data-bvi-theme=black] *:not(.bvi-no-styles) {
+body .bvi-body[data-bvi-theme=black] *:not(.bvi-no-styles, .bvi-no-styles *) {
   background-color: var(--bvi-site-bg) !important;
   color: var(--bvi-site-color) !important;
   fill: var(--bvi-site-color) !important;
@@ -831,11 +868,11 @@ body .bvi-body[data-bvi-theme=black] *:not(.bvi-no-styles) {
   box-shadow: none !important;
   text-shadow: none !important;
 }
-body .bvi-body[data-bvi-theme=black] *:not(.bvi-no-styles) .bvi-speech-link,
-body .bvi-body[data-bvi-theme=black] *:not(.bvi-no-styles) .bvi-speech-text {
+body .bvi-body[data-bvi-theme=black] *:not(.bvi-no-styles, .bvi-no-styles *) .bvi-speech-link,
+body .bvi-body[data-bvi-theme=black] *:not(.bvi-no-styles, .bvi-no-styles *) .bvi-speech-text {
   border-color: var(--bvi-site-color);
 }
-body .bvi-body[data-bvi-theme=black] *:not(.bvi-no-styles) input[type=checkbox], body .bvi-body[data-bvi-theme=black] *:not(.bvi-no-styles) input[type=radio] {
+body .bvi-body[data-bvi-theme=black] *:not(.bvi-no-styles, .bvi-no-styles *) input[type=checkbox], body .bvi-body[data-bvi-theme=black] *:not(.bvi-no-styles, .bvi-no-styles *) input[type=radio] {
   -webkit-appearance: none;
   appearance: none;
   display: inline-grid;
@@ -849,27 +886,27 @@ body .bvi-body[data-bvi-theme=black] *:not(.bvi-no-styles) input[type=checkbox],
   border-radius: 0.125rem;
   cursor: pointer;
 }
-body .bvi-body[data-bvi-theme=black] *:not(.bvi-no-styles) input[type=checkbox]::before, body .bvi-body[data-bvi-theme=black] *:not(.bvi-no-styles) input[type=radio]::before {
+body .bvi-body[data-bvi-theme=black] *:not(.bvi-no-styles, .bvi-no-styles *) input[type=checkbox]::before, body .bvi-body[data-bvi-theme=black] *:not(.bvi-no-styles, .bvi-no-styles *) input[type=radio]::before {
   width: 0.625rem;
   height: 0.625rem;
   content: "";
   background-color: var(--bvi-site-color);
   transform: scale(0);
 }
-body .bvi-body[data-bvi-theme=black] *:not(.bvi-no-styles) input[type=checkbox]:checked::before, body .bvi-body[data-bvi-theme=black] *:not(.bvi-no-styles) input[type=radio]:checked::before {
+body .bvi-body[data-bvi-theme=black] *:not(.bvi-no-styles, .bvi-no-styles *) input[type=checkbox]:checked::before, body .bvi-body[data-bvi-theme=black] *:not(.bvi-no-styles, .bvi-no-styles *) input[type=radio]:checked::before {
   transform: scale(1);
 }
-body .bvi-body[data-bvi-theme=black] *:not(.bvi-no-styles) input[type=checkbox]:focus-visible, body .bvi-body[data-bvi-theme=black] *:not(.bvi-no-styles) input[type=radio]:focus-visible {
+body .bvi-body[data-bvi-theme=black] *:not(.bvi-no-styles, .bvi-no-styles *) input[type=checkbox]:focus-visible, body .bvi-body[data-bvi-theme=black] *:not(.bvi-no-styles, .bvi-no-styles *) input[type=radio]:focus-visible {
   outline: 0.1875rem solid var(--bvi-site-color);
   outline-offset: 0.125rem;
 }
-body .bvi-body[data-bvi-theme=black] *:not(.bvi-no-styles) input[type=radio] {
+body .bvi-body[data-bvi-theme=black] *:not(.bvi-no-styles, .bvi-no-styles *) input[type=radio] {
   border-radius: 50%;
 }
-body .bvi-body[data-bvi-theme=black] *:not(.bvi-no-styles) input[type=radio]::before {
+body .bvi-body[data-bvi-theme=black] *:not(.bvi-no-styles, .bvi-no-styles *) input[type=radio]::before {
   border-radius: 50%;
 }
-body .bvi-body[data-bvi-theme=black] *:not(.bvi-no-styles) input:is([type=email],
+body .bvi-body[data-bvi-theme=black] *:not(.bvi-no-styles, .bvi-no-styles *) input:is([type=email],
 [type=number],
 [type=password],
 [type=search],
@@ -880,26 +917,26 @@ body .bvi-body[data-bvi-theme=black] *:not(.bvi-no-styles) input:is([type=email]
 [type=datetime-local],
 [type=month],
 [type=time],
-[type=week]), body .bvi-body[data-bvi-theme=black] *:not(.bvi-no-styles) select, body .bvi-body[data-bvi-theme=black] *:not(.bvi-no-styles) textarea {
+[type=week]), body .bvi-body[data-bvi-theme=black] *:not(.bvi-no-styles, .bvi-no-styles *) select, body .bvi-body[data-bvi-theme=black] *:not(.bvi-no-styles, .bvi-no-styles *) textarea {
   color: var(--bvi-site-color) !important;
   caret-color: var(--bvi-site-color);
   background-color: var(--bvi-site-bg) !important;
   border-color: var(--bvi-site-color) !important;
 }
-body .bvi-body[data-bvi-theme=black] *:not(.bvi-no-styles) select option, body .bvi-body[data-bvi-theme=black] *:not(.bvi-no-styles) select optgroup {
+body .bvi-body[data-bvi-theme=black] *:not(.bvi-no-styles, .bvi-no-styles *) select option, body .bvi-body[data-bvi-theme=black] *:not(.bvi-no-styles, .bvi-no-styles *) select optgroup {
   color: var(--bvi-site-color) !important;
   background-color: var(--bvi-site-bg) !important;
 }
-body .bvi-body[data-bvi-theme=black] *:not(.bvi-no-styles) input::placeholder, body .bvi-body[data-bvi-theme=black] *:not(.bvi-no-styles) textarea::placeholder {
+body .bvi-body[data-bvi-theme=black] *:not(.bvi-no-styles, .bvi-no-styles *) input::placeholder, body .bvi-body[data-bvi-theme=black] *:not(.bvi-no-styles, .bvi-no-styles *) textarea::placeholder {
   color: var(--bvi-site-color) !important;
   opacity: 0.75;
 }
-body .bvi-body[data-bvi-theme=black] *:not(.bvi-no-styles) input:-webkit-autofill, body .bvi-body[data-bvi-theme=black] *:not(.bvi-no-styles) input:-webkit-autofill:hover, body .bvi-body[data-bvi-theme=black] *:not(.bvi-no-styles) input:-webkit-autofill:focus {
+body .bvi-body[data-bvi-theme=black] *:not(.bvi-no-styles, .bvi-no-styles *) input:-webkit-autofill, body .bvi-body[data-bvi-theme=black] *:not(.bvi-no-styles, .bvi-no-styles *) input:-webkit-autofill:hover, body .bvi-body[data-bvi-theme=black] *:not(.bvi-no-styles, .bvi-no-styles *) input:-webkit-autofill:focus {
   -webkit-text-fill-color: var(--bvi-site-color);
   box-shadow: 0 0 0 100rem var(--bvi-site-bg) inset !important;
   caret-color: var(--bvi-site-color);
 }
-body .bvi-body[data-bvi-theme=black] *:not(.bvi-no-styles) input[type=color] {
+body .bvi-body[data-bvi-theme=black] *:not(.bvi-no-styles, .bvi-no-styles *) input[type=color] {
   width: 2.75rem;
   min-height: 2.25rem;
   padding: 0.125rem;
@@ -908,19 +945,19 @@ body .bvi-body[data-bvi-theme=black] *:not(.bvi-no-styles) input[type=color] {
   border-radius: 0.125rem;
   cursor: pointer;
 }
-body .bvi-body[data-bvi-theme=black] *:not(.bvi-no-styles) input[type=file] {
+body .bvi-body[data-bvi-theme=black] *:not(.bvi-no-styles, .bvi-no-styles *) input[type=file] {
   color: var(--bvi-site-color) !important;
   background-color: var(--bvi-site-bg) !important;
   border: 0.125rem solid var(--bvi-site-color) !important;
 }
-body .bvi-body[data-bvi-theme=black] *:not(.bvi-no-styles) input[type=file]::file-selector-button {
+body .bvi-body[data-bvi-theme=black] *:not(.bvi-no-styles, .bvi-no-styles *) input[type=file]::file-selector-button {
   margin-right: 0.5rem;
   color: var(--bvi-site-bg);
   background-color: var(--bvi-site-color);
   border: 0.125rem solid var(--bvi-site-color);
   cursor: pointer;
 }
-body .bvi-body[data-bvi-theme=black] *:not(.bvi-no-styles) input[type=range] {
+body .bvi-body[data-bvi-theme=black] *:not(.bvi-no-styles, .bvi-no-styles *) input[type=range] {
   height: 1.5rem;
   padding: 0;
   appearance: none;
@@ -928,11 +965,11 @@ body .bvi-body[data-bvi-theme=black] *:not(.bvi-no-styles) input[type=range] {
   border: 0 !important;
   cursor: pointer;
 }
-body .bvi-body[data-bvi-theme=black] *:not(.bvi-no-styles) input[type=range]::-webkit-slider-runnable-track {
+body .bvi-body[data-bvi-theme=black] *:not(.bvi-no-styles, .bvi-no-styles *) input[type=range]::-webkit-slider-runnable-track {
   height: 0.25rem;
   background-color: var(--bvi-site-color);
 }
-body .bvi-body[data-bvi-theme=black] *:not(.bvi-no-styles) input[type=range]::-webkit-slider-thumb {
+body .bvi-body[data-bvi-theme=black] *:not(.bvi-no-styles, .bvi-no-styles *) input[type=range]::-webkit-slider-thumb {
   width: 1rem;
   height: 1rem;
   margin-top: -0.375rem;
@@ -941,43 +978,46 @@ body .bvi-body[data-bvi-theme=black] *:not(.bvi-no-styles) input[type=range]::-w
   border: 0.125rem solid var(--bvi-site-color);
   border-radius: 50%;
 }
-body .bvi-body[data-bvi-theme=black] *:not(.bvi-no-styles) input[type=range]::-moz-range-track {
+body .bvi-body[data-bvi-theme=black] *:not(.bvi-no-styles, .bvi-no-styles *) input[type=range]::-moz-range-track {
   height: 0.25rem;
   background-color: var(--bvi-site-color);
 }
-body .bvi-body[data-bvi-theme=black] *:not(.bvi-no-styles) input[type=range]::-moz-range-thumb {
+body .bvi-body[data-bvi-theme=black] *:not(.bvi-no-styles, .bvi-no-styles *) input[type=range]::-moz-range-thumb {
   width: 0.75rem;
   height: 0.75rem;
   background-color: var(--bvi-site-bg);
   border: 0.125rem solid var(--bvi-site-color);
   border-radius: 50%;
 }
-body .bvi-body[data-bvi-theme=black] *:not(.bvi-no-styles) progress, body .bvi-body[data-bvi-theme=black] *:not(.bvi-no-styles) meter {
+body .bvi-body[data-bvi-theme=black] *:not(.bvi-no-styles, .bvi-no-styles *) progress, body .bvi-body[data-bvi-theme=black] *:not(.bvi-no-styles, .bvi-no-styles *) meter {
   accent-color: var(--bvi-site-color);
   background-color: var(--bvi-site-bg) !important;
   border: 0.125rem solid var(--bvi-site-color) !important;
 }
-body .bvi-body[data-bvi-theme=black] *:not(.bvi-no-styles) progress::-webkit-progress-bar {
+body .bvi-body[data-bvi-theme=black] *:not(.bvi-no-styles, .bvi-no-styles *) progress::-webkit-progress-bar {
   background-color: var(--bvi-site-bg);
 }
-body .bvi-body[data-bvi-theme=black] *:not(.bvi-no-styles) progress::-webkit-progress-value, body .bvi-body[data-bvi-theme=black] *:not(.bvi-no-styles) progress::-moz-progress-bar {
+body .bvi-body[data-bvi-theme=black] *:not(.bvi-no-styles, .bvi-no-styles *) progress::-webkit-progress-value {
   background-color: var(--bvi-site-color);
 }
-body .bvi-body[data-bvi-theme=black] *:not(.bvi-no-styles) :disabled {
+body .bvi-body[data-bvi-theme=black] *:not(.bvi-no-styles, .bvi-no-styles *) progress::-moz-progress-bar {
+  background-color: var(--bvi-site-color);
+}
+body .bvi-body[data-bvi-theme=black] *:not(.bvi-no-styles, .bvi-no-styles *) :disabled {
   opacity: 0.65;
   cursor: not-allowed;
 }
-body .bvi-body[data-bvi-theme=black] *:not(.bvi-no-styles) :is(input, select, textarea, button):focus-visible {
+body .bvi-body[data-bvi-theme=black] *:not(.bvi-no-styles, .bvi-no-styles *) :is(input, select, textarea, button):focus-visible {
   outline: 0.1875rem solid var(--bvi-site-color) !important;
   outline-offset: 0.125rem;
 }
-body .bvi-body[data-bvi-theme=black] *:not(.bvi-no-styles) .bvi-link:not(.bvi-no-styles) {
+body .bvi-body[data-bvi-theme=black] *:not(.bvi-no-styles, .bvi-no-styles *) .bvi-link:not(.bvi-no-styles, .bvi-no-styles *) {
   color: var(--bvi-site-color) !important;
   background-color: transparent !important;
   outline: 0 !important;
   text-decoration: none !important;
 }
-body .bvi-body[data-bvi-theme=black] *:not(.bvi-no-styles) .bvi-link:not(.bvi-no-styles).disabled {
+body .bvi-body[data-bvi-theme=black] *:not(.bvi-no-styles, .bvi-no-styles *) .bvi-link:not(.bvi-no-styles, .bvi-no-styles *).disabled {
   color: var(--bvi-site-color) !important;
   border: 0.125rem dashed var(--bvi-site-color) !important;
   opacity: 0.8;
@@ -985,64 +1025,60 @@ body .bvi-body[data-bvi-theme=black] *:not(.bvi-no-styles) .bvi-link:not(.bvi-no
   cursor: no-drop;
   text-decoration: none !important;
 }
-body .bvi-body[data-bvi-theme=black] *:not(.bvi-no-styles) .bvi-link:not(.bvi-no-styles).disabled:focus {
+body .bvi-body[data-bvi-theme=black] *:not(.bvi-no-styles, .bvi-no-styles *) .bvi-link:not(.bvi-no-styles, .bvi-no-styles *).disabled:focus {
   color: var(--bvi-site-color) !important;
   border: 0.125rem dashed var(--bvi-site-color) !important;
   text-decoration: none !important;
 }
-body .bvi-body[data-bvi-theme=black] *:not(.bvi-no-styles) .bvi-link:not(.bvi-no-styles):hover {
+body .bvi-body[data-bvi-theme=black] *:not(.bvi-no-styles, .bvi-no-styles *) .bvi-link:not(.bvi-no-styles, .bvi-no-styles *):hover {
   color: var(--bvi-site-bg) !important;
   background-color: var(--bvi-site-color) !important;
   text-decoration: none !important;
 }
-body .bvi-body[data-bvi-theme=black] *:not(.bvi-no-styles) .bvi-link:not(.bvi-no-styles):focus {
+body .bvi-body[data-bvi-theme=black] *:not(.bvi-no-styles, .bvi-no-styles *) .bvi-link:not(.bvi-no-styles, .bvi-no-styles *):focus {
   color: var(--bvi-site-color) !important;
   background-color: var(--bvi-site-bg) !important;
   text-decoration: none !important;
 }
-body .bvi-body[data-bvi-theme=black] *:not(.bvi-no-styles) .bvi-link:not(.bvi-no-styles):focus-visible {
+body .bvi-body[data-bvi-theme=black] *:not(.bvi-no-styles, .bvi-no-styles *) .bvi-link:not(.bvi-no-styles, .bvi-no-styles *):focus-visible {
   outline: 0.1875rem solid var(--bvi-site-color) !important;
   outline-offset: 0.125rem;
 }
-body .bvi-body[data-bvi-theme=black] *:not(.bvi-no-styles)::selection {
+body .bvi-body[data-bvi-theme=black] *:not(.bvi-no-styles, .bvi-no-styles *)::selection {
   background-color: var(--bvi-site-color) !important;
   color: var(--bvi-site-bg) !important;
 }
-body .bvi-body[data-bvi-theme=black] *:not(.bvi-no-styles) a:not(.bvi-no-styles) {
+body .bvi-body[data-bvi-theme=black] *:not(.bvi-no-styles, .bvi-no-styles *) a:not(.bvi-no-styles, .bvi-no-styles *) {
   color: var(--bvi-site-color) !important;
   background-color: transparent !important;
 }
-body .bvi-body[data-bvi-theme=black] *:not(.bvi-no-styles) a:not(.bvi-no-styles):focus-visible {
+body .bvi-body[data-bvi-theme=black] *:not(.bvi-no-styles, .bvi-no-styles *) a:not(.bvi-no-styles, .bvi-no-styles *):focus-visible {
   outline: 0.1875rem solid var(--bvi-site-color) !important;
   outline-offset: 0.125rem;
 }
-body .bvi-body[data-bvi-theme=black] *:not(.bvi-no-styles) a:not(.bvi-no-styles).active {
+body .bvi-body[data-bvi-theme=black] *:not(.bvi-no-styles, .bvi-no-styles *) a:not(.bvi-no-styles, .bvi-no-styles *).active {
   color: var(--bvi-site-color) !important;
   background-color: var(--bvi-site-bg) !important;
 }
-body .bvi-body[data-bvi-theme=black] *:not(.bvi-no-styles) a:not(.bvi-no-styles):hover:not(.bvi-no-styles) {
+body .bvi-body[data-bvi-theme=black] *:not(.bvi-no-styles, .bvi-no-styles *) a:not(.bvi-no-styles, .bvi-no-styles *):hover:not(.bvi-no-styles, .bvi-no-styles *) {
   color: var(--bvi-site-bg) !important;
   background-color: var(--bvi-site-color) !important;
 }
-body .bvi-body[data-bvi-theme=black] *:not(.bvi-no-styles) a:not(.bvi-no-styles):hover:not(.bvi-no-styles):after {
+body .bvi-body[data-bvi-theme=black] *:not(.bvi-no-styles, .bvi-no-styles *) a:not(.bvi-no-styles, .bvi-no-styles *):hover:not(.bvi-no-styles, .bvi-no-styles *):after {
   background-color: transparent !important;
   color: var(--bvi-site-bg) !important;
   border-color: transparent !important;
 }
-body .bvi-body[data-bvi-theme=black] *:not(.bvi-no-styles) a:not(.bvi-no-styles):hover:not(.bvi-no-styles):before {
+body .bvi-body[data-bvi-theme=black] *:not(.bvi-no-styles, .bvi-no-styles *) a:not(.bvi-no-styles, .bvi-no-styles *):hover:not(.bvi-no-styles, .bvi-no-styles *):before {
   background-color: transparent !important;
   color: var(--bvi-site-bg) !important;
   border-color: transparent !important;
 }
-body .bvi-body[data-bvi-theme=black] *:not(.bvi-no-styles) button:not(.bvi-no-styles):not(.bvi-link), body .bvi-body[data-bvi-theme=black] *:not(.bvi-no-styles) input[type=submit]:not(.bvi-no-styles), body .bvi-body[data-bvi-theme=black] *:not(.bvi-no-styles) input[type=button]:not(.bvi-no-styles), body .bvi-body[data-bvi-theme=black] *:not(.bvi-no-styles) button[type=submit]:not(.bvi-no-styles):not(.bvi-link), body .bvi-body[data-bvi-theme=black] *:not(.bvi-no-styles) button[type=button]:not(.bvi-no-styles):not(.bvi-link) {
+body .bvi-body[data-bvi-theme=black] *:not(.bvi-no-styles, .bvi-no-styles *) :is(button, input[type=submit], input[type=button]):not(.bvi-no-styles, .bvi-no-styles *, .bvi-link) {
   color: var(--bvi-site-bg) !important;
   background-color: var(--bvi-site-color) !important;
 }
-body .bvi-body[data-bvi-theme=black] *:not(.bvi-no-styles) button:hover:not(.bvi-link).active, body .bvi-body[data-bvi-theme=black] *:not(.bvi-no-styles) input[type=button]:hover:not(.bvi-no-styles).active, body .bvi-body[data-bvi-theme=black] *:not(.bvi-no-styles) input[type=submit]:hover:not(.bvi-no-styles).active, body .bvi-body[data-bvi-theme=black] *:not(.bvi-no-styles) button[type=submit]:hover:not(.bvi-no-styles):not(.bvi-link).active, body .bvi-body[data-bvi-theme=black] *:not(.bvi-no-styles) button[type=button]:hover:not(.bvi-no-styles):not(.bvi-link).active {
-  color: var(--bvi-site-bg) !important;
-  background-color: var(--bvi-site-color) !important;
-}
-body .bvi-body[data-bvi-theme=black] *:not(.bvi-no-styles) button:hover:not(.bvi-link):hover, body .bvi-body[data-bvi-theme=black] *:not(.bvi-no-styles) input[type=button]:hover:not(.bvi-no-styles):hover, body .bvi-body[data-bvi-theme=black] *:not(.bvi-no-styles) input[type=submit]:hover:not(.bvi-no-styles):hover, body .bvi-body[data-bvi-theme=black] *:not(.bvi-no-styles) button[type=submit]:hover:not(.bvi-no-styles):not(.bvi-link):hover, body .bvi-body[data-bvi-theme=black] *:not(.bvi-no-styles) button[type=button]:hover:not(.bvi-no-styles):not(.bvi-link):hover {
+body .bvi-body[data-bvi-theme=black] *:not(.bvi-no-styles, .bvi-no-styles *) :is(button, input[type=button], input[type=submit]):not(.bvi-no-styles, .bvi-no-styles *, .bvi-link):is(:hover, .active) {
   color: var(--bvi-site-bg) !important;
   background-color: var(--bvi-site-color) !important;
 }
@@ -1056,7 +1092,7 @@ body .bvi-body[data-bvi-theme=blue]:not(.bvi-no-styles) {
   box-shadow: none !important;
   text-shadow: none !important;
 }
-body .bvi-body[data-bvi-theme=blue] *:not(.bvi-no-styles) {
+body .bvi-body[data-bvi-theme=blue] *:not(.bvi-no-styles, .bvi-no-styles *) {
   background-color: var(--bvi-site-bg) !important;
   color: var(--bvi-site-color) !important;
   fill: var(--bvi-site-color) !important;
@@ -1064,11 +1100,11 @@ body .bvi-body[data-bvi-theme=blue] *:not(.bvi-no-styles) {
   box-shadow: none !important;
   text-shadow: none !important;
 }
-body .bvi-body[data-bvi-theme=blue] *:not(.bvi-no-styles) .bvi-speech-link,
-body .bvi-body[data-bvi-theme=blue] *:not(.bvi-no-styles) .bvi-speech-text {
+body .bvi-body[data-bvi-theme=blue] *:not(.bvi-no-styles, .bvi-no-styles *) .bvi-speech-link,
+body .bvi-body[data-bvi-theme=blue] *:not(.bvi-no-styles, .bvi-no-styles *) .bvi-speech-text {
   border-color: var(--bvi-site-color);
 }
-body .bvi-body[data-bvi-theme=blue] *:not(.bvi-no-styles) input[type=checkbox], body .bvi-body[data-bvi-theme=blue] *:not(.bvi-no-styles) input[type=radio] {
+body .bvi-body[data-bvi-theme=blue] *:not(.bvi-no-styles, .bvi-no-styles *) input[type=checkbox], body .bvi-body[data-bvi-theme=blue] *:not(.bvi-no-styles, .bvi-no-styles *) input[type=radio] {
   -webkit-appearance: none;
   appearance: none;
   display: inline-grid;
@@ -1082,27 +1118,27 @@ body .bvi-body[data-bvi-theme=blue] *:not(.bvi-no-styles) input[type=checkbox], 
   border-radius: 0.125rem;
   cursor: pointer;
 }
-body .bvi-body[data-bvi-theme=blue] *:not(.bvi-no-styles) input[type=checkbox]::before, body .bvi-body[data-bvi-theme=blue] *:not(.bvi-no-styles) input[type=radio]::before {
+body .bvi-body[data-bvi-theme=blue] *:not(.bvi-no-styles, .bvi-no-styles *) input[type=checkbox]::before, body .bvi-body[data-bvi-theme=blue] *:not(.bvi-no-styles, .bvi-no-styles *) input[type=radio]::before {
   width: 0.625rem;
   height: 0.625rem;
   content: "";
   background-color: var(--bvi-site-color);
   transform: scale(0);
 }
-body .bvi-body[data-bvi-theme=blue] *:not(.bvi-no-styles) input[type=checkbox]:checked::before, body .bvi-body[data-bvi-theme=blue] *:not(.bvi-no-styles) input[type=radio]:checked::before {
+body .bvi-body[data-bvi-theme=blue] *:not(.bvi-no-styles, .bvi-no-styles *) input[type=checkbox]:checked::before, body .bvi-body[data-bvi-theme=blue] *:not(.bvi-no-styles, .bvi-no-styles *) input[type=radio]:checked::before {
   transform: scale(1);
 }
-body .bvi-body[data-bvi-theme=blue] *:not(.bvi-no-styles) input[type=checkbox]:focus-visible, body .bvi-body[data-bvi-theme=blue] *:not(.bvi-no-styles) input[type=radio]:focus-visible {
+body .bvi-body[data-bvi-theme=blue] *:not(.bvi-no-styles, .bvi-no-styles *) input[type=checkbox]:focus-visible, body .bvi-body[data-bvi-theme=blue] *:not(.bvi-no-styles, .bvi-no-styles *) input[type=radio]:focus-visible {
   outline: 0.1875rem solid var(--bvi-site-color);
   outline-offset: 0.125rem;
 }
-body .bvi-body[data-bvi-theme=blue] *:not(.bvi-no-styles) input[type=radio] {
+body .bvi-body[data-bvi-theme=blue] *:not(.bvi-no-styles, .bvi-no-styles *) input[type=radio] {
   border-radius: 50%;
 }
-body .bvi-body[data-bvi-theme=blue] *:not(.bvi-no-styles) input[type=radio]::before {
+body .bvi-body[data-bvi-theme=blue] *:not(.bvi-no-styles, .bvi-no-styles *) input[type=radio]::before {
   border-radius: 50%;
 }
-body .bvi-body[data-bvi-theme=blue] *:not(.bvi-no-styles) input:is([type=email],
+body .bvi-body[data-bvi-theme=blue] *:not(.bvi-no-styles, .bvi-no-styles *) input:is([type=email],
 [type=number],
 [type=password],
 [type=search],
@@ -1113,26 +1149,26 @@ body .bvi-body[data-bvi-theme=blue] *:not(.bvi-no-styles) input:is([type=email],
 [type=datetime-local],
 [type=month],
 [type=time],
-[type=week]), body .bvi-body[data-bvi-theme=blue] *:not(.bvi-no-styles) select, body .bvi-body[data-bvi-theme=blue] *:not(.bvi-no-styles) textarea {
+[type=week]), body .bvi-body[data-bvi-theme=blue] *:not(.bvi-no-styles, .bvi-no-styles *) select, body .bvi-body[data-bvi-theme=blue] *:not(.bvi-no-styles, .bvi-no-styles *) textarea {
   color: var(--bvi-site-color) !important;
   caret-color: var(--bvi-site-color);
   background-color: var(--bvi-site-bg) !important;
   border-color: var(--bvi-site-color) !important;
 }
-body .bvi-body[data-bvi-theme=blue] *:not(.bvi-no-styles) select option, body .bvi-body[data-bvi-theme=blue] *:not(.bvi-no-styles) select optgroup {
+body .bvi-body[data-bvi-theme=blue] *:not(.bvi-no-styles, .bvi-no-styles *) select option, body .bvi-body[data-bvi-theme=blue] *:not(.bvi-no-styles, .bvi-no-styles *) select optgroup {
   color: var(--bvi-site-color) !important;
   background-color: var(--bvi-site-bg) !important;
 }
-body .bvi-body[data-bvi-theme=blue] *:not(.bvi-no-styles) input::placeholder, body .bvi-body[data-bvi-theme=blue] *:not(.bvi-no-styles) textarea::placeholder {
+body .bvi-body[data-bvi-theme=blue] *:not(.bvi-no-styles, .bvi-no-styles *) input::placeholder, body .bvi-body[data-bvi-theme=blue] *:not(.bvi-no-styles, .bvi-no-styles *) textarea::placeholder {
   color: var(--bvi-site-color) !important;
   opacity: 0.75;
 }
-body .bvi-body[data-bvi-theme=blue] *:not(.bvi-no-styles) input:-webkit-autofill, body .bvi-body[data-bvi-theme=blue] *:not(.bvi-no-styles) input:-webkit-autofill:hover, body .bvi-body[data-bvi-theme=blue] *:not(.bvi-no-styles) input:-webkit-autofill:focus {
+body .bvi-body[data-bvi-theme=blue] *:not(.bvi-no-styles, .bvi-no-styles *) input:-webkit-autofill, body .bvi-body[data-bvi-theme=blue] *:not(.bvi-no-styles, .bvi-no-styles *) input:-webkit-autofill:hover, body .bvi-body[data-bvi-theme=blue] *:not(.bvi-no-styles, .bvi-no-styles *) input:-webkit-autofill:focus {
   -webkit-text-fill-color: var(--bvi-site-color);
   box-shadow: 0 0 0 100rem var(--bvi-site-bg) inset !important;
   caret-color: var(--bvi-site-color);
 }
-body .bvi-body[data-bvi-theme=blue] *:not(.bvi-no-styles) input[type=color] {
+body .bvi-body[data-bvi-theme=blue] *:not(.bvi-no-styles, .bvi-no-styles *) input[type=color] {
   width: 2.75rem;
   min-height: 2.25rem;
   padding: 0.125rem;
@@ -1141,19 +1177,19 @@ body .bvi-body[data-bvi-theme=blue] *:not(.bvi-no-styles) input[type=color] {
   border-radius: 0.125rem;
   cursor: pointer;
 }
-body .bvi-body[data-bvi-theme=blue] *:not(.bvi-no-styles) input[type=file] {
+body .bvi-body[data-bvi-theme=blue] *:not(.bvi-no-styles, .bvi-no-styles *) input[type=file] {
   color: var(--bvi-site-color) !important;
   background-color: var(--bvi-site-bg) !important;
   border: 0.125rem solid var(--bvi-site-color) !important;
 }
-body .bvi-body[data-bvi-theme=blue] *:not(.bvi-no-styles) input[type=file]::file-selector-button {
+body .bvi-body[data-bvi-theme=blue] *:not(.bvi-no-styles, .bvi-no-styles *) input[type=file]::file-selector-button {
   margin-right: 0.5rem;
   color: var(--bvi-site-bg);
   background-color: var(--bvi-site-color);
   border: 0.125rem solid var(--bvi-site-color);
   cursor: pointer;
 }
-body .bvi-body[data-bvi-theme=blue] *:not(.bvi-no-styles) input[type=range] {
+body .bvi-body[data-bvi-theme=blue] *:not(.bvi-no-styles, .bvi-no-styles *) input[type=range] {
   height: 1.5rem;
   padding: 0;
   appearance: none;
@@ -1161,11 +1197,11 @@ body .bvi-body[data-bvi-theme=blue] *:not(.bvi-no-styles) input[type=range] {
   border: 0 !important;
   cursor: pointer;
 }
-body .bvi-body[data-bvi-theme=blue] *:not(.bvi-no-styles) input[type=range]::-webkit-slider-runnable-track {
+body .bvi-body[data-bvi-theme=blue] *:not(.bvi-no-styles, .bvi-no-styles *) input[type=range]::-webkit-slider-runnable-track {
   height: 0.25rem;
   background-color: var(--bvi-site-color);
 }
-body .bvi-body[data-bvi-theme=blue] *:not(.bvi-no-styles) input[type=range]::-webkit-slider-thumb {
+body .bvi-body[data-bvi-theme=blue] *:not(.bvi-no-styles, .bvi-no-styles *) input[type=range]::-webkit-slider-thumb {
   width: 1rem;
   height: 1rem;
   margin-top: -0.375rem;
@@ -1174,43 +1210,46 @@ body .bvi-body[data-bvi-theme=blue] *:not(.bvi-no-styles) input[type=range]::-we
   border: 0.125rem solid var(--bvi-site-color);
   border-radius: 50%;
 }
-body .bvi-body[data-bvi-theme=blue] *:not(.bvi-no-styles) input[type=range]::-moz-range-track {
+body .bvi-body[data-bvi-theme=blue] *:not(.bvi-no-styles, .bvi-no-styles *) input[type=range]::-moz-range-track {
   height: 0.25rem;
   background-color: var(--bvi-site-color);
 }
-body .bvi-body[data-bvi-theme=blue] *:not(.bvi-no-styles) input[type=range]::-moz-range-thumb {
+body .bvi-body[data-bvi-theme=blue] *:not(.bvi-no-styles, .bvi-no-styles *) input[type=range]::-moz-range-thumb {
   width: 0.75rem;
   height: 0.75rem;
   background-color: var(--bvi-site-bg);
   border: 0.125rem solid var(--bvi-site-color);
   border-radius: 50%;
 }
-body .bvi-body[data-bvi-theme=blue] *:not(.bvi-no-styles) progress, body .bvi-body[data-bvi-theme=blue] *:not(.bvi-no-styles) meter {
+body .bvi-body[data-bvi-theme=blue] *:not(.bvi-no-styles, .bvi-no-styles *) progress, body .bvi-body[data-bvi-theme=blue] *:not(.bvi-no-styles, .bvi-no-styles *) meter {
   accent-color: var(--bvi-site-color);
   background-color: var(--bvi-site-bg) !important;
   border: 0.125rem solid var(--bvi-site-color) !important;
 }
-body .bvi-body[data-bvi-theme=blue] *:not(.bvi-no-styles) progress::-webkit-progress-bar {
+body .bvi-body[data-bvi-theme=blue] *:not(.bvi-no-styles, .bvi-no-styles *) progress::-webkit-progress-bar {
   background-color: var(--bvi-site-bg);
 }
-body .bvi-body[data-bvi-theme=blue] *:not(.bvi-no-styles) progress::-webkit-progress-value, body .bvi-body[data-bvi-theme=blue] *:not(.bvi-no-styles) progress::-moz-progress-bar {
+body .bvi-body[data-bvi-theme=blue] *:not(.bvi-no-styles, .bvi-no-styles *) progress::-webkit-progress-value {
   background-color: var(--bvi-site-color);
 }
-body .bvi-body[data-bvi-theme=blue] *:not(.bvi-no-styles) :disabled {
+body .bvi-body[data-bvi-theme=blue] *:not(.bvi-no-styles, .bvi-no-styles *) progress::-moz-progress-bar {
+  background-color: var(--bvi-site-color);
+}
+body .bvi-body[data-bvi-theme=blue] *:not(.bvi-no-styles, .bvi-no-styles *) :disabled {
   opacity: 0.65;
   cursor: not-allowed;
 }
-body .bvi-body[data-bvi-theme=blue] *:not(.bvi-no-styles) :is(input, select, textarea, button):focus-visible {
+body .bvi-body[data-bvi-theme=blue] *:not(.bvi-no-styles, .bvi-no-styles *) :is(input, select, textarea, button):focus-visible {
   outline: 0.1875rem solid var(--bvi-site-color) !important;
   outline-offset: 0.125rem;
 }
-body .bvi-body[data-bvi-theme=blue] *:not(.bvi-no-styles) .bvi-link:not(.bvi-no-styles) {
+body .bvi-body[data-bvi-theme=blue] *:not(.bvi-no-styles, .bvi-no-styles *) .bvi-link:not(.bvi-no-styles, .bvi-no-styles *) {
   color: var(--bvi-site-color) !important;
   background-color: transparent !important;
   outline: 0 !important;
   text-decoration: none !important;
 }
-body .bvi-body[data-bvi-theme=blue] *:not(.bvi-no-styles) .bvi-link:not(.bvi-no-styles).disabled {
+body .bvi-body[data-bvi-theme=blue] *:not(.bvi-no-styles, .bvi-no-styles *) .bvi-link:not(.bvi-no-styles, .bvi-no-styles *).disabled {
   color: var(--bvi-site-color) !important;
   border: 0.125rem dashed var(--bvi-site-color) !important;
   opacity: 0.8;
@@ -1218,64 +1257,60 @@ body .bvi-body[data-bvi-theme=blue] *:not(.bvi-no-styles) .bvi-link:not(.bvi-no-
   cursor: no-drop;
   text-decoration: none !important;
 }
-body .bvi-body[data-bvi-theme=blue] *:not(.bvi-no-styles) .bvi-link:not(.bvi-no-styles).disabled:focus {
+body .bvi-body[data-bvi-theme=blue] *:not(.bvi-no-styles, .bvi-no-styles *) .bvi-link:not(.bvi-no-styles, .bvi-no-styles *).disabled:focus {
   color: var(--bvi-site-color) !important;
   border: 0.125rem dashed var(--bvi-site-color) !important;
   text-decoration: none !important;
 }
-body .bvi-body[data-bvi-theme=blue] *:not(.bvi-no-styles) .bvi-link:not(.bvi-no-styles):hover {
+body .bvi-body[data-bvi-theme=blue] *:not(.bvi-no-styles, .bvi-no-styles *) .bvi-link:not(.bvi-no-styles, .bvi-no-styles *):hover {
   color: var(--bvi-site-bg) !important;
   background-color: var(--bvi-site-color) !important;
   text-decoration: none !important;
 }
-body .bvi-body[data-bvi-theme=blue] *:not(.bvi-no-styles) .bvi-link:not(.bvi-no-styles):focus {
+body .bvi-body[data-bvi-theme=blue] *:not(.bvi-no-styles, .bvi-no-styles *) .bvi-link:not(.bvi-no-styles, .bvi-no-styles *):focus {
   color: var(--bvi-site-color) !important;
   background-color: var(--bvi-site-bg) !important;
   text-decoration: none !important;
 }
-body .bvi-body[data-bvi-theme=blue] *:not(.bvi-no-styles) .bvi-link:not(.bvi-no-styles):focus-visible {
+body .bvi-body[data-bvi-theme=blue] *:not(.bvi-no-styles, .bvi-no-styles *) .bvi-link:not(.bvi-no-styles, .bvi-no-styles *):focus-visible {
   outline: 0.1875rem solid var(--bvi-site-color) !important;
   outline-offset: 0.125rem;
 }
-body .bvi-body[data-bvi-theme=blue] *:not(.bvi-no-styles)::selection {
+body .bvi-body[data-bvi-theme=blue] *:not(.bvi-no-styles, .bvi-no-styles *)::selection {
   background-color: var(--bvi-site-color) !important;
   color: var(--bvi-site-bg) !important;
 }
-body .bvi-body[data-bvi-theme=blue] *:not(.bvi-no-styles) a:not(.bvi-no-styles) {
+body .bvi-body[data-bvi-theme=blue] *:not(.bvi-no-styles, .bvi-no-styles *) a:not(.bvi-no-styles, .bvi-no-styles *) {
   color: var(--bvi-site-color) !important;
   background-color: transparent !important;
 }
-body .bvi-body[data-bvi-theme=blue] *:not(.bvi-no-styles) a:not(.bvi-no-styles):focus-visible {
+body .bvi-body[data-bvi-theme=blue] *:not(.bvi-no-styles, .bvi-no-styles *) a:not(.bvi-no-styles, .bvi-no-styles *):focus-visible {
   outline: 0.1875rem solid var(--bvi-site-color) !important;
   outline-offset: 0.125rem;
 }
-body .bvi-body[data-bvi-theme=blue] *:not(.bvi-no-styles) a:not(.bvi-no-styles).active {
+body .bvi-body[data-bvi-theme=blue] *:not(.bvi-no-styles, .bvi-no-styles *) a:not(.bvi-no-styles, .bvi-no-styles *).active {
   color: var(--bvi-site-color) !important;
   background-color: var(--bvi-site-bg) !important;
 }
-body .bvi-body[data-bvi-theme=blue] *:not(.bvi-no-styles) a:not(.bvi-no-styles):hover:not(.bvi-no-styles) {
+body .bvi-body[data-bvi-theme=blue] *:not(.bvi-no-styles, .bvi-no-styles *) a:not(.bvi-no-styles, .bvi-no-styles *):hover:not(.bvi-no-styles, .bvi-no-styles *) {
   color: var(--bvi-site-bg) !important;
   background-color: var(--bvi-site-color) !important;
 }
-body .bvi-body[data-bvi-theme=blue] *:not(.bvi-no-styles) a:not(.bvi-no-styles):hover:not(.bvi-no-styles):after {
+body .bvi-body[data-bvi-theme=blue] *:not(.bvi-no-styles, .bvi-no-styles *) a:not(.bvi-no-styles, .bvi-no-styles *):hover:not(.bvi-no-styles, .bvi-no-styles *):after {
   background-color: transparent !important;
   color: var(--bvi-site-bg) !important;
   border-color: transparent !important;
 }
-body .bvi-body[data-bvi-theme=blue] *:not(.bvi-no-styles) a:not(.bvi-no-styles):hover:not(.bvi-no-styles):before {
+body .bvi-body[data-bvi-theme=blue] *:not(.bvi-no-styles, .bvi-no-styles *) a:not(.bvi-no-styles, .bvi-no-styles *):hover:not(.bvi-no-styles, .bvi-no-styles *):before {
   background-color: transparent !important;
   color: var(--bvi-site-bg) !important;
   border-color: transparent !important;
 }
-body .bvi-body[data-bvi-theme=blue] *:not(.bvi-no-styles) button:not(.bvi-no-styles):not(.bvi-link), body .bvi-body[data-bvi-theme=blue] *:not(.bvi-no-styles) input[type=submit]:not(.bvi-no-styles), body .bvi-body[data-bvi-theme=blue] *:not(.bvi-no-styles) input[type=button]:not(.bvi-no-styles), body .bvi-body[data-bvi-theme=blue] *:not(.bvi-no-styles) button[type=submit]:not(.bvi-no-styles):not(.bvi-link), body .bvi-body[data-bvi-theme=blue] *:not(.bvi-no-styles) button[type=button]:not(.bvi-no-styles):not(.bvi-link) {
+body .bvi-body[data-bvi-theme=blue] *:not(.bvi-no-styles, .bvi-no-styles *) :is(button, input[type=submit], input[type=button]):not(.bvi-no-styles, .bvi-no-styles *, .bvi-link) {
   color: var(--bvi-site-bg) !important;
   background-color: var(--bvi-site-color) !important;
 }
-body .bvi-body[data-bvi-theme=blue] *:not(.bvi-no-styles) button:hover:not(.bvi-link).active, body .bvi-body[data-bvi-theme=blue] *:not(.bvi-no-styles) input[type=button]:hover:not(.bvi-no-styles).active, body .bvi-body[data-bvi-theme=blue] *:not(.bvi-no-styles) input[type=submit]:hover:not(.bvi-no-styles).active, body .bvi-body[data-bvi-theme=blue] *:not(.bvi-no-styles) button[type=submit]:hover:not(.bvi-no-styles):not(.bvi-link).active, body .bvi-body[data-bvi-theme=blue] *:not(.bvi-no-styles) button[type=button]:hover:not(.bvi-no-styles):not(.bvi-link).active {
-  color: var(--bvi-site-bg) !important;
-  background-color: var(--bvi-site-color) !important;
-}
-body .bvi-body[data-bvi-theme=blue] *:not(.bvi-no-styles) button:hover:not(.bvi-link):hover, body .bvi-body[data-bvi-theme=blue] *:not(.bvi-no-styles) input[type=button]:hover:not(.bvi-no-styles):hover, body .bvi-body[data-bvi-theme=blue] *:not(.bvi-no-styles) input[type=submit]:hover:not(.bvi-no-styles):hover, body .bvi-body[data-bvi-theme=blue] *:not(.bvi-no-styles) button[type=submit]:hover:not(.bvi-no-styles):not(.bvi-link):hover, body .bvi-body[data-bvi-theme=blue] *:not(.bvi-no-styles) button[type=button]:hover:not(.bvi-no-styles):not(.bvi-link):hover {
+body .bvi-body[data-bvi-theme=blue] *:not(.bvi-no-styles, .bvi-no-styles *) :is(button, input[type=button], input[type=submit]):not(.bvi-no-styles, .bvi-no-styles *, .bvi-link):is(:hover, .active) {
   color: var(--bvi-site-bg) !important;
   background-color: var(--bvi-site-color) !important;
 }
@@ -1289,7 +1324,7 @@ body .bvi-body[data-bvi-theme=brown]:not(.bvi-no-styles) {
   box-shadow: none !important;
   text-shadow: none !important;
 }
-body .bvi-body[data-bvi-theme=brown] *:not(.bvi-no-styles) {
+body .bvi-body[data-bvi-theme=brown] *:not(.bvi-no-styles, .bvi-no-styles *) {
   background-color: var(--bvi-site-bg) !important;
   color: var(--bvi-site-color) !important;
   fill: var(--bvi-site-color) !important;
@@ -1297,11 +1332,11 @@ body .bvi-body[data-bvi-theme=brown] *:not(.bvi-no-styles) {
   box-shadow: none !important;
   text-shadow: none !important;
 }
-body .bvi-body[data-bvi-theme=brown] *:not(.bvi-no-styles) .bvi-speech-link,
-body .bvi-body[data-bvi-theme=brown] *:not(.bvi-no-styles) .bvi-speech-text {
+body .bvi-body[data-bvi-theme=brown] *:not(.bvi-no-styles, .bvi-no-styles *) .bvi-speech-link,
+body .bvi-body[data-bvi-theme=brown] *:not(.bvi-no-styles, .bvi-no-styles *) .bvi-speech-text {
   border-color: var(--bvi-site-color);
 }
-body .bvi-body[data-bvi-theme=brown] *:not(.bvi-no-styles) input[type=checkbox], body .bvi-body[data-bvi-theme=brown] *:not(.bvi-no-styles) input[type=radio] {
+body .bvi-body[data-bvi-theme=brown] *:not(.bvi-no-styles, .bvi-no-styles *) input[type=checkbox], body .bvi-body[data-bvi-theme=brown] *:not(.bvi-no-styles, .bvi-no-styles *) input[type=radio] {
   -webkit-appearance: none;
   appearance: none;
   display: inline-grid;
@@ -1315,27 +1350,27 @@ body .bvi-body[data-bvi-theme=brown] *:not(.bvi-no-styles) input[type=checkbox],
   border-radius: 0.125rem;
   cursor: pointer;
 }
-body .bvi-body[data-bvi-theme=brown] *:not(.bvi-no-styles) input[type=checkbox]::before, body .bvi-body[data-bvi-theme=brown] *:not(.bvi-no-styles) input[type=radio]::before {
+body .bvi-body[data-bvi-theme=brown] *:not(.bvi-no-styles, .bvi-no-styles *) input[type=checkbox]::before, body .bvi-body[data-bvi-theme=brown] *:not(.bvi-no-styles, .bvi-no-styles *) input[type=radio]::before {
   width: 0.625rem;
   height: 0.625rem;
   content: "";
   background-color: var(--bvi-site-color);
   transform: scale(0);
 }
-body .bvi-body[data-bvi-theme=brown] *:not(.bvi-no-styles) input[type=checkbox]:checked::before, body .bvi-body[data-bvi-theme=brown] *:not(.bvi-no-styles) input[type=radio]:checked::before {
+body .bvi-body[data-bvi-theme=brown] *:not(.bvi-no-styles, .bvi-no-styles *) input[type=checkbox]:checked::before, body .bvi-body[data-bvi-theme=brown] *:not(.bvi-no-styles, .bvi-no-styles *) input[type=radio]:checked::before {
   transform: scale(1);
 }
-body .bvi-body[data-bvi-theme=brown] *:not(.bvi-no-styles) input[type=checkbox]:focus-visible, body .bvi-body[data-bvi-theme=brown] *:not(.bvi-no-styles) input[type=radio]:focus-visible {
+body .bvi-body[data-bvi-theme=brown] *:not(.bvi-no-styles, .bvi-no-styles *) input[type=checkbox]:focus-visible, body .bvi-body[data-bvi-theme=brown] *:not(.bvi-no-styles, .bvi-no-styles *) input[type=radio]:focus-visible {
   outline: 0.1875rem solid var(--bvi-site-color);
   outline-offset: 0.125rem;
 }
-body .bvi-body[data-bvi-theme=brown] *:not(.bvi-no-styles) input[type=radio] {
+body .bvi-body[data-bvi-theme=brown] *:not(.bvi-no-styles, .bvi-no-styles *) input[type=radio] {
   border-radius: 50%;
 }
-body .bvi-body[data-bvi-theme=brown] *:not(.bvi-no-styles) input[type=radio]::before {
+body .bvi-body[data-bvi-theme=brown] *:not(.bvi-no-styles, .bvi-no-styles *) input[type=radio]::before {
   border-radius: 50%;
 }
-body .bvi-body[data-bvi-theme=brown] *:not(.bvi-no-styles) input:is([type=email],
+body .bvi-body[data-bvi-theme=brown] *:not(.bvi-no-styles, .bvi-no-styles *) input:is([type=email],
 [type=number],
 [type=password],
 [type=search],
@@ -1346,26 +1381,26 @@ body .bvi-body[data-bvi-theme=brown] *:not(.bvi-no-styles) input:is([type=email]
 [type=datetime-local],
 [type=month],
 [type=time],
-[type=week]), body .bvi-body[data-bvi-theme=brown] *:not(.bvi-no-styles) select, body .bvi-body[data-bvi-theme=brown] *:not(.bvi-no-styles) textarea {
+[type=week]), body .bvi-body[data-bvi-theme=brown] *:not(.bvi-no-styles, .bvi-no-styles *) select, body .bvi-body[data-bvi-theme=brown] *:not(.bvi-no-styles, .bvi-no-styles *) textarea {
   color: var(--bvi-site-color) !important;
   caret-color: var(--bvi-site-color);
   background-color: var(--bvi-site-bg) !important;
   border-color: var(--bvi-site-color) !important;
 }
-body .bvi-body[data-bvi-theme=brown] *:not(.bvi-no-styles) select option, body .bvi-body[data-bvi-theme=brown] *:not(.bvi-no-styles) select optgroup {
+body .bvi-body[data-bvi-theme=brown] *:not(.bvi-no-styles, .bvi-no-styles *) select option, body .bvi-body[data-bvi-theme=brown] *:not(.bvi-no-styles, .bvi-no-styles *) select optgroup {
   color: var(--bvi-site-color) !important;
   background-color: var(--bvi-site-bg) !important;
 }
-body .bvi-body[data-bvi-theme=brown] *:not(.bvi-no-styles) input::placeholder, body .bvi-body[data-bvi-theme=brown] *:not(.bvi-no-styles) textarea::placeholder {
+body .bvi-body[data-bvi-theme=brown] *:not(.bvi-no-styles, .bvi-no-styles *) input::placeholder, body .bvi-body[data-bvi-theme=brown] *:not(.bvi-no-styles, .bvi-no-styles *) textarea::placeholder {
   color: var(--bvi-site-color) !important;
   opacity: 0.75;
 }
-body .bvi-body[data-bvi-theme=brown] *:not(.bvi-no-styles) input:-webkit-autofill, body .bvi-body[data-bvi-theme=brown] *:not(.bvi-no-styles) input:-webkit-autofill:hover, body .bvi-body[data-bvi-theme=brown] *:not(.bvi-no-styles) input:-webkit-autofill:focus {
+body .bvi-body[data-bvi-theme=brown] *:not(.bvi-no-styles, .bvi-no-styles *) input:-webkit-autofill, body .bvi-body[data-bvi-theme=brown] *:not(.bvi-no-styles, .bvi-no-styles *) input:-webkit-autofill:hover, body .bvi-body[data-bvi-theme=brown] *:not(.bvi-no-styles, .bvi-no-styles *) input:-webkit-autofill:focus {
   -webkit-text-fill-color: var(--bvi-site-color);
   box-shadow: 0 0 0 100rem var(--bvi-site-bg) inset !important;
   caret-color: var(--bvi-site-color);
 }
-body .bvi-body[data-bvi-theme=brown] *:not(.bvi-no-styles) input[type=color] {
+body .bvi-body[data-bvi-theme=brown] *:not(.bvi-no-styles, .bvi-no-styles *) input[type=color] {
   width: 2.75rem;
   min-height: 2.25rem;
   padding: 0.125rem;
@@ -1374,19 +1409,19 @@ body .bvi-body[data-bvi-theme=brown] *:not(.bvi-no-styles) input[type=color] {
   border-radius: 0.125rem;
   cursor: pointer;
 }
-body .bvi-body[data-bvi-theme=brown] *:not(.bvi-no-styles) input[type=file] {
+body .bvi-body[data-bvi-theme=brown] *:not(.bvi-no-styles, .bvi-no-styles *) input[type=file] {
   color: var(--bvi-site-color) !important;
   background-color: var(--bvi-site-bg) !important;
   border: 0.125rem solid var(--bvi-site-color) !important;
 }
-body .bvi-body[data-bvi-theme=brown] *:not(.bvi-no-styles) input[type=file]::file-selector-button {
+body .bvi-body[data-bvi-theme=brown] *:not(.bvi-no-styles, .bvi-no-styles *) input[type=file]::file-selector-button {
   margin-right: 0.5rem;
   color: var(--bvi-site-bg);
   background-color: var(--bvi-site-color);
   border: 0.125rem solid var(--bvi-site-color);
   cursor: pointer;
 }
-body .bvi-body[data-bvi-theme=brown] *:not(.bvi-no-styles) input[type=range] {
+body .bvi-body[data-bvi-theme=brown] *:not(.bvi-no-styles, .bvi-no-styles *) input[type=range] {
   height: 1.5rem;
   padding: 0;
   appearance: none;
@@ -1394,11 +1429,11 @@ body .bvi-body[data-bvi-theme=brown] *:not(.bvi-no-styles) input[type=range] {
   border: 0 !important;
   cursor: pointer;
 }
-body .bvi-body[data-bvi-theme=brown] *:not(.bvi-no-styles) input[type=range]::-webkit-slider-runnable-track {
+body .bvi-body[data-bvi-theme=brown] *:not(.bvi-no-styles, .bvi-no-styles *) input[type=range]::-webkit-slider-runnable-track {
   height: 0.25rem;
   background-color: var(--bvi-site-color);
 }
-body .bvi-body[data-bvi-theme=brown] *:not(.bvi-no-styles) input[type=range]::-webkit-slider-thumb {
+body .bvi-body[data-bvi-theme=brown] *:not(.bvi-no-styles, .bvi-no-styles *) input[type=range]::-webkit-slider-thumb {
   width: 1rem;
   height: 1rem;
   margin-top: -0.375rem;
@@ -1407,43 +1442,46 @@ body .bvi-body[data-bvi-theme=brown] *:not(.bvi-no-styles) input[type=range]::-w
   border: 0.125rem solid var(--bvi-site-color);
   border-radius: 50%;
 }
-body .bvi-body[data-bvi-theme=brown] *:not(.bvi-no-styles) input[type=range]::-moz-range-track {
+body .bvi-body[data-bvi-theme=brown] *:not(.bvi-no-styles, .bvi-no-styles *) input[type=range]::-moz-range-track {
   height: 0.25rem;
   background-color: var(--bvi-site-color);
 }
-body .bvi-body[data-bvi-theme=brown] *:not(.bvi-no-styles) input[type=range]::-moz-range-thumb {
+body .bvi-body[data-bvi-theme=brown] *:not(.bvi-no-styles, .bvi-no-styles *) input[type=range]::-moz-range-thumb {
   width: 0.75rem;
   height: 0.75rem;
   background-color: var(--bvi-site-bg);
   border: 0.125rem solid var(--bvi-site-color);
   border-radius: 50%;
 }
-body .bvi-body[data-bvi-theme=brown] *:not(.bvi-no-styles) progress, body .bvi-body[data-bvi-theme=brown] *:not(.bvi-no-styles) meter {
+body .bvi-body[data-bvi-theme=brown] *:not(.bvi-no-styles, .bvi-no-styles *) progress, body .bvi-body[data-bvi-theme=brown] *:not(.bvi-no-styles, .bvi-no-styles *) meter {
   accent-color: var(--bvi-site-color);
   background-color: var(--bvi-site-bg) !important;
   border: 0.125rem solid var(--bvi-site-color) !important;
 }
-body .bvi-body[data-bvi-theme=brown] *:not(.bvi-no-styles) progress::-webkit-progress-bar {
+body .bvi-body[data-bvi-theme=brown] *:not(.bvi-no-styles, .bvi-no-styles *) progress::-webkit-progress-bar {
   background-color: var(--bvi-site-bg);
 }
-body .bvi-body[data-bvi-theme=brown] *:not(.bvi-no-styles) progress::-webkit-progress-value, body .bvi-body[data-bvi-theme=brown] *:not(.bvi-no-styles) progress::-moz-progress-bar {
+body .bvi-body[data-bvi-theme=brown] *:not(.bvi-no-styles, .bvi-no-styles *) progress::-webkit-progress-value {
   background-color: var(--bvi-site-color);
 }
-body .bvi-body[data-bvi-theme=brown] *:not(.bvi-no-styles) :disabled {
+body .bvi-body[data-bvi-theme=brown] *:not(.bvi-no-styles, .bvi-no-styles *) progress::-moz-progress-bar {
+  background-color: var(--bvi-site-color);
+}
+body .bvi-body[data-bvi-theme=brown] *:not(.bvi-no-styles, .bvi-no-styles *) :disabled {
   opacity: 0.65;
   cursor: not-allowed;
 }
-body .bvi-body[data-bvi-theme=brown] *:not(.bvi-no-styles) :is(input, select, textarea, button):focus-visible {
+body .bvi-body[data-bvi-theme=brown] *:not(.bvi-no-styles, .bvi-no-styles *) :is(input, select, textarea, button):focus-visible {
   outline: 0.1875rem solid var(--bvi-site-color) !important;
   outline-offset: 0.125rem;
 }
-body .bvi-body[data-bvi-theme=brown] *:not(.bvi-no-styles) .bvi-link:not(.bvi-no-styles) {
+body .bvi-body[data-bvi-theme=brown] *:not(.bvi-no-styles, .bvi-no-styles *) .bvi-link:not(.bvi-no-styles, .bvi-no-styles *) {
   color: var(--bvi-site-color) !important;
   background-color: transparent !important;
   outline: 0 !important;
   text-decoration: none !important;
 }
-body .bvi-body[data-bvi-theme=brown] *:not(.bvi-no-styles) .bvi-link:not(.bvi-no-styles).disabled {
+body .bvi-body[data-bvi-theme=brown] *:not(.bvi-no-styles, .bvi-no-styles *) .bvi-link:not(.bvi-no-styles, .bvi-no-styles *).disabled {
   color: var(--bvi-site-color) !important;
   border: 0.125rem dashed var(--bvi-site-color) !important;
   opacity: 0.8;
@@ -1451,64 +1489,60 @@ body .bvi-body[data-bvi-theme=brown] *:not(.bvi-no-styles) .bvi-link:not(.bvi-no
   cursor: no-drop;
   text-decoration: none !important;
 }
-body .bvi-body[data-bvi-theme=brown] *:not(.bvi-no-styles) .bvi-link:not(.bvi-no-styles).disabled:focus {
+body .bvi-body[data-bvi-theme=brown] *:not(.bvi-no-styles, .bvi-no-styles *) .bvi-link:not(.bvi-no-styles, .bvi-no-styles *).disabled:focus {
   color: var(--bvi-site-color) !important;
   border: 0.125rem dashed var(--bvi-site-color) !important;
   text-decoration: none !important;
 }
-body .bvi-body[data-bvi-theme=brown] *:not(.bvi-no-styles) .bvi-link:not(.bvi-no-styles):hover {
+body .bvi-body[data-bvi-theme=brown] *:not(.bvi-no-styles, .bvi-no-styles *) .bvi-link:not(.bvi-no-styles, .bvi-no-styles *):hover {
   color: var(--bvi-site-bg) !important;
   background-color: var(--bvi-site-color) !important;
   text-decoration: none !important;
 }
-body .bvi-body[data-bvi-theme=brown] *:not(.bvi-no-styles) .bvi-link:not(.bvi-no-styles):focus {
+body .bvi-body[data-bvi-theme=brown] *:not(.bvi-no-styles, .bvi-no-styles *) .bvi-link:not(.bvi-no-styles, .bvi-no-styles *):focus {
   color: var(--bvi-site-color) !important;
   background-color: var(--bvi-site-bg) !important;
   text-decoration: none !important;
 }
-body .bvi-body[data-bvi-theme=brown] *:not(.bvi-no-styles) .bvi-link:not(.bvi-no-styles):focus-visible {
+body .bvi-body[data-bvi-theme=brown] *:not(.bvi-no-styles, .bvi-no-styles *) .bvi-link:not(.bvi-no-styles, .bvi-no-styles *):focus-visible {
   outline: 0.1875rem solid var(--bvi-site-color) !important;
   outline-offset: 0.125rem;
 }
-body .bvi-body[data-bvi-theme=brown] *:not(.bvi-no-styles)::selection {
+body .bvi-body[data-bvi-theme=brown] *:not(.bvi-no-styles, .bvi-no-styles *)::selection {
   background-color: var(--bvi-site-color) !important;
   color: var(--bvi-site-bg) !important;
 }
-body .bvi-body[data-bvi-theme=brown] *:not(.bvi-no-styles) a:not(.bvi-no-styles) {
+body .bvi-body[data-bvi-theme=brown] *:not(.bvi-no-styles, .bvi-no-styles *) a:not(.bvi-no-styles, .bvi-no-styles *) {
   color: var(--bvi-site-color) !important;
   background-color: transparent !important;
 }
-body .bvi-body[data-bvi-theme=brown] *:not(.bvi-no-styles) a:not(.bvi-no-styles):focus-visible {
+body .bvi-body[data-bvi-theme=brown] *:not(.bvi-no-styles, .bvi-no-styles *) a:not(.bvi-no-styles, .bvi-no-styles *):focus-visible {
   outline: 0.1875rem solid var(--bvi-site-color) !important;
   outline-offset: 0.125rem;
 }
-body .bvi-body[data-bvi-theme=brown] *:not(.bvi-no-styles) a:not(.bvi-no-styles).active {
+body .bvi-body[data-bvi-theme=brown] *:not(.bvi-no-styles, .bvi-no-styles *) a:not(.bvi-no-styles, .bvi-no-styles *).active {
   color: var(--bvi-site-color) !important;
   background-color: var(--bvi-site-bg) !important;
 }
-body .bvi-body[data-bvi-theme=brown] *:not(.bvi-no-styles) a:not(.bvi-no-styles):hover:not(.bvi-no-styles) {
+body .bvi-body[data-bvi-theme=brown] *:not(.bvi-no-styles, .bvi-no-styles *) a:not(.bvi-no-styles, .bvi-no-styles *):hover:not(.bvi-no-styles, .bvi-no-styles *) {
   color: var(--bvi-site-bg) !important;
   background-color: var(--bvi-site-color) !important;
 }
-body .bvi-body[data-bvi-theme=brown] *:not(.bvi-no-styles) a:not(.bvi-no-styles):hover:not(.bvi-no-styles):after {
+body .bvi-body[data-bvi-theme=brown] *:not(.bvi-no-styles, .bvi-no-styles *) a:not(.bvi-no-styles, .bvi-no-styles *):hover:not(.bvi-no-styles, .bvi-no-styles *):after {
   background-color: transparent !important;
   color: var(--bvi-site-bg) !important;
   border-color: transparent !important;
 }
-body .bvi-body[data-bvi-theme=brown] *:not(.bvi-no-styles) a:not(.bvi-no-styles):hover:not(.bvi-no-styles):before {
+body .bvi-body[data-bvi-theme=brown] *:not(.bvi-no-styles, .bvi-no-styles *) a:not(.bvi-no-styles, .bvi-no-styles *):hover:not(.bvi-no-styles, .bvi-no-styles *):before {
   background-color: transparent !important;
   color: var(--bvi-site-bg) !important;
   border-color: transparent !important;
 }
-body .bvi-body[data-bvi-theme=brown] *:not(.bvi-no-styles) button:not(.bvi-no-styles):not(.bvi-link), body .bvi-body[data-bvi-theme=brown] *:not(.bvi-no-styles) input[type=submit]:not(.bvi-no-styles), body .bvi-body[data-bvi-theme=brown] *:not(.bvi-no-styles) input[type=button]:not(.bvi-no-styles), body .bvi-body[data-bvi-theme=brown] *:not(.bvi-no-styles) button[type=submit]:not(.bvi-no-styles):not(.bvi-link), body .bvi-body[data-bvi-theme=brown] *:not(.bvi-no-styles) button[type=button]:not(.bvi-no-styles):not(.bvi-link) {
+body .bvi-body[data-bvi-theme=brown] *:not(.bvi-no-styles, .bvi-no-styles *) :is(button, input[type=submit], input[type=button]):not(.bvi-no-styles, .bvi-no-styles *, .bvi-link) {
   color: var(--bvi-site-bg) !important;
   background-color: var(--bvi-site-color) !important;
 }
-body .bvi-body[data-bvi-theme=brown] *:not(.bvi-no-styles) button:hover:not(.bvi-link).active, body .bvi-body[data-bvi-theme=brown] *:not(.bvi-no-styles) input[type=button]:hover:not(.bvi-no-styles).active, body .bvi-body[data-bvi-theme=brown] *:not(.bvi-no-styles) input[type=submit]:hover:not(.bvi-no-styles).active, body .bvi-body[data-bvi-theme=brown] *:not(.bvi-no-styles) button[type=submit]:hover:not(.bvi-no-styles):not(.bvi-link).active, body .bvi-body[data-bvi-theme=brown] *:not(.bvi-no-styles) button[type=button]:hover:not(.bvi-no-styles):not(.bvi-link).active {
-  color: var(--bvi-site-bg) !important;
-  background-color: var(--bvi-site-color) !important;
-}
-body .bvi-body[data-bvi-theme=brown] *:not(.bvi-no-styles) button:hover:not(.bvi-link):hover, body .bvi-body[data-bvi-theme=brown] *:not(.bvi-no-styles) input[type=button]:hover:not(.bvi-no-styles):hover, body .bvi-body[data-bvi-theme=brown] *:not(.bvi-no-styles) input[type=submit]:hover:not(.bvi-no-styles):hover, body .bvi-body[data-bvi-theme=brown] *:not(.bvi-no-styles) button[type=submit]:hover:not(.bvi-no-styles):not(.bvi-link):hover, body .bvi-body[data-bvi-theme=brown] *:not(.bvi-no-styles) button[type=button]:hover:not(.bvi-no-styles):not(.bvi-link):hover {
+body .bvi-body[data-bvi-theme=brown] *:not(.bvi-no-styles, .bvi-no-styles *) :is(button, input[type=button], input[type=submit]):not(.bvi-no-styles, .bvi-no-styles *, .bvi-link):is(:hover, .active) {
   color: var(--bvi-site-bg) !important;
   background-color: var(--bvi-site-color) !important;
 }
@@ -1522,7 +1556,7 @@ body .bvi-body[data-bvi-theme=green]:not(.bvi-no-styles) {
   box-shadow: none !important;
   text-shadow: none !important;
 }
-body .bvi-body[data-bvi-theme=green] *:not(.bvi-no-styles) {
+body .bvi-body[data-bvi-theme=green] *:not(.bvi-no-styles, .bvi-no-styles *) {
   background-color: var(--bvi-site-bg) !important;
   color: var(--bvi-site-color) !important;
   fill: var(--bvi-site-color) !important;
@@ -1530,11 +1564,11 @@ body .bvi-body[data-bvi-theme=green] *:not(.bvi-no-styles) {
   box-shadow: none !important;
   text-shadow: none !important;
 }
-body .bvi-body[data-bvi-theme=green] *:not(.bvi-no-styles) .bvi-speech-link,
-body .bvi-body[data-bvi-theme=green] *:not(.bvi-no-styles) .bvi-speech-text {
+body .bvi-body[data-bvi-theme=green] *:not(.bvi-no-styles, .bvi-no-styles *) .bvi-speech-link,
+body .bvi-body[data-bvi-theme=green] *:not(.bvi-no-styles, .bvi-no-styles *) .bvi-speech-text {
   border-color: var(--bvi-site-color);
 }
-body .bvi-body[data-bvi-theme=green] *:not(.bvi-no-styles) input[type=checkbox], body .bvi-body[data-bvi-theme=green] *:not(.bvi-no-styles) input[type=radio] {
+body .bvi-body[data-bvi-theme=green] *:not(.bvi-no-styles, .bvi-no-styles *) input[type=checkbox], body .bvi-body[data-bvi-theme=green] *:not(.bvi-no-styles, .bvi-no-styles *) input[type=radio] {
   -webkit-appearance: none;
   appearance: none;
   display: inline-grid;
@@ -1548,27 +1582,27 @@ body .bvi-body[data-bvi-theme=green] *:not(.bvi-no-styles) input[type=checkbox],
   border-radius: 0.125rem;
   cursor: pointer;
 }
-body .bvi-body[data-bvi-theme=green] *:not(.bvi-no-styles) input[type=checkbox]::before, body .bvi-body[data-bvi-theme=green] *:not(.bvi-no-styles) input[type=radio]::before {
+body .bvi-body[data-bvi-theme=green] *:not(.bvi-no-styles, .bvi-no-styles *) input[type=checkbox]::before, body .bvi-body[data-bvi-theme=green] *:not(.bvi-no-styles, .bvi-no-styles *) input[type=radio]::before {
   width: 0.625rem;
   height: 0.625rem;
   content: "";
   background-color: var(--bvi-site-color);
   transform: scale(0);
 }
-body .bvi-body[data-bvi-theme=green] *:not(.bvi-no-styles) input[type=checkbox]:checked::before, body .bvi-body[data-bvi-theme=green] *:not(.bvi-no-styles) input[type=radio]:checked::before {
+body .bvi-body[data-bvi-theme=green] *:not(.bvi-no-styles, .bvi-no-styles *) input[type=checkbox]:checked::before, body .bvi-body[data-bvi-theme=green] *:not(.bvi-no-styles, .bvi-no-styles *) input[type=radio]:checked::before {
   transform: scale(1);
 }
-body .bvi-body[data-bvi-theme=green] *:not(.bvi-no-styles) input[type=checkbox]:focus-visible, body .bvi-body[data-bvi-theme=green] *:not(.bvi-no-styles) input[type=radio]:focus-visible {
+body .bvi-body[data-bvi-theme=green] *:not(.bvi-no-styles, .bvi-no-styles *) input[type=checkbox]:focus-visible, body .bvi-body[data-bvi-theme=green] *:not(.bvi-no-styles, .bvi-no-styles *) input[type=radio]:focus-visible {
   outline: 0.1875rem solid var(--bvi-site-color);
   outline-offset: 0.125rem;
 }
-body .bvi-body[data-bvi-theme=green] *:not(.bvi-no-styles) input[type=radio] {
+body .bvi-body[data-bvi-theme=green] *:not(.bvi-no-styles, .bvi-no-styles *) input[type=radio] {
   border-radius: 50%;
 }
-body .bvi-body[data-bvi-theme=green] *:not(.bvi-no-styles) input[type=radio]::before {
+body .bvi-body[data-bvi-theme=green] *:not(.bvi-no-styles, .bvi-no-styles *) input[type=radio]::before {
   border-radius: 50%;
 }
-body .bvi-body[data-bvi-theme=green] *:not(.bvi-no-styles) input:is([type=email],
+body .bvi-body[data-bvi-theme=green] *:not(.bvi-no-styles, .bvi-no-styles *) input:is([type=email],
 [type=number],
 [type=password],
 [type=search],
@@ -1579,26 +1613,26 @@ body .bvi-body[data-bvi-theme=green] *:not(.bvi-no-styles) input:is([type=email]
 [type=datetime-local],
 [type=month],
 [type=time],
-[type=week]), body .bvi-body[data-bvi-theme=green] *:not(.bvi-no-styles) select, body .bvi-body[data-bvi-theme=green] *:not(.bvi-no-styles) textarea {
+[type=week]), body .bvi-body[data-bvi-theme=green] *:not(.bvi-no-styles, .bvi-no-styles *) select, body .bvi-body[data-bvi-theme=green] *:not(.bvi-no-styles, .bvi-no-styles *) textarea {
   color: var(--bvi-site-color) !important;
   caret-color: var(--bvi-site-color);
   background-color: var(--bvi-site-bg) !important;
   border-color: var(--bvi-site-color) !important;
 }
-body .bvi-body[data-bvi-theme=green] *:not(.bvi-no-styles) select option, body .bvi-body[data-bvi-theme=green] *:not(.bvi-no-styles) select optgroup {
+body .bvi-body[data-bvi-theme=green] *:not(.bvi-no-styles, .bvi-no-styles *) select option, body .bvi-body[data-bvi-theme=green] *:not(.bvi-no-styles, .bvi-no-styles *) select optgroup {
   color: var(--bvi-site-color) !important;
   background-color: var(--bvi-site-bg) !important;
 }
-body .bvi-body[data-bvi-theme=green] *:not(.bvi-no-styles) input::placeholder, body .bvi-body[data-bvi-theme=green] *:not(.bvi-no-styles) textarea::placeholder {
+body .bvi-body[data-bvi-theme=green] *:not(.bvi-no-styles, .bvi-no-styles *) input::placeholder, body .bvi-body[data-bvi-theme=green] *:not(.bvi-no-styles, .bvi-no-styles *) textarea::placeholder {
   color: var(--bvi-site-color) !important;
   opacity: 0.75;
 }
-body .bvi-body[data-bvi-theme=green] *:not(.bvi-no-styles) input:-webkit-autofill, body .bvi-body[data-bvi-theme=green] *:not(.bvi-no-styles) input:-webkit-autofill:hover, body .bvi-body[data-bvi-theme=green] *:not(.bvi-no-styles) input:-webkit-autofill:focus {
+body .bvi-body[data-bvi-theme=green] *:not(.bvi-no-styles, .bvi-no-styles *) input:-webkit-autofill, body .bvi-body[data-bvi-theme=green] *:not(.bvi-no-styles, .bvi-no-styles *) input:-webkit-autofill:hover, body .bvi-body[data-bvi-theme=green] *:not(.bvi-no-styles, .bvi-no-styles *) input:-webkit-autofill:focus {
   -webkit-text-fill-color: var(--bvi-site-color);
   box-shadow: 0 0 0 100rem var(--bvi-site-bg) inset !important;
   caret-color: var(--bvi-site-color);
 }
-body .bvi-body[data-bvi-theme=green] *:not(.bvi-no-styles) input[type=color] {
+body .bvi-body[data-bvi-theme=green] *:not(.bvi-no-styles, .bvi-no-styles *) input[type=color] {
   width: 2.75rem;
   min-height: 2.25rem;
   padding: 0.125rem;
@@ -1607,19 +1641,19 @@ body .bvi-body[data-bvi-theme=green] *:not(.bvi-no-styles) input[type=color] {
   border-radius: 0.125rem;
   cursor: pointer;
 }
-body .bvi-body[data-bvi-theme=green] *:not(.bvi-no-styles) input[type=file] {
+body .bvi-body[data-bvi-theme=green] *:not(.bvi-no-styles, .bvi-no-styles *) input[type=file] {
   color: var(--bvi-site-color) !important;
   background-color: var(--bvi-site-bg) !important;
   border: 0.125rem solid var(--bvi-site-color) !important;
 }
-body .bvi-body[data-bvi-theme=green] *:not(.bvi-no-styles) input[type=file]::file-selector-button {
+body .bvi-body[data-bvi-theme=green] *:not(.bvi-no-styles, .bvi-no-styles *) input[type=file]::file-selector-button {
   margin-right: 0.5rem;
   color: var(--bvi-site-bg);
   background-color: var(--bvi-site-color);
   border: 0.125rem solid var(--bvi-site-color);
   cursor: pointer;
 }
-body .bvi-body[data-bvi-theme=green] *:not(.bvi-no-styles) input[type=range] {
+body .bvi-body[data-bvi-theme=green] *:not(.bvi-no-styles, .bvi-no-styles *) input[type=range] {
   height: 1.5rem;
   padding: 0;
   appearance: none;
@@ -1627,11 +1661,11 @@ body .bvi-body[data-bvi-theme=green] *:not(.bvi-no-styles) input[type=range] {
   border: 0 !important;
   cursor: pointer;
 }
-body .bvi-body[data-bvi-theme=green] *:not(.bvi-no-styles) input[type=range]::-webkit-slider-runnable-track {
+body .bvi-body[data-bvi-theme=green] *:not(.bvi-no-styles, .bvi-no-styles *) input[type=range]::-webkit-slider-runnable-track {
   height: 0.25rem;
   background-color: var(--bvi-site-color);
 }
-body .bvi-body[data-bvi-theme=green] *:not(.bvi-no-styles) input[type=range]::-webkit-slider-thumb {
+body .bvi-body[data-bvi-theme=green] *:not(.bvi-no-styles, .bvi-no-styles *) input[type=range]::-webkit-slider-thumb {
   width: 1rem;
   height: 1rem;
   margin-top: -0.375rem;
@@ -1640,43 +1674,46 @@ body .bvi-body[data-bvi-theme=green] *:not(.bvi-no-styles) input[type=range]::-w
   border: 0.125rem solid var(--bvi-site-color);
   border-radius: 50%;
 }
-body .bvi-body[data-bvi-theme=green] *:not(.bvi-no-styles) input[type=range]::-moz-range-track {
+body .bvi-body[data-bvi-theme=green] *:not(.bvi-no-styles, .bvi-no-styles *) input[type=range]::-moz-range-track {
   height: 0.25rem;
   background-color: var(--bvi-site-color);
 }
-body .bvi-body[data-bvi-theme=green] *:not(.bvi-no-styles) input[type=range]::-moz-range-thumb {
+body .bvi-body[data-bvi-theme=green] *:not(.bvi-no-styles, .bvi-no-styles *) input[type=range]::-moz-range-thumb {
   width: 0.75rem;
   height: 0.75rem;
   background-color: var(--bvi-site-bg);
   border: 0.125rem solid var(--bvi-site-color);
   border-radius: 50%;
 }
-body .bvi-body[data-bvi-theme=green] *:not(.bvi-no-styles) progress, body .bvi-body[data-bvi-theme=green] *:not(.bvi-no-styles) meter {
+body .bvi-body[data-bvi-theme=green] *:not(.bvi-no-styles, .bvi-no-styles *) progress, body .bvi-body[data-bvi-theme=green] *:not(.bvi-no-styles, .bvi-no-styles *) meter {
   accent-color: var(--bvi-site-color);
   background-color: var(--bvi-site-bg) !important;
   border: 0.125rem solid var(--bvi-site-color) !important;
 }
-body .bvi-body[data-bvi-theme=green] *:not(.bvi-no-styles) progress::-webkit-progress-bar {
+body .bvi-body[data-bvi-theme=green] *:not(.bvi-no-styles, .bvi-no-styles *) progress::-webkit-progress-bar {
   background-color: var(--bvi-site-bg);
 }
-body .bvi-body[data-bvi-theme=green] *:not(.bvi-no-styles) progress::-webkit-progress-value, body .bvi-body[data-bvi-theme=green] *:not(.bvi-no-styles) progress::-moz-progress-bar {
+body .bvi-body[data-bvi-theme=green] *:not(.bvi-no-styles, .bvi-no-styles *) progress::-webkit-progress-value {
   background-color: var(--bvi-site-color);
 }
-body .bvi-body[data-bvi-theme=green] *:not(.bvi-no-styles) :disabled {
+body .bvi-body[data-bvi-theme=green] *:not(.bvi-no-styles, .bvi-no-styles *) progress::-moz-progress-bar {
+  background-color: var(--bvi-site-color);
+}
+body .bvi-body[data-bvi-theme=green] *:not(.bvi-no-styles, .bvi-no-styles *) :disabled {
   opacity: 0.65;
   cursor: not-allowed;
 }
-body .bvi-body[data-bvi-theme=green] *:not(.bvi-no-styles) :is(input, select, textarea, button):focus-visible {
+body .bvi-body[data-bvi-theme=green] *:not(.bvi-no-styles, .bvi-no-styles *) :is(input, select, textarea, button):focus-visible {
   outline: 0.1875rem solid var(--bvi-site-color) !important;
   outline-offset: 0.125rem;
 }
-body .bvi-body[data-bvi-theme=green] *:not(.bvi-no-styles) .bvi-link:not(.bvi-no-styles) {
+body .bvi-body[data-bvi-theme=green] *:not(.bvi-no-styles, .bvi-no-styles *) .bvi-link:not(.bvi-no-styles, .bvi-no-styles *) {
   color: var(--bvi-site-color) !important;
   background-color: transparent !important;
   outline: 0 !important;
   text-decoration: none !important;
 }
-body .bvi-body[data-bvi-theme=green] *:not(.bvi-no-styles) .bvi-link:not(.bvi-no-styles).disabled {
+body .bvi-body[data-bvi-theme=green] *:not(.bvi-no-styles, .bvi-no-styles *) .bvi-link:not(.bvi-no-styles, .bvi-no-styles *).disabled {
   color: var(--bvi-site-color) !important;
   border: 0.125rem dashed var(--bvi-site-color) !important;
   opacity: 0.8;
@@ -1684,1151 +1721,1120 @@ body .bvi-body[data-bvi-theme=green] *:not(.bvi-no-styles) .bvi-link:not(.bvi-no
   cursor: no-drop;
   text-decoration: none !important;
 }
-body .bvi-body[data-bvi-theme=green] *:not(.bvi-no-styles) .bvi-link:not(.bvi-no-styles).disabled:focus {
+body .bvi-body[data-bvi-theme=green] *:not(.bvi-no-styles, .bvi-no-styles *) .bvi-link:not(.bvi-no-styles, .bvi-no-styles *).disabled:focus {
   color: var(--bvi-site-color) !important;
   border: 0.125rem dashed var(--bvi-site-color) !important;
   text-decoration: none !important;
 }
-body .bvi-body[data-bvi-theme=green] *:not(.bvi-no-styles) .bvi-link:not(.bvi-no-styles):hover {
+body .bvi-body[data-bvi-theme=green] *:not(.bvi-no-styles, .bvi-no-styles *) .bvi-link:not(.bvi-no-styles, .bvi-no-styles *):hover {
   color: var(--bvi-site-bg) !important;
   background-color: var(--bvi-site-color) !important;
   text-decoration: none !important;
 }
-body .bvi-body[data-bvi-theme=green] *:not(.bvi-no-styles) .bvi-link:not(.bvi-no-styles):focus {
+body .bvi-body[data-bvi-theme=green] *:not(.bvi-no-styles, .bvi-no-styles *) .bvi-link:not(.bvi-no-styles, .bvi-no-styles *):focus {
   color: var(--bvi-site-color) !important;
   background-color: var(--bvi-site-bg) !important;
   text-decoration: none !important;
 }
-body .bvi-body[data-bvi-theme=green] *:not(.bvi-no-styles) .bvi-link:not(.bvi-no-styles):focus-visible {
+body .bvi-body[data-bvi-theme=green] *:not(.bvi-no-styles, .bvi-no-styles *) .bvi-link:not(.bvi-no-styles, .bvi-no-styles *):focus-visible {
   outline: 0.1875rem solid var(--bvi-site-color) !important;
   outline-offset: 0.125rem;
 }
-body .bvi-body[data-bvi-theme=green] *:not(.bvi-no-styles)::selection {
+body .bvi-body[data-bvi-theme=green] *:not(.bvi-no-styles, .bvi-no-styles *)::selection {
   background-color: var(--bvi-site-color) !important;
   color: var(--bvi-site-bg) !important;
 }
-body .bvi-body[data-bvi-theme=green] *:not(.bvi-no-styles) a:not(.bvi-no-styles) {
+body .bvi-body[data-bvi-theme=green] *:not(.bvi-no-styles, .bvi-no-styles *) a:not(.bvi-no-styles, .bvi-no-styles *) {
   color: var(--bvi-site-color) !important;
   background-color: transparent !important;
 }
-body .bvi-body[data-bvi-theme=green] *:not(.bvi-no-styles) a:not(.bvi-no-styles):focus-visible {
+body .bvi-body[data-bvi-theme=green] *:not(.bvi-no-styles, .bvi-no-styles *) a:not(.bvi-no-styles, .bvi-no-styles *):focus-visible {
   outline: 0.1875rem solid var(--bvi-site-color) !important;
   outline-offset: 0.125rem;
 }
-body .bvi-body[data-bvi-theme=green] *:not(.bvi-no-styles) a:not(.bvi-no-styles).active {
+body .bvi-body[data-bvi-theme=green] *:not(.bvi-no-styles, .bvi-no-styles *) a:not(.bvi-no-styles, .bvi-no-styles *).active {
   color: var(--bvi-site-color) !important;
   background-color: var(--bvi-site-bg) !important;
 }
-body .bvi-body[data-bvi-theme=green] *:not(.bvi-no-styles) a:not(.bvi-no-styles):hover:not(.bvi-no-styles) {
+body .bvi-body[data-bvi-theme=green] *:not(.bvi-no-styles, .bvi-no-styles *) a:not(.bvi-no-styles, .bvi-no-styles *):hover:not(.bvi-no-styles, .bvi-no-styles *) {
   color: var(--bvi-site-bg) !important;
   background-color: var(--bvi-site-color) !important;
 }
-body .bvi-body[data-bvi-theme=green] *:not(.bvi-no-styles) a:not(.bvi-no-styles):hover:not(.bvi-no-styles):after {
+body .bvi-body[data-bvi-theme=green] *:not(.bvi-no-styles, .bvi-no-styles *) a:not(.bvi-no-styles, .bvi-no-styles *):hover:not(.bvi-no-styles, .bvi-no-styles *):after {
   background-color: transparent !important;
   color: var(--bvi-site-bg) !important;
   border-color: transparent !important;
 }
-body .bvi-body[data-bvi-theme=green] *:not(.bvi-no-styles) a:not(.bvi-no-styles):hover:not(.bvi-no-styles):before {
+body .bvi-body[data-bvi-theme=green] *:not(.bvi-no-styles, .bvi-no-styles *) a:not(.bvi-no-styles, .bvi-no-styles *):hover:not(.bvi-no-styles, .bvi-no-styles *):before {
   background-color: transparent !important;
   color: var(--bvi-site-bg) !important;
   border-color: transparent !important;
 }
-body .bvi-body[data-bvi-theme=green] *:not(.bvi-no-styles) button:not(.bvi-no-styles):not(.bvi-link), body .bvi-body[data-bvi-theme=green] *:not(.bvi-no-styles) input[type=submit]:not(.bvi-no-styles), body .bvi-body[data-bvi-theme=green] *:not(.bvi-no-styles) input[type=button]:not(.bvi-no-styles), body .bvi-body[data-bvi-theme=green] *:not(.bvi-no-styles) button[type=submit]:not(.bvi-no-styles):not(.bvi-link), body .bvi-body[data-bvi-theme=green] *:not(.bvi-no-styles) button[type=button]:not(.bvi-no-styles):not(.bvi-link) {
+body .bvi-body[data-bvi-theme=green] *:not(.bvi-no-styles, .bvi-no-styles *) :is(button, input[type=submit], input[type=button]):not(.bvi-no-styles, .bvi-no-styles *, .bvi-link) {
   color: var(--bvi-site-bg) !important;
   background-color: var(--bvi-site-color) !important;
 }
-body .bvi-body[data-bvi-theme=green] *:not(.bvi-no-styles) button:hover:not(.bvi-link).active, body .bvi-body[data-bvi-theme=green] *:not(.bvi-no-styles) input[type=button]:hover:not(.bvi-no-styles).active, body .bvi-body[data-bvi-theme=green] *:not(.bvi-no-styles) input[type=submit]:hover:not(.bvi-no-styles).active, body .bvi-body[data-bvi-theme=green] *:not(.bvi-no-styles) button[type=submit]:hover:not(.bvi-no-styles):not(.bvi-link).active, body .bvi-body[data-bvi-theme=green] *:not(.bvi-no-styles) button[type=button]:hover:not(.bvi-no-styles):not(.bvi-link).active {
+body .bvi-body[data-bvi-theme=green] *:not(.bvi-no-styles, .bvi-no-styles *) :is(button, input[type=button], input[type=submit]):not(.bvi-no-styles, .bvi-no-styles *, .bvi-link):is(:hover, .active) {
   color: var(--bvi-site-bg) !important;
   background-color: var(--bvi-site-color) !important;
 }
-body .bvi-body[data-bvi-theme=green] *:not(.bvi-no-styles) button:hover:not(.bvi-link):hover, body .bvi-body[data-bvi-theme=green] *:not(.bvi-no-styles) input[type=button]:hover:not(.bvi-no-styles):hover, body .bvi-body[data-bvi-theme=green] *:not(.bvi-no-styles) input[type=submit]:hover:not(.bvi-no-styles):hover, body .bvi-body[data-bvi-theme=green] *:not(.bvi-no-styles) button[type=submit]:hover:not(.bvi-no-styles):not(.bvi-link):hover, body .bvi-body[data-bvi-theme=green] *:not(.bvi-no-styles) button[type=button]:hover:not(.bvi-no-styles):not(.bvi-link):hover {
-  color: var(--bvi-site-bg) !important;
-  background-color: var(--bvi-site-color) !important;
-}
-body .bvi-body[data-bvi-fontsize="40"] * {
-  font-size: 2.5rem !important;
-}
-body .bvi-body[data-bvi-fontsize="40"] * h1,
-body .bvi-body[data-bvi-fontsize="40"] * h1 * {
-  font-size: 2.9375rem !important;
-}
-body .bvi-body[data-bvi-fontsize="40"] * h2,
-body .bvi-body[data-bvi-fontsize="40"] * h2 * {
-  font-size: 2.875rem !important;
-}
-body .bvi-body[data-bvi-fontsize="40"] * h3,
-body .bvi-body[data-bvi-fontsize="40"] * h3 * {
-  font-size: 2.8125rem !important;
-}
-body .bvi-body[data-bvi-fontsize="40"] * h4,
-body .bvi-body[data-bvi-fontsize="40"] * h4 * {
-  font-size: 2.75rem !important;
-}
-body .bvi-body[data-bvi-fontsize="40"] * h5,
-body .bvi-body[data-bvi-fontsize="40"] * h5 * {
-  font-size: 2.6875rem !important;
-}
-body .bvi-body[data-bvi-fontsize="40"] * h6,
-body .bvi-body[data-bvi-fontsize="40"] * h6 * {
-  font-size: 2.625rem !important;
-}
-body .bvi-body[data-bvi-fontsize="39"] * {
+body .bvi-body[data-bvi-fontsize="39"] *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 2.4375rem !important;
 }
-body .bvi-body[data-bvi-fontsize="39"] * h1,
-body .bvi-body[data-bvi-fontsize="39"] * h1 * {
+body .bvi-body[data-bvi-fontsize="39"] h1:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="39"] h1:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 2.875rem !important;
 }
-body .bvi-body[data-bvi-fontsize="39"] * h2,
-body .bvi-body[data-bvi-fontsize="39"] * h2 * {
+body .bvi-body[data-bvi-fontsize="39"] h2:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="39"] h2:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 2.8125rem !important;
 }
-body .bvi-body[data-bvi-fontsize="39"] * h3,
-body .bvi-body[data-bvi-fontsize="39"] * h3 * {
+body .bvi-body[data-bvi-fontsize="39"] h3:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="39"] h3:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 2.75rem !important;
 }
-body .bvi-body[data-bvi-fontsize="39"] * h4,
-body .bvi-body[data-bvi-fontsize="39"] * h4 * {
+body .bvi-body[data-bvi-fontsize="39"] h4:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="39"] h4:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 2.6875rem !important;
 }
-body .bvi-body[data-bvi-fontsize="39"] * h5,
-body .bvi-body[data-bvi-fontsize="39"] * h5 * {
+body .bvi-body[data-bvi-fontsize="39"] h5:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="39"] h5:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 2.625rem !important;
 }
-body .bvi-body[data-bvi-fontsize="39"] * h6,
-body .bvi-body[data-bvi-fontsize="39"] * h6 * {
+body .bvi-body[data-bvi-fontsize="39"] h6:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="39"] h6:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 2.5625rem !important;
 }
-body .bvi-body[data-bvi-fontsize="38"] * {
+body .bvi-body[data-bvi-fontsize="38"] *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 2.375rem !important;
 }
-body .bvi-body[data-bvi-fontsize="38"] * h1,
-body .bvi-body[data-bvi-fontsize="38"] * h1 * {
+body .bvi-body[data-bvi-fontsize="38"] h1:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="38"] h1:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 2.8125rem !important;
 }
-body .bvi-body[data-bvi-fontsize="38"] * h2,
-body .bvi-body[data-bvi-fontsize="38"] * h2 * {
+body .bvi-body[data-bvi-fontsize="38"] h2:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="38"] h2:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 2.75rem !important;
 }
-body .bvi-body[data-bvi-fontsize="38"] * h3,
-body .bvi-body[data-bvi-fontsize="38"] * h3 * {
+body .bvi-body[data-bvi-fontsize="38"] h3:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="38"] h3:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 2.6875rem !important;
 }
-body .bvi-body[data-bvi-fontsize="38"] * h4,
-body .bvi-body[data-bvi-fontsize="38"] * h4 * {
+body .bvi-body[data-bvi-fontsize="38"] h4:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="38"] h4:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 2.625rem !important;
 }
-body .bvi-body[data-bvi-fontsize="38"] * h5,
-body .bvi-body[data-bvi-fontsize="38"] * h5 * {
+body .bvi-body[data-bvi-fontsize="38"] h5:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="38"] h5:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 2.5625rem !important;
 }
-body .bvi-body[data-bvi-fontsize="38"] * h6,
-body .bvi-body[data-bvi-fontsize="38"] * h6 * {
+body .bvi-body[data-bvi-fontsize="38"] h6:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="38"] h6:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 2.5rem !important;
 }
-body .bvi-body[data-bvi-fontsize="37"] * {
+body .bvi-body[data-bvi-fontsize="37"] *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 2.3125rem !important;
 }
-body .bvi-body[data-bvi-fontsize="37"] * h1,
-body .bvi-body[data-bvi-fontsize="37"] * h1 * {
+body .bvi-body[data-bvi-fontsize="37"] h1:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="37"] h1:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 2.75rem !important;
 }
-body .bvi-body[data-bvi-fontsize="37"] * h2,
-body .bvi-body[data-bvi-fontsize="37"] * h2 * {
+body .bvi-body[data-bvi-fontsize="37"] h2:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="37"] h2:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 2.6875rem !important;
 }
-body .bvi-body[data-bvi-fontsize="37"] * h3,
-body .bvi-body[data-bvi-fontsize="37"] * h3 * {
+body .bvi-body[data-bvi-fontsize="37"] h3:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="37"] h3:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 2.625rem !important;
 }
-body .bvi-body[data-bvi-fontsize="37"] * h4,
-body .bvi-body[data-bvi-fontsize="37"] * h4 * {
+body .bvi-body[data-bvi-fontsize="37"] h4:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="37"] h4:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 2.5625rem !important;
 }
-body .bvi-body[data-bvi-fontsize="37"] * h5,
-body .bvi-body[data-bvi-fontsize="37"] * h5 * {
+body .bvi-body[data-bvi-fontsize="37"] h5:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="37"] h5:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 2.5rem !important;
 }
-body .bvi-body[data-bvi-fontsize="37"] * h6,
-body .bvi-body[data-bvi-fontsize="37"] * h6 * {
+body .bvi-body[data-bvi-fontsize="37"] h6:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="37"] h6:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 2.4375rem !important;
 }
-body .bvi-body[data-bvi-fontsize="36"] * {
+body .bvi-body[data-bvi-fontsize="36"] *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 2.25rem !important;
 }
-body .bvi-body[data-bvi-fontsize="36"] * h1,
-body .bvi-body[data-bvi-fontsize="36"] * h1 * {
+body .bvi-body[data-bvi-fontsize="36"] h1:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="36"] h1:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 2.6875rem !important;
 }
-body .bvi-body[data-bvi-fontsize="36"] * h2,
-body .bvi-body[data-bvi-fontsize="36"] * h2 * {
+body .bvi-body[data-bvi-fontsize="36"] h2:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="36"] h2:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 2.625rem !important;
 }
-body .bvi-body[data-bvi-fontsize="36"] * h3,
-body .bvi-body[data-bvi-fontsize="36"] * h3 * {
+body .bvi-body[data-bvi-fontsize="36"] h3:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="36"] h3:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 2.5625rem !important;
 }
-body .bvi-body[data-bvi-fontsize="36"] * h4,
-body .bvi-body[data-bvi-fontsize="36"] * h4 * {
+body .bvi-body[data-bvi-fontsize="36"] h4:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="36"] h4:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 2.5rem !important;
 }
-body .bvi-body[data-bvi-fontsize="36"] * h5,
-body .bvi-body[data-bvi-fontsize="36"] * h5 * {
+body .bvi-body[data-bvi-fontsize="36"] h5:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="36"] h5:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 2.4375rem !important;
 }
-body .bvi-body[data-bvi-fontsize="36"] * h6,
-body .bvi-body[data-bvi-fontsize="36"] * h6 * {
+body .bvi-body[data-bvi-fontsize="36"] h6:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="36"] h6:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 2.375rem !important;
 }
-body .bvi-body[data-bvi-fontsize="35"] * {
+body .bvi-body[data-bvi-fontsize="35"] *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 2.1875rem !important;
 }
-body .bvi-body[data-bvi-fontsize="35"] * h1,
-body .bvi-body[data-bvi-fontsize="35"] * h1 * {
+body .bvi-body[data-bvi-fontsize="35"] h1:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="35"] h1:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 2.625rem !important;
 }
-body .bvi-body[data-bvi-fontsize="35"] * h2,
-body .bvi-body[data-bvi-fontsize="35"] * h2 * {
+body .bvi-body[data-bvi-fontsize="35"] h2:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="35"] h2:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 2.5625rem !important;
 }
-body .bvi-body[data-bvi-fontsize="35"] * h3,
-body .bvi-body[data-bvi-fontsize="35"] * h3 * {
+body .bvi-body[data-bvi-fontsize="35"] h3:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="35"] h3:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 2.5rem !important;
 }
-body .bvi-body[data-bvi-fontsize="35"] * h4,
-body .bvi-body[data-bvi-fontsize="35"] * h4 * {
+body .bvi-body[data-bvi-fontsize="35"] h4:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="35"] h4:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 2.4375rem !important;
 }
-body .bvi-body[data-bvi-fontsize="35"] * h5,
-body .bvi-body[data-bvi-fontsize="35"] * h5 * {
+body .bvi-body[data-bvi-fontsize="35"] h5:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="35"] h5:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 2.375rem !important;
 }
-body .bvi-body[data-bvi-fontsize="35"] * h6,
-body .bvi-body[data-bvi-fontsize="35"] * h6 * {
+body .bvi-body[data-bvi-fontsize="35"] h6:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="35"] h6:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 2.3125rem !important;
 }
-body .bvi-body[data-bvi-fontsize="34"] * {
+body .bvi-body[data-bvi-fontsize="34"] *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 2.125rem !important;
 }
-body .bvi-body[data-bvi-fontsize="34"] * h1,
-body .bvi-body[data-bvi-fontsize="34"] * h1 * {
+body .bvi-body[data-bvi-fontsize="34"] h1:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="34"] h1:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 2.5625rem !important;
 }
-body .bvi-body[data-bvi-fontsize="34"] * h2,
-body .bvi-body[data-bvi-fontsize="34"] * h2 * {
+body .bvi-body[data-bvi-fontsize="34"] h2:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="34"] h2:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 2.5rem !important;
 }
-body .bvi-body[data-bvi-fontsize="34"] * h3,
-body .bvi-body[data-bvi-fontsize="34"] * h3 * {
+body .bvi-body[data-bvi-fontsize="34"] h3:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="34"] h3:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 2.4375rem !important;
 }
-body .bvi-body[data-bvi-fontsize="34"] * h4,
-body .bvi-body[data-bvi-fontsize="34"] * h4 * {
+body .bvi-body[data-bvi-fontsize="34"] h4:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="34"] h4:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 2.375rem !important;
 }
-body .bvi-body[data-bvi-fontsize="34"] * h5,
-body .bvi-body[data-bvi-fontsize="34"] * h5 * {
+body .bvi-body[data-bvi-fontsize="34"] h5:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="34"] h5:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 2.3125rem !important;
 }
-body .bvi-body[data-bvi-fontsize="34"] * h6,
-body .bvi-body[data-bvi-fontsize="34"] * h6 * {
+body .bvi-body[data-bvi-fontsize="34"] h6:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="34"] h6:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 2.25rem !important;
 }
-body .bvi-body[data-bvi-fontsize="33"] * {
+body .bvi-body[data-bvi-fontsize="33"] *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 2.0625rem !important;
 }
-body .bvi-body[data-bvi-fontsize="33"] * h1,
-body .bvi-body[data-bvi-fontsize="33"] * h1 * {
+body .bvi-body[data-bvi-fontsize="33"] h1:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="33"] h1:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 2.5rem !important;
 }
-body .bvi-body[data-bvi-fontsize="33"] * h2,
-body .bvi-body[data-bvi-fontsize="33"] * h2 * {
+body .bvi-body[data-bvi-fontsize="33"] h2:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="33"] h2:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 2.4375rem !important;
 }
-body .bvi-body[data-bvi-fontsize="33"] * h3,
-body .bvi-body[data-bvi-fontsize="33"] * h3 * {
+body .bvi-body[data-bvi-fontsize="33"] h3:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="33"] h3:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 2.375rem !important;
 }
-body .bvi-body[data-bvi-fontsize="33"] * h4,
-body .bvi-body[data-bvi-fontsize="33"] * h4 * {
+body .bvi-body[data-bvi-fontsize="33"] h4:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="33"] h4:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 2.3125rem !important;
 }
-body .bvi-body[data-bvi-fontsize="33"] * h5,
-body .bvi-body[data-bvi-fontsize="33"] * h5 * {
+body .bvi-body[data-bvi-fontsize="33"] h5:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="33"] h5:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 2.25rem !important;
 }
-body .bvi-body[data-bvi-fontsize="33"] * h6,
-body .bvi-body[data-bvi-fontsize="33"] * h6 * {
+body .bvi-body[data-bvi-fontsize="33"] h6:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="33"] h6:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 2.1875rem !important;
 }
-body .bvi-body[data-bvi-fontsize="32"] * {
+body .bvi-body[data-bvi-fontsize="32"] *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 2rem !important;
 }
-body .bvi-body[data-bvi-fontsize="32"] * h1,
-body .bvi-body[data-bvi-fontsize="32"] * h1 * {
+body .bvi-body[data-bvi-fontsize="32"] h1:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="32"] h1:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 2.4375rem !important;
 }
-body .bvi-body[data-bvi-fontsize="32"] * h2,
-body .bvi-body[data-bvi-fontsize="32"] * h2 * {
+body .bvi-body[data-bvi-fontsize="32"] h2:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="32"] h2:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 2.375rem !important;
 }
-body .bvi-body[data-bvi-fontsize="32"] * h3,
-body .bvi-body[data-bvi-fontsize="32"] * h3 * {
+body .bvi-body[data-bvi-fontsize="32"] h3:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="32"] h3:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 2.3125rem !important;
 }
-body .bvi-body[data-bvi-fontsize="32"] * h4,
-body .bvi-body[data-bvi-fontsize="32"] * h4 * {
+body .bvi-body[data-bvi-fontsize="32"] h4:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="32"] h4:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 2.25rem !important;
 }
-body .bvi-body[data-bvi-fontsize="32"] * h5,
-body .bvi-body[data-bvi-fontsize="32"] * h5 * {
+body .bvi-body[data-bvi-fontsize="32"] h5:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="32"] h5:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 2.1875rem !important;
 }
-body .bvi-body[data-bvi-fontsize="32"] * h6,
-body .bvi-body[data-bvi-fontsize="32"] * h6 * {
+body .bvi-body[data-bvi-fontsize="32"] h6:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="32"] h6:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 2.125rem !important;
 }
-body .bvi-body[data-bvi-fontsize="31"] * {
+body .bvi-body[data-bvi-fontsize="31"] *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 1.9375rem !important;
 }
-body .bvi-body[data-bvi-fontsize="31"] * h1,
-body .bvi-body[data-bvi-fontsize="31"] * h1 * {
+body .bvi-body[data-bvi-fontsize="31"] h1:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="31"] h1:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 2.375rem !important;
 }
-body .bvi-body[data-bvi-fontsize="31"] * h2,
-body .bvi-body[data-bvi-fontsize="31"] * h2 * {
+body .bvi-body[data-bvi-fontsize="31"] h2:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="31"] h2:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 2.3125rem !important;
 }
-body .bvi-body[data-bvi-fontsize="31"] * h3,
-body .bvi-body[data-bvi-fontsize="31"] * h3 * {
+body .bvi-body[data-bvi-fontsize="31"] h3:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="31"] h3:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 2.25rem !important;
 }
-body .bvi-body[data-bvi-fontsize="31"] * h4,
-body .bvi-body[data-bvi-fontsize="31"] * h4 * {
+body .bvi-body[data-bvi-fontsize="31"] h4:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="31"] h4:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 2.1875rem !important;
 }
-body .bvi-body[data-bvi-fontsize="31"] * h5,
-body .bvi-body[data-bvi-fontsize="31"] * h5 * {
+body .bvi-body[data-bvi-fontsize="31"] h5:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="31"] h5:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 2.125rem !important;
 }
-body .bvi-body[data-bvi-fontsize="31"] * h6,
-body .bvi-body[data-bvi-fontsize="31"] * h6 * {
+body .bvi-body[data-bvi-fontsize="31"] h6:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="31"] h6:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 2.0625rem !important;
 }
-body .bvi-body[data-bvi-fontsize="30"] * {
+body .bvi-body[data-bvi-fontsize="30"] *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 1.875rem !important;
 }
-body .bvi-body[data-bvi-fontsize="30"] * h1,
-body .bvi-body[data-bvi-fontsize="30"] * h1 * {
+body .bvi-body[data-bvi-fontsize="30"] h1:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="30"] h1:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 2.3125rem !important;
 }
-body .bvi-body[data-bvi-fontsize="30"] * h2,
-body .bvi-body[data-bvi-fontsize="30"] * h2 * {
+body .bvi-body[data-bvi-fontsize="30"] h2:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="30"] h2:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 2.25rem !important;
 }
-body .bvi-body[data-bvi-fontsize="30"] * h3,
-body .bvi-body[data-bvi-fontsize="30"] * h3 * {
+body .bvi-body[data-bvi-fontsize="30"] h3:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="30"] h3:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 2.1875rem !important;
 }
-body .bvi-body[data-bvi-fontsize="30"] * h4,
-body .bvi-body[data-bvi-fontsize="30"] * h4 * {
+body .bvi-body[data-bvi-fontsize="30"] h4:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="30"] h4:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 2.125rem !important;
 }
-body .bvi-body[data-bvi-fontsize="30"] * h5,
-body .bvi-body[data-bvi-fontsize="30"] * h5 * {
+body .bvi-body[data-bvi-fontsize="30"] h5:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="30"] h5:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 2.0625rem !important;
 }
-body .bvi-body[data-bvi-fontsize="30"] * h6,
-body .bvi-body[data-bvi-fontsize="30"] * h6 * {
+body .bvi-body[data-bvi-fontsize="30"] h6:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="30"] h6:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 2rem !important;
 }
-body .bvi-body[data-bvi-fontsize="29"] * {
+body .bvi-body[data-bvi-fontsize="29"] *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 1.8125rem !important;
 }
-body .bvi-body[data-bvi-fontsize="29"] * h1,
-body .bvi-body[data-bvi-fontsize="29"] * h1 * {
+body .bvi-body[data-bvi-fontsize="29"] h1:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="29"] h1:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 2.25rem !important;
 }
-body .bvi-body[data-bvi-fontsize="29"] * h2,
-body .bvi-body[data-bvi-fontsize="29"] * h2 * {
+body .bvi-body[data-bvi-fontsize="29"] h2:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="29"] h2:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 2.1875rem !important;
 }
-body .bvi-body[data-bvi-fontsize="29"] * h3,
-body .bvi-body[data-bvi-fontsize="29"] * h3 * {
+body .bvi-body[data-bvi-fontsize="29"] h3:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="29"] h3:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 2.125rem !important;
 }
-body .bvi-body[data-bvi-fontsize="29"] * h4,
-body .bvi-body[data-bvi-fontsize="29"] * h4 * {
+body .bvi-body[data-bvi-fontsize="29"] h4:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="29"] h4:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 2.0625rem !important;
 }
-body .bvi-body[data-bvi-fontsize="29"] * h5,
-body .bvi-body[data-bvi-fontsize="29"] * h5 * {
+body .bvi-body[data-bvi-fontsize="29"] h5:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="29"] h5:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 2rem !important;
 }
-body .bvi-body[data-bvi-fontsize="29"] * h6,
-body .bvi-body[data-bvi-fontsize="29"] * h6 * {
+body .bvi-body[data-bvi-fontsize="29"] h6:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="29"] h6:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 1.9375rem !important;
 }
-body .bvi-body[data-bvi-fontsize="28"] * {
+body .bvi-body[data-bvi-fontsize="28"] *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 1.75rem !important;
 }
-body .bvi-body[data-bvi-fontsize="28"] * h1,
-body .bvi-body[data-bvi-fontsize="28"] * h1 * {
+body .bvi-body[data-bvi-fontsize="28"] h1:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="28"] h1:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 2.1875rem !important;
 }
-body .bvi-body[data-bvi-fontsize="28"] * h2,
-body .bvi-body[data-bvi-fontsize="28"] * h2 * {
+body .bvi-body[data-bvi-fontsize="28"] h2:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="28"] h2:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 2.125rem !important;
 }
-body .bvi-body[data-bvi-fontsize="28"] * h3,
-body .bvi-body[data-bvi-fontsize="28"] * h3 * {
+body .bvi-body[data-bvi-fontsize="28"] h3:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="28"] h3:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 2.0625rem !important;
 }
-body .bvi-body[data-bvi-fontsize="28"] * h4,
-body .bvi-body[data-bvi-fontsize="28"] * h4 * {
+body .bvi-body[data-bvi-fontsize="28"] h4:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="28"] h4:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 2rem !important;
 }
-body .bvi-body[data-bvi-fontsize="28"] * h5,
-body .bvi-body[data-bvi-fontsize="28"] * h5 * {
+body .bvi-body[data-bvi-fontsize="28"] h5:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="28"] h5:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 1.9375rem !important;
 }
-body .bvi-body[data-bvi-fontsize="28"] * h6,
-body .bvi-body[data-bvi-fontsize="28"] * h6 * {
+body .bvi-body[data-bvi-fontsize="28"] h6:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="28"] h6:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 1.875rem !important;
 }
-body .bvi-body[data-bvi-fontsize="27"] * {
+body .bvi-body[data-bvi-fontsize="27"] *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 1.6875rem !important;
 }
-body .bvi-body[data-bvi-fontsize="27"] * h1,
-body .bvi-body[data-bvi-fontsize="27"] * h1 * {
+body .bvi-body[data-bvi-fontsize="27"] h1:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="27"] h1:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 2.125rem !important;
 }
-body .bvi-body[data-bvi-fontsize="27"] * h2,
-body .bvi-body[data-bvi-fontsize="27"] * h2 * {
+body .bvi-body[data-bvi-fontsize="27"] h2:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="27"] h2:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 2.0625rem !important;
 }
-body .bvi-body[data-bvi-fontsize="27"] * h3,
-body .bvi-body[data-bvi-fontsize="27"] * h3 * {
+body .bvi-body[data-bvi-fontsize="27"] h3:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="27"] h3:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 2rem !important;
 }
-body .bvi-body[data-bvi-fontsize="27"] * h4,
-body .bvi-body[data-bvi-fontsize="27"] * h4 * {
+body .bvi-body[data-bvi-fontsize="27"] h4:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="27"] h4:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 1.9375rem !important;
 }
-body .bvi-body[data-bvi-fontsize="27"] * h5,
-body .bvi-body[data-bvi-fontsize="27"] * h5 * {
+body .bvi-body[data-bvi-fontsize="27"] h5:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="27"] h5:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 1.875rem !important;
 }
-body .bvi-body[data-bvi-fontsize="27"] * h6,
-body .bvi-body[data-bvi-fontsize="27"] * h6 * {
+body .bvi-body[data-bvi-fontsize="27"] h6:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="27"] h6:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 1.8125rem !important;
 }
-body .bvi-body[data-bvi-fontsize="26"] * {
+body .bvi-body[data-bvi-fontsize="26"] *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 1.625rem !important;
 }
-body .bvi-body[data-bvi-fontsize="26"] * h1,
-body .bvi-body[data-bvi-fontsize="26"] * h1 * {
+body .bvi-body[data-bvi-fontsize="26"] h1:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="26"] h1:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 2.0625rem !important;
 }
-body .bvi-body[data-bvi-fontsize="26"] * h2,
-body .bvi-body[data-bvi-fontsize="26"] * h2 * {
+body .bvi-body[data-bvi-fontsize="26"] h2:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="26"] h2:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 2rem !important;
 }
-body .bvi-body[data-bvi-fontsize="26"] * h3,
-body .bvi-body[data-bvi-fontsize="26"] * h3 * {
+body .bvi-body[data-bvi-fontsize="26"] h3:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="26"] h3:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 1.9375rem !important;
 }
-body .bvi-body[data-bvi-fontsize="26"] * h4,
-body .bvi-body[data-bvi-fontsize="26"] * h4 * {
+body .bvi-body[data-bvi-fontsize="26"] h4:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="26"] h4:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 1.875rem !important;
 }
-body .bvi-body[data-bvi-fontsize="26"] * h5,
-body .bvi-body[data-bvi-fontsize="26"] * h5 * {
+body .bvi-body[data-bvi-fontsize="26"] h5:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="26"] h5:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 1.8125rem !important;
 }
-body .bvi-body[data-bvi-fontsize="26"] * h6,
-body .bvi-body[data-bvi-fontsize="26"] * h6 * {
+body .bvi-body[data-bvi-fontsize="26"] h6:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="26"] h6:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 1.75rem !important;
 }
-body .bvi-body[data-bvi-fontsize="25"] * {
+body .bvi-body[data-bvi-fontsize="25"] *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 1.5625rem !important;
 }
-body .bvi-body[data-bvi-fontsize="25"] * h1,
-body .bvi-body[data-bvi-fontsize="25"] * h1 * {
+body .bvi-body[data-bvi-fontsize="25"] h1:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="25"] h1:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 2rem !important;
 }
-body .bvi-body[data-bvi-fontsize="25"] * h2,
-body .bvi-body[data-bvi-fontsize="25"] * h2 * {
+body .bvi-body[data-bvi-fontsize="25"] h2:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="25"] h2:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 1.9375rem !important;
 }
-body .bvi-body[data-bvi-fontsize="25"] * h3,
-body .bvi-body[data-bvi-fontsize="25"] * h3 * {
+body .bvi-body[data-bvi-fontsize="25"] h3:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="25"] h3:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 1.875rem !important;
 }
-body .bvi-body[data-bvi-fontsize="25"] * h4,
-body .bvi-body[data-bvi-fontsize="25"] * h4 * {
+body .bvi-body[data-bvi-fontsize="25"] h4:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="25"] h4:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 1.8125rem !important;
 }
-body .bvi-body[data-bvi-fontsize="25"] * h5,
-body .bvi-body[data-bvi-fontsize="25"] * h5 * {
+body .bvi-body[data-bvi-fontsize="25"] h5:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="25"] h5:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 1.75rem !important;
 }
-body .bvi-body[data-bvi-fontsize="25"] * h6,
-body .bvi-body[data-bvi-fontsize="25"] * h6 * {
+body .bvi-body[data-bvi-fontsize="25"] h6:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="25"] h6:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 1.6875rem !important;
 }
-body .bvi-body[data-bvi-fontsize="24"] * {
+body .bvi-body[data-bvi-fontsize="24"] *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 1.5rem !important;
 }
-body .bvi-body[data-bvi-fontsize="24"] * h1,
-body .bvi-body[data-bvi-fontsize="24"] * h1 * {
+body .bvi-body[data-bvi-fontsize="24"] h1:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="24"] h1:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 1.9375rem !important;
 }
-body .bvi-body[data-bvi-fontsize="24"] * h2,
-body .bvi-body[data-bvi-fontsize="24"] * h2 * {
+body .bvi-body[data-bvi-fontsize="24"] h2:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="24"] h2:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 1.875rem !important;
 }
-body .bvi-body[data-bvi-fontsize="24"] * h3,
-body .bvi-body[data-bvi-fontsize="24"] * h3 * {
+body .bvi-body[data-bvi-fontsize="24"] h3:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="24"] h3:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 1.8125rem !important;
 }
-body .bvi-body[data-bvi-fontsize="24"] * h4,
-body .bvi-body[data-bvi-fontsize="24"] * h4 * {
+body .bvi-body[data-bvi-fontsize="24"] h4:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="24"] h4:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 1.75rem !important;
 }
-body .bvi-body[data-bvi-fontsize="24"] * h5,
-body .bvi-body[data-bvi-fontsize="24"] * h5 * {
+body .bvi-body[data-bvi-fontsize="24"] h5:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="24"] h5:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 1.6875rem !important;
 }
-body .bvi-body[data-bvi-fontsize="24"] * h6,
-body .bvi-body[data-bvi-fontsize="24"] * h6 * {
+body .bvi-body[data-bvi-fontsize="24"] h6:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="24"] h6:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 1.625rem !important;
 }
-body .bvi-body[data-bvi-fontsize="23"] * {
+body .bvi-body[data-bvi-fontsize="23"] *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 1.4375rem !important;
 }
-body .bvi-body[data-bvi-fontsize="23"] * h1,
-body .bvi-body[data-bvi-fontsize="23"] * h1 * {
+body .bvi-body[data-bvi-fontsize="23"] h1:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="23"] h1:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 1.875rem !important;
 }
-body .bvi-body[data-bvi-fontsize="23"] * h2,
-body .bvi-body[data-bvi-fontsize="23"] * h2 * {
+body .bvi-body[data-bvi-fontsize="23"] h2:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="23"] h2:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 1.8125rem !important;
 }
-body .bvi-body[data-bvi-fontsize="23"] * h3,
-body .bvi-body[data-bvi-fontsize="23"] * h3 * {
+body .bvi-body[data-bvi-fontsize="23"] h3:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="23"] h3:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 1.75rem !important;
 }
-body .bvi-body[data-bvi-fontsize="23"] * h4,
-body .bvi-body[data-bvi-fontsize="23"] * h4 * {
+body .bvi-body[data-bvi-fontsize="23"] h4:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="23"] h4:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 1.6875rem !important;
 }
-body .bvi-body[data-bvi-fontsize="23"] * h5,
-body .bvi-body[data-bvi-fontsize="23"] * h5 * {
+body .bvi-body[data-bvi-fontsize="23"] h5:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="23"] h5:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 1.625rem !important;
 }
-body .bvi-body[data-bvi-fontsize="23"] * h6,
-body .bvi-body[data-bvi-fontsize="23"] * h6 * {
+body .bvi-body[data-bvi-fontsize="23"] h6:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="23"] h6:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 1.5625rem !important;
 }
-body .bvi-body[data-bvi-fontsize="22"] * {
+body .bvi-body[data-bvi-fontsize="22"] *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 1.375rem !important;
 }
-body .bvi-body[data-bvi-fontsize="22"] * h1,
-body .bvi-body[data-bvi-fontsize="22"] * h1 * {
+body .bvi-body[data-bvi-fontsize="22"] h1:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="22"] h1:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 1.8125rem !important;
 }
-body .bvi-body[data-bvi-fontsize="22"] * h2,
-body .bvi-body[data-bvi-fontsize="22"] * h2 * {
+body .bvi-body[data-bvi-fontsize="22"] h2:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="22"] h2:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 1.75rem !important;
 }
-body .bvi-body[data-bvi-fontsize="22"] * h3,
-body .bvi-body[data-bvi-fontsize="22"] * h3 * {
+body .bvi-body[data-bvi-fontsize="22"] h3:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="22"] h3:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 1.6875rem !important;
 }
-body .bvi-body[data-bvi-fontsize="22"] * h4,
-body .bvi-body[data-bvi-fontsize="22"] * h4 * {
+body .bvi-body[data-bvi-fontsize="22"] h4:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="22"] h4:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 1.625rem !important;
 }
-body .bvi-body[data-bvi-fontsize="22"] * h5,
-body .bvi-body[data-bvi-fontsize="22"] * h5 * {
+body .bvi-body[data-bvi-fontsize="22"] h5:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="22"] h5:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 1.5625rem !important;
 }
-body .bvi-body[data-bvi-fontsize="22"] * h6,
-body .bvi-body[data-bvi-fontsize="22"] * h6 * {
+body .bvi-body[data-bvi-fontsize="22"] h6:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="22"] h6:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 1.5rem !important;
 }
-body .bvi-body[data-bvi-fontsize="21"] * {
+body .bvi-body[data-bvi-fontsize="21"] *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 1.3125rem !important;
 }
-body .bvi-body[data-bvi-fontsize="21"] * h1,
-body .bvi-body[data-bvi-fontsize="21"] * h1 * {
+body .bvi-body[data-bvi-fontsize="21"] h1:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="21"] h1:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 1.75rem !important;
 }
-body .bvi-body[data-bvi-fontsize="21"] * h2,
-body .bvi-body[data-bvi-fontsize="21"] * h2 * {
+body .bvi-body[data-bvi-fontsize="21"] h2:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="21"] h2:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 1.6875rem !important;
 }
-body .bvi-body[data-bvi-fontsize="21"] * h3,
-body .bvi-body[data-bvi-fontsize="21"] * h3 * {
+body .bvi-body[data-bvi-fontsize="21"] h3:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="21"] h3:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 1.625rem !important;
 }
-body .bvi-body[data-bvi-fontsize="21"] * h4,
-body .bvi-body[data-bvi-fontsize="21"] * h4 * {
+body .bvi-body[data-bvi-fontsize="21"] h4:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="21"] h4:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 1.5625rem !important;
 }
-body .bvi-body[data-bvi-fontsize="21"] * h5,
-body .bvi-body[data-bvi-fontsize="21"] * h5 * {
+body .bvi-body[data-bvi-fontsize="21"] h5:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="21"] h5:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 1.5rem !important;
 }
-body .bvi-body[data-bvi-fontsize="21"] * h6,
-body .bvi-body[data-bvi-fontsize="21"] * h6 * {
+body .bvi-body[data-bvi-fontsize="21"] h6:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="21"] h6:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 1.4375rem !important;
 }
-body .bvi-body[data-bvi-fontsize="20"] * {
+body .bvi-body[data-bvi-fontsize="20"] *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 1.25rem !important;
 }
-body .bvi-body[data-bvi-fontsize="20"] * h1,
-body .bvi-body[data-bvi-fontsize="20"] * h1 * {
+body .bvi-body[data-bvi-fontsize="20"] h1:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="20"] h1:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 1.6875rem !important;
 }
-body .bvi-body[data-bvi-fontsize="20"] * h2,
-body .bvi-body[data-bvi-fontsize="20"] * h2 * {
+body .bvi-body[data-bvi-fontsize="20"] h2:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="20"] h2:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 1.625rem !important;
 }
-body .bvi-body[data-bvi-fontsize="20"] * h3,
-body .bvi-body[data-bvi-fontsize="20"] * h3 * {
+body .bvi-body[data-bvi-fontsize="20"] h3:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="20"] h3:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 1.5625rem !important;
 }
-body .bvi-body[data-bvi-fontsize="20"] * h4,
-body .bvi-body[data-bvi-fontsize="20"] * h4 * {
+body .bvi-body[data-bvi-fontsize="20"] h4:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="20"] h4:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 1.5rem !important;
 }
-body .bvi-body[data-bvi-fontsize="20"] * h5,
-body .bvi-body[data-bvi-fontsize="20"] * h5 * {
+body .bvi-body[data-bvi-fontsize="20"] h5:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="20"] h5:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 1.4375rem !important;
 }
-body .bvi-body[data-bvi-fontsize="20"] * h6,
-body .bvi-body[data-bvi-fontsize="20"] * h6 * {
+body .bvi-body[data-bvi-fontsize="20"] h6:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="20"] h6:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 1.375rem !important;
 }
-body .bvi-body[data-bvi-fontsize="19"] * {
+body .bvi-body[data-bvi-fontsize="19"] *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 1.1875rem !important;
 }
-body .bvi-body[data-bvi-fontsize="19"] * h1,
-body .bvi-body[data-bvi-fontsize="19"] * h1 * {
+body .bvi-body[data-bvi-fontsize="19"] h1:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="19"] h1:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 1.625rem !important;
 }
-body .bvi-body[data-bvi-fontsize="19"] * h2,
-body .bvi-body[data-bvi-fontsize="19"] * h2 * {
+body .bvi-body[data-bvi-fontsize="19"] h2:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="19"] h2:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 1.5625rem !important;
 }
-body .bvi-body[data-bvi-fontsize="19"] * h3,
-body .bvi-body[data-bvi-fontsize="19"] * h3 * {
+body .bvi-body[data-bvi-fontsize="19"] h3:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="19"] h3:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 1.5rem !important;
 }
-body .bvi-body[data-bvi-fontsize="19"] * h4,
-body .bvi-body[data-bvi-fontsize="19"] * h4 * {
+body .bvi-body[data-bvi-fontsize="19"] h4:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="19"] h4:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 1.4375rem !important;
 }
-body .bvi-body[data-bvi-fontsize="19"] * h5,
-body .bvi-body[data-bvi-fontsize="19"] * h5 * {
+body .bvi-body[data-bvi-fontsize="19"] h5:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="19"] h5:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 1.375rem !important;
 }
-body .bvi-body[data-bvi-fontsize="19"] * h6,
-body .bvi-body[data-bvi-fontsize="19"] * h6 * {
+body .bvi-body[data-bvi-fontsize="19"] h6:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="19"] h6:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 1.3125rem !important;
 }
-body .bvi-body[data-bvi-fontsize="18"] * {
+body .bvi-body[data-bvi-fontsize="18"] *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 1.125rem !important;
 }
-body .bvi-body[data-bvi-fontsize="18"] * h1,
-body .bvi-body[data-bvi-fontsize="18"] * h1 * {
+body .bvi-body[data-bvi-fontsize="18"] h1:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="18"] h1:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 1.5625rem !important;
 }
-body .bvi-body[data-bvi-fontsize="18"] * h2,
-body .bvi-body[data-bvi-fontsize="18"] * h2 * {
+body .bvi-body[data-bvi-fontsize="18"] h2:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="18"] h2:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 1.5rem !important;
 }
-body .bvi-body[data-bvi-fontsize="18"] * h3,
-body .bvi-body[data-bvi-fontsize="18"] * h3 * {
+body .bvi-body[data-bvi-fontsize="18"] h3:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="18"] h3:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 1.4375rem !important;
 }
-body .bvi-body[data-bvi-fontsize="18"] * h4,
-body .bvi-body[data-bvi-fontsize="18"] * h4 * {
+body .bvi-body[data-bvi-fontsize="18"] h4:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="18"] h4:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 1.375rem !important;
 }
-body .bvi-body[data-bvi-fontsize="18"] * h5,
-body .bvi-body[data-bvi-fontsize="18"] * h5 * {
+body .bvi-body[data-bvi-fontsize="18"] h5:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="18"] h5:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 1.3125rem !important;
 }
-body .bvi-body[data-bvi-fontsize="18"] * h6,
-body .bvi-body[data-bvi-fontsize="18"] * h6 * {
+body .bvi-body[data-bvi-fontsize="18"] h6:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="18"] h6:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 1.25rem !important;
 }
-body .bvi-body[data-bvi-fontsize="17"] * {
+body .bvi-body[data-bvi-fontsize="17"] *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 1.0625rem !important;
 }
-body .bvi-body[data-bvi-fontsize="17"] * h1,
-body .bvi-body[data-bvi-fontsize="17"] * h1 * {
+body .bvi-body[data-bvi-fontsize="17"] h1:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="17"] h1:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 1.5rem !important;
 }
-body .bvi-body[data-bvi-fontsize="17"] * h2,
-body .bvi-body[data-bvi-fontsize="17"] * h2 * {
+body .bvi-body[data-bvi-fontsize="17"] h2:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="17"] h2:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 1.4375rem !important;
 }
-body .bvi-body[data-bvi-fontsize="17"] * h3,
-body .bvi-body[data-bvi-fontsize="17"] * h3 * {
+body .bvi-body[data-bvi-fontsize="17"] h3:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="17"] h3:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 1.375rem !important;
 }
-body .bvi-body[data-bvi-fontsize="17"] * h4,
-body .bvi-body[data-bvi-fontsize="17"] * h4 * {
+body .bvi-body[data-bvi-fontsize="17"] h4:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="17"] h4:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 1.3125rem !important;
 }
-body .bvi-body[data-bvi-fontsize="17"] * h5,
-body .bvi-body[data-bvi-fontsize="17"] * h5 * {
+body .bvi-body[data-bvi-fontsize="17"] h5:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="17"] h5:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 1.25rem !important;
 }
-body .bvi-body[data-bvi-fontsize="17"] * h6,
-body .bvi-body[data-bvi-fontsize="17"] * h6 * {
+body .bvi-body[data-bvi-fontsize="17"] h6:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="17"] h6:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 1.1875rem !important;
 }
-body .bvi-body[data-bvi-fontsize="16"] * {
+body .bvi-body[data-bvi-fontsize="16"] *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 1rem !important;
 }
-body .bvi-body[data-bvi-fontsize="16"] * h1,
-body .bvi-body[data-bvi-fontsize="16"] * h1 * {
+body .bvi-body[data-bvi-fontsize="16"] h1:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="16"] h1:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 1.4375rem !important;
 }
-body .bvi-body[data-bvi-fontsize="16"] * h2,
-body .bvi-body[data-bvi-fontsize="16"] * h2 * {
+body .bvi-body[data-bvi-fontsize="16"] h2:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="16"] h2:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 1.375rem !important;
 }
-body .bvi-body[data-bvi-fontsize="16"] * h3,
-body .bvi-body[data-bvi-fontsize="16"] * h3 * {
+body .bvi-body[data-bvi-fontsize="16"] h3:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="16"] h3:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 1.3125rem !important;
 }
-body .bvi-body[data-bvi-fontsize="16"] * h4,
-body .bvi-body[data-bvi-fontsize="16"] * h4 * {
+body .bvi-body[data-bvi-fontsize="16"] h4:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="16"] h4:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 1.25rem !important;
 }
-body .bvi-body[data-bvi-fontsize="16"] * h5,
-body .bvi-body[data-bvi-fontsize="16"] * h5 * {
+body .bvi-body[data-bvi-fontsize="16"] h5:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="16"] h5:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 1.1875rem !important;
 }
-body .bvi-body[data-bvi-fontsize="16"] * h6,
-body .bvi-body[data-bvi-fontsize="16"] * h6 * {
+body .bvi-body[data-bvi-fontsize="16"] h6:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="16"] h6:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 1.125rem !important;
 }
-body .bvi-body[data-bvi-fontsize="15"] * {
+body .bvi-body[data-bvi-fontsize="15"] *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 0.9375rem !important;
 }
-body .bvi-body[data-bvi-fontsize="15"] * h1,
-body .bvi-body[data-bvi-fontsize="15"] * h1 * {
+body .bvi-body[data-bvi-fontsize="15"] h1:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="15"] h1:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 1.375rem !important;
 }
-body .bvi-body[data-bvi-fontsize="15"] * h2,
-body .bvi-body[data-bvi-fontsize="15"] * h2 * {
+body .bvi-body[data-bvi-fontsize="15"] h2:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="15"] h2:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 1.3125rem !important;
 }
-body .bvi-body[data-bvi-fontsize="15"] * h3,
-body .bvi-body[data-bvi-fontsize="15"] * h3 * {
+body .bvi-body[data-bvi-fontsize="15"] h3:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="15"] h3:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 1.25rem !important;
 }
-body .bvi-body[data-bvi-fontsize="15"] * h4,
-body .bvi-body[data-bvi-fontsize="15"] * h4 * {
+body .bvi-body[data-bvi-fontsize="15"] h4:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="15"] h4:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 1.1875rem !important;
 }
-body .bvi-body[data-bvi-fontsize="15"] * h5,
-body .bvi-body[data-bvi-fontsize="15"] * h5 * {
+body .bvi-body[data-bvi-fontsize="15"] h5:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="15"] h5:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 1.125rem !important;
 }
-body .bvi-body[data-bvi-fontsize="15"] * h6,
-body .bvi-body[data-bvi-fontsize="15"] * h6 * {
+body .bvi-body[data-bvi-fontsize="15"] h6:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="15"] h6:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 1.0625rem !important;
 }
-body .bvi-body[data-bvi-fontsize="14"] * {
+body .bvi-body[data-bvi-fontsize="14"] *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 0.875rem !important;
 }
-body .bvi-body[data-bvi-fontsize="14"] * h1,
-body .bvi-body[data-bvi-fontsize="14"] * h1 * {
+body .bvi-body[data-bvi-fontsize="14"] h1:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="14"] h1:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 1.3125rem !important;
 }
-body .bvi-body[data-bvi-fontsize="14"] * h2,
-body .bvi-body[data-bvi-fontsize="14"] * h2 * {
+body .bvi-body[data-bvi-fontsize="14"] h2:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="14"] h2:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 1.25rem !important;
 }
-body .bvi-body[data-bvi-fontsize="14"] * h3,
-body .bvi-body[data-bvi-fontsize="14"] * h3 * {
+body .bvi-body[data-bvi-fontsize="14"] h3:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="14"] h3:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 1.1875rem !important;
 }
-body .bvi-body[data-bvi-fontsize="14"] * h4,
-body .bvi-body[data-bvi-fontsize="14"] * h4 * {
+body .bvi-body[data-bvi-fontsize="14"] h4:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="14"] h4:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 1.125rem !important;
 }
-body .bvi-body[data-bvi-fontsize="14"] * h5,
-body .bvi-body[data-bvi-fontsize="14"] * h5 * {
+body .bvi-body[data-bvi-fontsize="14"] h5:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="14"] h5:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 1.0625rem !important;
 }
-body .bvi-body[data-bvi-fontsize="14"] * h6,
-body .bvi-body[data-bvi-fontsize="14"] * h6 * {
+body .bvi-body[data-bvi-fontsize="14"] h6:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="14"] h6:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 1rem !important;
 }
-body .bvi-body[data-bvi-fontsize="13"] * {
+body .bvi-body[data-bvi-fontsize="13"] *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 0.8125rem !important;
 }
-body .bvi-body[data-bvi-fontsize="13"] * h1,
-body .bvi-body[data-bvi-fontsize="13"] * h1 * {
+body .bvi-body[data-bvi-fontsize="13"] h1:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="13"] h1:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 1.25rem !important;
 }
-body .bvi-body[data-bvi-fontsize="13"] * h2,
-body .bvi-body[data-bvi-fontsize="13"] * h2 * {
+body .bvi-body[data-bvi-fontsize="13"] h2:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="13"] h2:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 1.1875rem !important;
 }
-body .bvi-body[data-bvi-fontsize="13"] * h3,
-body .bvi-body[data-bvi-fontsize="13"] * h3 * {
+body .bvi-body[data-bvi-fontsize="13"] h3:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="13"] h3:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 1.125rem !important;
 }
-body .bvi-body[data-bvi-fontsize="13"] * h4,
-body .bvi-body[data-bvi-fontsize="13"] * h4 * {
+body .bvi-body[data-bvi-fontsize="13"] h4:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="13"] h4:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 1.0625rem !important;
 }
-body .bvi-body[data-bvi-fontsize="13"] * h5,
-body .bvi-body[data-bvi-fontsize="13"] * h5 * {
+body .bvi-body[data-bvi-fontsize="13"] h5:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="13"] h5:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 1rem !important;
 }
-body .bvi-body[data-bvi-fontsize="13"] * h6,
-body .bvi-body[data-bvi-fontsize="13"] * h6 * {
+body .bvi-body[data-bvi-fontsize="13"] h6:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="13"] h6:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 0.9375rem !important;
 }
-body .bvi-body[data-bvi-fontsize="12"] * {
+body .bvi-body[data-bvi-fontsize="12"] *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 0.75rem !important;
 }
-body .bvi-body[data-bvi-fontsize="12"] * h1,
-body .bvi-body[data-bvi-fontsize="12"] * h1 * {
+body .bvi-body[data-bvi-fontsize="12"] h1:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="12"] h1:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 1.1875rem !important;
 }
-body .bvi-body[data-bvi-fontsize="12"] * h2,
-body .bvi-body[data-bvi-fontsize="12"] * h2 * {
+body .bvi-body[data-bvi-fontsize="12"] h2:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="12"] h2:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 1.125rem !important;
 }
-body .bvi-body[data-bvi-fontsize="12"] * h3,
-body .bvi-body[data-bvi-fontsize="12"] * h3 * {
+body .bvi-body[data-bvi-fontsize="12"] h3:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="12"] h3:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 1.0625rem !important;
 }
-body .bvi-body[data-bvi-fontsize="12"] * h4,
-body .bvi-body[data-bvi-fontsize="12"] * h4 * {
+body .bvi-body[data-bvi-fontsize="12"] h4:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="12"] h4:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 1rem !important;
 }
-body .bvi-body[data-bvi-fontsize="12"] * h5,
-body .bvi-body[data-bvi-fontsize="12"] * h5 * {
+body .bvi-body[data-bvi-fontsize="12"] h5:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="12"] h5:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 0.9375rem !important;
 }
-body .bvi-body[data-bvi-fontsize="12"] * h6,
-body .bvi-body[data-bvi-fontsize="12"] * h6 * {
+body .bvi-body[data-bvi-fontsize="12"] h6:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="12"] h6:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 0.875rem !important;
 }
-body .bvi-body[data-bvi-fontsize="11"] * {
+body .bvi-body[data-bvi-fontsize="11"] *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 0.6875rem !important;
 }
-body .bvi-body[data-bvi-fontsize="11"] * h1,
-body .bvi-body[data-bvi-fontsize="11"] * h1 * {
+body .bvi-body[data-bvi-fontsize="11"] h1:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="11"] h1:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 1.125rem !important;
 }
-body .bvi-body[data-bvi-fontsize="11"] * h2,
-body .bvi-body[data-bvi-fontsize="11"] * h2 * {
+body .bvi-body[data-bvi-fontsize="11"] h2:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="11"] h2:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 1.0625rem !important;
 }
-body .bvi-body[data-bvi-fontsize="11"] * h3,
-body .bvi-body[data-bvi-fontsize="11"] * h3 * {
+body .bvi-body[data-bvi-fontsize="11"] h3:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="11"] h3:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 1rem !important;
 }
-body .bvi-body[data-bvi-fontsize="11"] * h4,
-body .bvi-body[data-bvi-fontsize="11"] * h4 * {
+body .bvi-body[data-bvi-fontsize="11"] h4:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="11"] h4:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 0.9375rem !important;
 }
-body .bvi-body[data-bvi-fontsize="11"] * h5,
-body .bvi-body[data-bvi-fontsize="11"] * h5 * {
+body .bvi-body[data-bvi-fontsize="11"] h5:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="11"] h5:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 0.875rem !important;
 }
-body .bvi-body[data-bvi-fontsize="11"] * h6,
-body .bvi-body[data-bvi-fontsize="11"] * h6 * {
+body .bvi-body[data-bvi-fontsize="11"] h6:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="11"] h6:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 0.8125rem !important;
 }
-body .bvi-body[data-bvi-fontsize="10"] * {
+body .bvi-body[data-bvi-fontsize="10"] *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 0.625rem !important;
 }
-body .bvi-body[data-bvi-fontsize="10"] * h1,
-body .bvi-body[data-bvi-fontsize="10"] * h1 * {
+body .bvi-body[data-bvi-fontsize="10"] h1:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="10"] h1:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 1.0625rem !important;
 }
-body .bvi-body[data-bvi-fontsize="10"] * h2,
-body .bvi-body[data-bvi-fontsize="10"] * h2 * {
+body .bvi-body[data-bvi-fontsize="10"] h2:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="10"] h2:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 1rem !important;
 }
-body .bvi-body[data-bvi-fontsize="10"] * h3,
-body .bvi-body[data-bvi-fontsize="10"] * h3 * {
+body .bvi-body[data-bvi-fontsize="10"] h3:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="10"] h3:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 0.9375rem !important;
 }
-body .bvi-body[data-bvi-fontsize="10"] * h4,
-body .bvi-body[data-bvi-fontsize="10"] * h4 * {
+body .bvi-body[data-bvi-fontsize="10"] h4:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="10"] h4:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 0.875rem !important;
 }
-body .bvi-body[data-bvi-fontsize="10"] * h5,
-body .bvi-body[data-bvi-fontsize="10"] * h5 * {
+body .bvi-body[data-bvi-fontsize="10"] h5:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="10"] h5:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 0.8125rem !important;
 }
-body .bvi-body[data-bvi-fontsize="10"] * h6,
-body .bvi-body[data-bvi-fontsize="10"] * h6 * {
+body .bvi-body[data-bvi-fontsize="10"] h6:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="10"] h6:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 0.75rem !important;
 }
-body .bvi-body[data-bvi-fontsize="9"] * {
+body .bvi-body[data-bvi-fontsize="9"] *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 0.5625rem !important;
 }
-body .bvi-body[data-bvi-fontsize="9"] * h1,
-body .bvi-body[data-bvi-fontsize="9"] * h1 * {
+body .bvi-body[data-bvi-fontsize="9"] h1:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="9"] h1:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 1rem !important;
 }
-body .bvi-body[data-bvi-fontsize="9"] * h2,
-body .bvi-body[data-bvi-fontsize="9"] * h2 * {
+body .bvi-body[data-bvi-fontsize="9"] h2:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="9"] h2:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 0.9375rem !important;
 }
-body .bvi-body[data-bvi-fontsize="9"] * h3,
-body .bvi-body[data-bvi-fontsize="9"] * h3 * {
+body .bvi-body[data-bvi-fontsize="9"] h3:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="9"] h3:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 0.875rem !important;
 }
-body .bvi-body[data-bvi-fontsize="9"] * h4,
-body .bvi-body[data-bvi-fontsize="9"] * h4 * {
+body .bvi-body[data-bvi-fontsize="9"] h4:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="9"] h4:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 0.8125rem !important;
 }
-body .bvi-body[data-bvi-fontsize="9"] * h5,
-body .bvi-body[data-bvi-fontsize="9"] * h5 * {
+body .bvi-body[data-bvi-fontsize="9"] h5:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="9"] h5:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 0.75rem !important;
 }
-body .bvi-body[data-bvi-fontsize="9"] * h6,
-body .bvi-body[data-bvi-fontsize="9"] * h6 * {
+body .bvi-body[data-bvi-fontsize="9"] h6:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="9"] h6:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 0.6875rem !important;
 }
-body .bvi-body[data-bvi-fontsize="8"] * {
+body .bvi-body[data-bvi-fontsize="8"] *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 0.5rem !important;
 }
-body .bvi-body[data-bvi-fontsize="8"] * h1,
-body .bvi-body[data-bvi-fontsize="8"] * h1 * {
+body .bvi-body[data-bvi-fontsize="8"] h1:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="8"] h1:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 0.9375rem !important;
 }
-body .bvi-body[data-bvi-fontsize="8"] * h2,
-body .bvi-body[data-bvi-fontsize="8"] * h2 * {
+body .bvi-body[data-bvi-fontsize="8"] h2:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="8"] h2:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 0.875rem !important;
 }
-body .bvi-body[data-bvi-fontsize="8"] * h3,
-body .bvi-body[data-bvi-fontsize="8"] * h3 * {
+body .bvi-body[data-bvi-fontsize="8"] h3:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="8"] h3:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 0.8125rem !important;
 }
-body .bvi-body[data-bvi-fontsize="8"] * h4,
-body .bvi-body[data-bvi-fontsize="8"] * h4 * {
+body .bvi-body[data-bvi-fontsize="8"] h4:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="8"] h4:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 0.75rem !important;
 }
-body .bvi-body[data-bvi-fontsize="8"] * h5,
-body .bvi-body[data-bvi-fontsize="8"] * h5 * {
+body .bvi-body[data-bvi-fontsize="8"] h5:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="8"] h5:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 0.6875rem !important;
 }
-body .bvi-body[data-bvi-fontsize="8"] * h6,
-body .bvi-body[data-bvi-fontsize="8"] * h6 * {
+body .bvi-body[data-bvi-fontsize="8"] h6:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="8"] h6:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 0.625rem !important;
 }
-body .bvi-body[data-bvi-fontsize="7"] * {
+body .bvi-body[data-bvi-fontsize="7"] *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 0.4375rem !important;
 }
-body .bvi-body[data-bvi-fontsize="7"] * h1,
-body .bvi-body[data-bvi-fontsize="7"] * h1 * {
+body .bvi-body[data-bvi-fontsize="7"] h1:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="7"] h1:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 0.875rem !important;
 }
-body .bvi-body[data-bvi-fontsize="7"] * h2,
-body .bvi-body[data-bvi-fontsize="7"] * h2 * {
+body .bvi-body[data-bvi-fontsize="7"] h2:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="7"] h2:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 0.8125rem !important;
 }
-body .bvi-body[data-bvi-fontsize="7"] * h3,
-body .bvi-body[data-bvi-fontsize="7"] * h3 * {
+body .bvi-body[data-bvi-fontsize="7"] h3:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="7"] h3:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 0.75rem !important;
 }
-body .bvi-body[data-bvi-fontsize="7"] * h4,
-body .bvi-body[data-bvi-fontsize="7"] * h4 * {
+body .bvi-body[data-bvi-fontsize="7"] h4:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="7"] h4:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 0.6875rem !important;
 }
-body .bvi-body[data-bvi-fontsize="7"] * h5,
-body .bvi-body[data-bvi-fontsize="7"] * h5 * {
+body .bvi-body[data-bvi-fontsize="7"] h5:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="7"] h5:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 0.625rem !important;
 }
-body .bvi-body[data-bvi-fontsize="7"] * h6,
-body .bvi-body[data-bvi-fontsize="7"] * h6 * {
+body .bvi-body[data-bvi-fontsize="7"] h6:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="7"] h6:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 0.5625rem !important;
 }
-body .bvi-body[data-bvi-fontsize="6"] * {
+body .bvi-body[data-bvi-fontsize="6"] *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 0.375rem !important;
 }
-body .bvi-body[data-bvi-fontsize="6"] * h1,
-body .bvi-body[data-bvi-fontsize="6"] * h1 * {
+body .bvi-body[data-bvi-fontsize="6"] h1:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="6"] h1:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 0.8125rem !important;
 }
-body .bvi-body[data-bvi-fontsize="6"] * h2,
-body .bvi-body[data-bvi-fontsize="6"] * h2 * {
+body .bvi-body[data-bvi-fontsize="6"] h2:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="6"] h2:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 0.75rem !important;
 }
-body .bvi-body[data-bvi-fontsize="6"] * h3,
-body .bvi-body[data-bvi-fontsize="6"] * h3 * {
+body .bvi-body[data-bvi-fontsize="6"] h3:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="6"] h3:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 0.6875rem !important;
 }
-body .bvi-body[data-bvi-fontsize="6"] * h4,
-body .bvi-body[data-bvi-fontsize="6"] * h4 * {
+body .bvi-body[data-bvi-fontsize="6"] h4:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="6"] h4:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 0.625rem !important;
 }
-body .bvi-body[data-bvi-fontsize="6"] * h5,
-body .bvi-body[data-bvi-fontsize="6"] * h5 * {
+body .bvi-body[data-bvi-fontsize="6"] h5:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="6"] h5:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 0.5625rem !important;
 }
-body .bvi-body[data-bvi-fontsize="6"] * h6,
-body .bvi-body[data-bvi-fontsize="6"] * h6 * {
+body .bvi-body[data-bvi-fontsize="6"] h6:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="6"] h6:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 0.5rem !important;
 }
-body .bvi-body[data-bvi-fontsize="5"] * {
+body .bvi-body[data-bvi-fontsize="5"] *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 0.3125rem !important;
 }
-body .bvi-body[data-bvi-fontsize="5"] * h1,
-body .bvi-body[data-bvi-fontsize="5"] * h1 * {
+body .bvi-body[data-bvi-fontsize="5"] h1:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="5"] h1:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 0.75rem !important;
 }
-body .bvi-body[data-bvi-fontsize="5"] * h2,
-body .bvi-body[data-bvi-fontsize="5"] * h2 * {
+body .bvi-body[data-bvi-fontsize="5"] h2:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="5"] h2:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 0.6875rem !important;
 }
-body .bvi-body[data-bvi-fontsize="5"] * h3,
-body .bvi-body[data-bvi-fontsize="5"] * h3 * {
+body .bvi-body[data-bvi-fontsize="5"] h3:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="5"] h3:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 0.625rem !important;
 }
-body .bvi-body[data-bvi-fontsize="5"] * h4,
-body .bvi-body[data-bvi-fontsize="5"] * h4 * {
+body .bvi-body[data-bvi-fontsize="5"] h4:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="5"] h4:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 0.5625rem !important;
 }
-body .bvi-body[data-bvi-fontsize="5"] * h5,
-body .bvi-body[data-bvi-fontsize="5"] * h5 * {
+body .bvi-body[data-bvi-fontsize="5"] h5:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="5"] h5:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 0.5rem !important;
 }
-body .bvi-body[data-bvi-fontsize="5"] * h6,
-body .bvi-body[data-bvi-fontsize="5"] * h6 * {
+body .bvi-body[data-bvi-fontsize="5"] h6:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="5"] h6:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 0.4375rem !important;
 }
-body .bvi-body[data-bvi-fontsize="4"] * {
+body .bvi-body[data-bvi-fontsize="4"] *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 0.25rem !important;
 }
-body .bvi-body[data-bvi-fontsize="4"] * h1,
-body .bvi-body[data-bvi-fontsize="4"] * h1 * {
+body .bvi-body[data-bvi-fontsize="4"] h1:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="4"] h1:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 0.6875rem !important;
 }
-body .bvi-body[data-bvi-fontsize="4"] * h2,
-body .bvi-body[data-bvi-fontsize="4"] * h2 * {
+body .bvi-body[data-bvi-fontsize="4"] h2:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="4"] h2:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 0.625rem !important;
 }
-body .bvi-body[data-bvi-fontsize="4"] * h3,
-body .bvi-body[data-bvi-fontsize="4"] * h3 * {
+body .bvi-body[data-bvi-fontsize="4"] h3:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="4"] h3:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 0.5625rem !important;
 }
-body .bvi-body[data-bvi-fontsize="4"] * h4,
-body .bvi-body[data-bvi-fontsize="4"] * h4 * {
+body .bvi-body[data-bvi-fontsize="4"] h4:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="4"] h4:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 0.5rem !important;
 }
-body .bvi-body[data-bvi-fontsize="4"] * h5,
-body .bvi-body[data-bvi-fontsize="4"] * h5 * {
+body .bvi-body[data-bvi-fontsize="4"] h5:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="4"] h5:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 0.4375rem !important;
 }
-body .bvi-body[data-bvi-fontsize="4"] * h6,
-body .bvi-body[data-bvi-fontsize="4"] * h6 * {
+body .bvi-body[data-bvi-fontsize="4"] h6:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="4"] h6:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 0.375rem !important;
 }
-body .bvi-body[data-bvi-fontsize="3"] * {
+body .bvi-body[data-bvi-fontsize="3"] *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 0.1875rem !important;
 }
-body .bvi-body[data-bvi-fontsize="3"] * h1,
-body .bvi-body[data-bvi-fontsize="3"] * h1 * {
+body .bvi-body[data-bvi-fontsize="3"] h1:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="3"] h1:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 0.625rem !important;
 }
-body .bvi-body[data-bvi-fontsize="3"] * h2,
-body .bvi-body[data-bvi-fontsize="3"] * h2 * {
+body .bvi-body[data-bvi-fontsize="3"] h2:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="3"] h2:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 0.5625rem !important;
 }
-body .bvi-body[data-bvi-fontsize="3"] * h3,
-body .bvi-body[data-bvi-fontsize="3"] * h3 * {
+body .bvi-body[data-bvi-fontsize="3"] h3:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="3"] h3:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 0.5rem !important;
 }
-body .bvi-body[data-bvi-fontsize="3"] * h4,
-body .bvi-body[data-bvi-fontsize="3"] * h4 * {
+body .bvi-body[data-bvi-fontsize="3"] h4:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="3"] h4:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 0.4375rem !important;
 }
-body .bvi-body[data-bvi-fontsize="3"] * h5,
-body .bvi-body[data-bvi-fontsize="3"] * h5 * {
+body .bvi-body[data-bvi-fontsize="3"] h5:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="3"] h5:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 0.375rem !important;
 }
-body .bvi-body[data-bvi-fontsize="3"] * h6,
-body .bvi-body[data-bvi-fontsize="3"] * h6 * {
+body .bvi-body[data-bvi-fontsize="3"] h6:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="3"] h6:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 0.3125rem !important;
 }
-body .bvi-body[data-bvi-fontsize="2"] * {
+body .bvi-body[data-bvi-fontsize="2"] *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 0.125rem !important;
 }
-body .bvi-body[data-bvi-fontsize="2"] * h1,
-body .bvi-body[data-bvi-fontsize="2"] * h1 * {
+body .bvi-body[data-bvi-fontsize="2"] h1:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="2"] h1:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 0.5625rem !important;
 }
-body .bvi-body[data-bvi-fontsize="2"] * h2,
-body .bvi-body[data-bvi-fontsize="2"] * h2 * {
+body .bvi-body[data-bvi-fontsize="2"] h2:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="2"] h2:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 0.5rem !important;
 }
-body .bvi-body[data-bvi-fontsize="2"] * h3,
-body .bvi-body[data-bvi-fontsize="2"] * h3 * {
+body .bvi-body[data-bvi-fontsize="2"] h3:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="2"] h3:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 0.4375rem !important;
 }
-body .bvi-body[data-bvi-fontsize="2"] * h4,
-body .bvi-body[data-bvi-fontsize="2"] * h4 * {
+body .bvi-body[data-bvi-fontsize="2"] h4:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="2"] h4:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 0.375rem !important;
 }
-body .bvi-body[data-bvi-fontsize="2"] * h5,
-body .bvi-body[data-bvi-fontsize="2"] * h5 * {
+body .bvi-body[data-bvi-fontsize="2"] h5:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="2"] h5:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 0.3125rem !important;
 }
-body .bvi-body[data-bvi-fontsize="2"] * h6,
-body .bvi-body[data-bvi-fontsize="2"] * h6 * {
+body .bvi-body[data-bvi-fontsize="2"] h6:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="2"] h6:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 0.25rem !important;
 }
-body .bvi-body[data-bvi-fontsize="1"] * {
+body .bvi-body[data-bvi-fontsize="1"] *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 0.0625rem !important;
 }
-body .bvi-body[data-bvi-fontsize="1"] * h1,
-body .bvi-body[data-bvi-fontsize="1"] * h1 * {
+body .bvi-body[data-bvi-fontsize="1"] h1:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="1"] h1:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 0.5rem !important;
 }
-body .bvi-body[data-bvi-fontsize="1"] * h2,
-body .bvi-body[data-bvi-fontsize="1"] * h2 * {
+body .bvi-body[data-bvi-fontsize="1"] h2:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="1"] h2:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 0.4375rem !important;
 }
-body .bvi-body[data-bvi-fontsize="1"] * h3,
-body .bvi-body[data-bvi-fontsize="1"] * h3 * {
+body .bvi-body[data-bvi-fontsize="1"] h3:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="1"] h3:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 0.375rem !important;
 }
-body .bvi-body[data-bvi-fontsize="1"] * h4,
-body .bvi-body[data-bvi-fontsize="1"] * h4 * {
+body .bvi-body[data-bvi-fontsize="1"] h4:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="1"] h4:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 0.3125rem !important;
 }
-body .bvi-body[data-bvi-fontsize="1"] * h5,
-body .bvi-body[data-bvi-fontsize="1"] * h5 * {
+body .bvi-body[data-bvi-fontsize="1"] h5:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="1"] h5:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 0.25rem !important;
 }
-body .bvi-body[data-bvi-fontsize="1"] * h6,
-body .bvi-body[data-bvi-fontsize="1"] * h6 * {
+body .bvi-body[data-bvi-fontsize="1"] h6:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-fontsize="1"] h6:not(.bvi-no-styles, .bvi-no-styles *) *:not(.bvi-no-styles, .bvi-no-styles *) {
   font-size: 0.1875rem !important;
 }
 
-body .bvi-body[data-bvi-images=true]:not(.bvi-no-styles) .bvi-background-image:not(.bvi-no-styles),
-body .bvi-body[data-bvi-images=true]:not(.bvi-no-styles) img.bvi-background-image:not(.bvi-no-styles),
-body .bvi-body[data-bvi-images=true]:not(.bvi-no-styles) img.bvi-img:not(.bvi-no-styles) {
+body .bvi-body[data-bvi-images=true]:not(.bvi-no-styles) .bvi-background-image:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-images=true]:not(.bvi-no-styles) img.bvi-background-image:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-images=true]:not(.bvi-no-styles) img.bvi-img:not(.bvi-no-styles, .bvi-no-styles *) {
   -webkit-filter: grayscale(0);
   filter: grayscale(0);
   visibility: visible;
@@ -2836,13 +2842,13 @@ body .bvi-body[data-bvi-images=true]:not(.bvi-no-styles) img.bvi-img:not(.bvi-no
 body .bvi-body .bvi-img-caption {
   display: none;
 }
-body .bvi-body[data-bvi-images=false]:not(.bvi-no-styles) img.bvi-img:not(.bvi-no-styles) {
+body .bvi-body[data-bvi-images=false]:not(.bvi-no-styles) img.bvi-img:not(.bvi-no-styles, .bvi-no-styles *) {
   display: none;
 }
-body .bvi-body[data-bvi-images=false]:not(.bvi-no-styles) .bvi-background-image:not(.bvi-no-styles) {
+body .bvi-body[data-bvi-images=false]:not(.bvi-no-styles) .bvi-background-image:not(.bvi-no-styles, .bvi-no-styles *) {
   background-image: none !important;
 }
-body .bvi-body[data-bvi-images=false]:not(.bvi-no-styles) .bvi-img-caption {
+body .bvi-body[data-bvi-images=false]:not(.bvi-no-styles) .bvi-img-caption:not(.bvi-no-styles *) {
   display: inline-block;
   max-width: 100%;
   margin: 0.25rem;
@@ -2851,12 +2857,12 @@ body .bvi-body[data-bvi-images=false]:not(.bvi-no-styles) .bvi-img-caption {
   font-style: italic;
   vertical-align: middle;
 }
-body .bvi-body[data-bvi-images=false]:not(.bvi-no-styles) .bvi-img-caption::before {
+body .bvi-body[data-bvi-images=false]:not(.bvi-no-styles) .bvi-img-caption:not(.bvi-no-styles *)::before {
   content: attr(data-bvi-caption);
 }
-body .bvi-body[data-bvi-images=grayscale]:not(.bvi-no-styles) .bvi-background-image:not(.bvi-no-styles),
-body .bvi-body[data-bvi-images=grayscale]:not(.bvi-no-styles) img.bvi-background-image:not(.bvi-no-styles),
-body .bvi-body[data-bvi-images=grayscale]:not(.bvi-no-styles) img.bvi-img:not(.bvi-no-styles) {
+body .bvi-body[data-bvi-images=grayscale]:not(.bvi-no-styles) .bvi-background-image:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-images=grayscale]:not(.bvi-no-styles) img.bvi-background-image:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-images=grayscale]:not(.bvi-no-styles) img.bvi-img:not(.bvi-no-styles, .bvi-no-styles *) {
   -webkit-filter: grayscale(1);
   filter: grayscale(1);
   visibility: visible;
@@ -2868,13 +2874,13 @@ body .bvi-body[data-bvi-lineheight=normal]:not(.bvi-no-styles) {
 body .bvi-body[data-bvi-lineheight=average]:not(.bvi-no-styles) {
   line-height: 2 !important;
 }
-body .bvi-body[data-bvi-lineheight=average]:not(.bvi-no-styles) *:not(.bvi-no-styles):not(.bvi-link) {
+body .bvi-body[data-bvi-lineheight=average]:not(.bvi-no-styles) *:not(.bvi-no-styles, .bvi-no-styles *, .bvi-link) {
   line-height: 2 !important;
 }
 body .bvi-body[data-bvi-lineheight=big]:not(.bvi-no-styles) {
   line-height: 2.5 !important;
 }
-body .bvi-body[data-bvi-lineheight=big]:not(.bvi-no-styles) *:not(.bvi-no-styles):not(.bvi-link) {
+body .bvi-body[data-bvi-lineheight=big]:not(.bvi-no-styles) *:not(.bvi-no-styles, .bvi-no-styles *, .bvi-link) {
   line-height: 2.5 !important;
 }
 body .bvi-body[data-bvi-letterspacing=normal]:not(.bvi-no-styles) {
@@ -2883,48 +2889,48 @@ body .bvi-body[data-bvi-letterspacing=normal]:not(.bvi-no-styles) {
 body .bvi-body[data-bvi-letterspacing=average]:not(.bvi-no-styles) {
   letter-spacing: 0.125rem !important;
 }
-body .bvi-body[data-bvi-letterspacing=average]:not(.bvi-no-styles) *:not(.bvi-no-styles):not(.bvi-link) {
+body .bvi-body[data-bvi-letterspacing=average]:not(.bvi-no-styles) *:not(.bvi-no-styles, .bvi-no-styles *, .bvi-link) {
   letter-spacing: 0.125rem !important;
 }
 body .bvi-body[data-bvi-letterspacing=big]:not(.bvi-no-styles) {
   letter-spacing: 0.25rem !important;
 }
-body .bvi-body[data-bvi-letterspacing=big]:not(.bvi-no-styles) *:not(.bvi-no-styles):not(.bvi-link) {
+body .bvi-body[data-bvi-letterspacing=big]:not(.bvi-no-styles) *:not(.bvi-no-styles, .bvi-no-styles *, .bvi-link) {
   letter-spacing: 0.25rem !important;
 }
 body .bvi-body[data-bvi-fontfamily=arial]:not(.bvi-no-styles) {
   font-family: Arial, sans-serif !important;
 }
-body .bvi-body[data-bvi-fontfamily=arial]:not(.bvi-no-styles) *:not(i):not(span):not(.bvi-no-styles):not(.bvi-link) {
+body .bvi-body[data-bvi-fontfamily=arial]:not(.bvi-no-styles) *:not(.bvi-no-styles, .bvi-no-styles *, .bvi-link, [class*=icon], [class^=fa], [class*=" fa-"], .bvi-images) {
   font-family: Arial, sans-serif !important;
 }
 body .bvi-body[data-bvi-fontfamily=times]:not(.bvi-no-styles) {
   font-family: "Times New roman", serif !important;
 }
-body .bvi-body[data-bvi-fontfamily=times]:not(.bvi-no-styles) *:not(i):not(span):not(.bvi-no-styles):not(.bvi-link) {
+body .bvi-body[data-bvi-fontfamily=times]:not(.bvi-no-styles) *:not(.bvi-no-styles, .bvi-no-styles *, .bvi-link, [class*=icon], [class^=fa], [class*=" fa-"], .bvi-images) {
   font-family: "Times New roman", serif !important;
 }
 
-body .bvi-body[data-bvi-builtelements=true]:not(.bvi-no-styles) .wp-audio-shortcode,
-body .bvi-body[data-bvi-builtelements=true]:not(.bvi-no-styles) audio,
-body .bvi-body[data-bvi-builtelements=true]:not(.bvi-no-styles) canvas,
-body .bvi-body[data-bvi-builtelements=true]:not(.bvi-no-styles) embed,
-body .bvi-body[data-bvi-builtelements=true]:not(.bvi-no-styles) iframe,
-body .bvi-body[data-bvi-builtelements=true]:not(.bvi-no-styles) object,
-body .bvi-body[data-bvi-builtelements=true]:not(.bvi-no-styles) video,
-body .bvi-body[data-bvi-builtelements=true]:not(.bvi-no-styles) ymaps,
-body .bvi-body[data-bvi-builtelements=true]:not(.bvi-no-styles) figure {
+body .bvi-body[data-bvi-builtelements=true]:not(.bvi-no-styles) .wp-audio-shortcode:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-builtelements=true]:not(.bvi-no-styles) audio:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-builtelements=true]:not(.bvi-no-styles) canvas:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-builtelements=true]:not(.bvi-no-styles) embed:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-builtelements=true]:not(.bvi-no-styles) iframe:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-builtelements=true]:not(.bvi-no-styles) object:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-builtelements=true]:not(.bvi-no-styles) video:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-builtelements=true]:not(.bvi-no-styles) ymaps:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-builtelements=true]:not(.bvi-no-styles) figure:has(> :is(iframe, video, audio, embed, object)):not(.bvi-no-styles, .bvi-no-styles *) {
   display: block !important;
 }
-body .bvi-body[data-bvi-builtelements=false]:not(.bvi-no-styles) .wp-audio-shortcode,
-body .bvi-body[data-bvi-builtelements=false]:not(.bvi-no-styles) audio,
-body .bvi-body[data-bvi-builtelements=false]:not(.bvi-no-styles) canvas,
-body .bvi-body[data-bvi-builtelements=false]:not(.bvi-no-styles) embed,
-body .bvi-body[data-bvi-builtelements=false]:not(.bvi-no-styles) iframe,
-body .bvi-body[data-bvi-builtelements=false]:not(.bvi-no-styles) object,
-body .bvi-body[data-bvi-builtelements=false]:not(.bvi-no-styles) video,
-body .bvi-body[data-bvi-builtelements=false]:not(.bvi-no-styles) ymaps,
-body .bvi-body[data-bvi-builtelements=false]:not(.bvi-no-styles) figure {
+body .bvi-body[data-bvi-builtelements=false]:not(.bvi-no-styles) .wp-audio-shortcode:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-builtelements=false]:not(.bvi-no-styles) audio:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-builtelements=false]:not(.bvi-no-styles) canvas:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-builtelements=false]:not(.bvi-no-styles) embed:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-builtelements=false]:not(.bvi-no-styles) iframe:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-builtelements=false]:not(.bvi-no-styles) object:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-builtelements=false]:not(.bvi-no-styles) video:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-builtelements=false]:not(.bvi-no-styles) ymaps:not(.bvi-no-styles, .bvi-no-styles *),
+body .bvi-body[data-bvi-builtelements=false]:not(.bvi-no-styles) figure:has(> :is(iframe, video, audio, embed, object)):not(.bvi-no-styles, .bvi-no-styles *) {
   display: none !important;
 }
 
@@ -2941,11 +2947,11 @@ body .bvi-body .bvi-speech .bvi-speech-text {
   border: 0.0625rem dashed transparent;
   padding: 0.7rem;
 }
-body .bvi-body .bvi-speech .bvi-highlighting.bvi-highlighting-fallback {
+body .bvi-body .bvi-highlighting.bvi-highlighting-fallback {
   outline: 0.125rem solid currentColor;
   outline-offset: 0.125rem;
 }
-body .bvi-body .bvi-speech .bvi-highlighting .bvi-speech-word-active {
+body .bvi-body .bvi-highlighting .bvi-speech-word-active {
   font-weight: bold;
   outline: 0.125rem solid currentColor;
   outline-offset: 0.125rem;
@@ -3000,6 +3006,9 @@ body .bvi-body .bvi-hide {
 }
 body .bvi-body .bvi-show {
   display: block !important;
+}
+body .bvi-body .bvi-link.bvi-show {
+  display: inline-flex !important;
 }
 
 /*! Icons: Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com - License: https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. */
@@ -3072,7 +3081,7 @@ body .bvi-body .bvi-show {
   --bvi-panel-font-family: Arial, sans-serif;
   --bvi-panel-font-size: 1rem;
   --bvi-panel-padding: 0.5rem;
-  --bvi-panel-shadow: 0 1.125rem 3rem -0.375rem color-mix(in oklch, #676f7b 12%, transparent);
+  --bvi-panel-shadow: 0 1.125rem 3rem -0.375rem rgba(103, 111, 123, 0.12);
   --bvi-panel-z-index: 999999;
   --bvi-panel-slide-duration: 0.25s;
   --bvi-panel-slide-easing: ease-out;
@@ -3098,7 +3107,7 @@ body .bvi-body .bvi-show {
   --bvi-panel-select-arrow-offset: 1rem;
   --bvi-link-color: var(--bvi-site-color);
   --bvi-link-bg: var(--bvi-site-bg);
-  --bvi-link-hover: color-mix(in oklch, var(--bvi-site-bg) 88%, var(--bvi-site-color));
+  --bvi-link-hover: var(--bvi-site-bg);
   --bvi-link-border-color: var(--bvi-site-color);
   --bvi-link-active-color: var(--bvi-site-bg);
   --bvi-link-active-bg: var(--bvi-site-color);
@@ -3128,17 +3137,17 @@ body .bvi-body .bvi-show {
   --bvi-site-color: var(--bvi-theme-white-color);
   --bvi-site-bg: var(--bvi-theme-white-bg);
   --bvi-modal-z-index: 1050;
-  --bvi-modal-overlay-color: color-mix(in oklch, #000 50%, transparent);
+  --bvi-modal-overlay-color: rgba(0, 0, 0, 0.5);
   --bvi-modal-transition-duration: 200ms;
   --bvi-modal-transition-easing: ease-in;
   --bvi-modal-max-width: 31.25rem;
   --bvi-modal-dialog-margin: 1.75rem;
   --bvi-modal-dialog-vertical-offset: 3.5rem;
-  --bvi-modal-border-color: color-mix(in oklch, var(--bvi-site-color) 40%, transparent);
+  --bvi-modal-border-color: var(--bvi-site-color);
   --bvi-modal-border-width: 0.0625rem;
   --bvi-modal-radius: 1rem;
-  --bvi-modal-shadow: 0 1.5rem 3.5rem -0.5rem color-mix(in oklch, #000 40%, transparent);
-  --bvi-modal-divider-color: color-mix(in oklch, var(--bvi-site-color) 30%, transparent);
+  --bvi-modal-shadow: 0 1.5rem 3.5rem -0.5rem rgba(0, 0, 0, 0.4);
+  --bvi-modal-divider-color: var(--bvi-site-color);
   --bvi-modal-header-footer-padding: 1rem 1.25rem;
   --bvi-modal-footer-gap: 0.5rem;
   --bvi-modal-body-padding: 1.25rem;
@@ -3160,6 +3169,11 @@ body .bvi-body .bvi-show {
 @supports (color: color-mix(in oklch, #000, #fff)) {
   :root {
     --bvi-link-hover: color-mix(in oklch, var(--bvi-link-bg) 88%, var(--bvi-panel-accent));
+    --bvi-modal-overlay-color: color-mix(in oklch, #000 50%, transparent);
+    --bvi-modal-border-color: color-mix(in oklch, var(--bvi-site-color) 40%, transparent);
+    --bvi-modal-shadow: 0 1.5rem 3.5rem -.5rem color-mix(in oklch, #000 40%, transparent);
+    --bvi-modal-divider-color: color-mix(in oklch, var(--bvi-site-color) 30%, transparent);
+    --bvi-panel-shadow: 0 1.125rem 3rem -.375rem color-mix(in oklch, #676f7b 12%, transparent);
   }
 }
 

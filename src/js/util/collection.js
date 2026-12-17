@@ -1,3 +1,5 @@
+import { isFunction } from './types'
+
 /**
  * Перебирает собственные ключи объекта.
  * @param {Object} object - Исходный объект.
@@ -6,7 +8,7 @@
  */
 const getObject = (object, callback) => {
   Object.keys(object).forEach(key => {
-    if (typeof callback === 'function') {
+    if (isFunction(callback)) {
       callback(key)
     }
   })
@@ -20,7 +22,7 @@ const getObject = (object, callback) => {
  */
 const getArray = (array, callback) => {
   Array.from(array).forEach(key => {
-    if (typeof callback === 'function') {
+    if (isFunction(callback)) {
       callback(key)
     }
   })

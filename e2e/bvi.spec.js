@@ -141,12 +141,33 @@ test.describe('Плагин Button visually impaired', () => {
     await expect(image).toBeHidden()
     await expect(page.locator('#sc-img-alt + .bvi-img-caption')).toBeVisible()
 
+    await expect(page.locator('#sc-img-decor + .bvi-img-caption')).toHaveCount(0)
+    await expect(page.locator('#sc-img-noalt + .bvi-img-caption')).toHaveAttribute('data-bvi-caption', 'Изображение без описания')
+    await expect(page.locator('#sc-img-alt + .bvi-img-caption')).toHaveAttribute('data-bvi-caption', 'Изображение: Красный прямоугольник')
+    await expect(page.locator('#sc-img-nostyle')).not.toHaveClass(/bvi-img/)
+    await expect(page.locator('#sc-img-nostyle')).toBeVisible()
+
     await page.locator('.bvi-images-grayscale').click()
     await expect(page.locator('.bvi-body')).toHaveAttribute('data-bvi-images', 'grayscale')
+    expect(await image.evaluate(img => getComputedStyle(img).filter)).toBe('grayscale(1)')
   })
 
   test('включает и выключает встроенные элементы из настроек', async ({ page }) => {
     await enableBvi(page)
+    await page.evaluate(() => {
+      const figure = document.createElement('figure')
+      figure.id = 'media-figure'
+      const frame = document.createElement('iframe')
+      frame.title = 'Медиа во figure'
+      frame.width = '160'
+      frame.height = '40'
+      figure.append(frame)
+      document.querySelector('#sc-embeds').append(figure)
+    })
+    await expect(page.locator('#sc-figure')).toBeVisible()
+    await expect(page.locator('#media-figure')).toBeHidden()
+    await expect(page.locator('#sc-iframe')).toBeHidden()
+    await expect(page.locator('#sc-video')).toBeHidden()
     await openSettings(page)
 
     await page.locator('.bvi-built-elements-on').click()
@@ -156,8 +177,16 @@ test.describe('Плагин Button visually impaired', () => {
       await expect(page.locator(selector).first()).toBeVisible()
     }
 
+    await expect(page.locator('#media-figure')).toBeVisible()
     await page.locator('.bvi-built-elements-off').click()
     await expect(page.locator('.bvi-body')).toHaveAttribute('data-bvi-builtelements', 'false')
+
+    for (const selector of ['iframe', 'video']) {
+      await expect(page.locator(selector).first()).toBeHidden()
+    }
+
+    await expect(page.locator('#media-figure')).toBeHidden()
+    await expect(page.locator('#sc-figure')).toBeVisible()
   })
 
   test('панель повторяет цветовую схему сайта и остаётся контрастной: текст, рамки, иконки, зазоры', async ({ page }) => {
@@ -259,20 +288,35 @@ test.describe('Плагин Button visually impaired', () => {
   })
 
   test('меняет интервалы и шрифт, а сброс возвращает значения по умолчанию', async ({ page }) => {
-    await enableBvi(page)
-    await openSettings(page)
+    await enableBvi(page, { speech: true })
+    const body = page.locator('.bvi-body')
 
+    await page.locator('.bvi-theme-black').click()
+    await page.locator('.bvi-font-size-plus').click()
+    await page.locator('.bvi-images-off').click()
+    await page.locator('.bvi-speech-off').click()
+    await expect(page.locator('.bvi-speech-link')).toHaveCount(0)
+
+    await openSettings(page)
     await page.locator('.bvi-letter-spacing-big').click()
     await page.locator('.bvi-line-height-big').click()
     await page.locator('.bvi-font-family-times').click()
-    await expect(page.locator('.bvi-body')).toHaveAttribute('data-bvi-letterspacing', 'big')
-    await expect(page.locator('.bvi-body')).toHaveAttribute('data-bvi-lineheight', 'big')
-    await expect(page.locator('.bvi-body')).toHaveAttribute('data-bvi-fontfamily', 'times')
+    await expect(body).toHaveAttribute('data-bvi-theme', 'black')
+    await expect(body).toHaveAttribute('data-bvi-fontsize', '15')
+    await expect(body).toHaveAttribute('data-bvi-images', 'false')
+    await expect(body).toHaveAttribute('data-bvi-letterspacing', 'big')
+    await expect(body).toHaveAttribute('data-bvi-lineheight', 'big')
+    await expect(body).toHaveAttribute('data-bvi-fontfamily', 'times')
 
     await page.locator('.bvi-reset').click()
-    await expect(page.locator('.bvi-body')).toHaveAttribute('data-bvi-letterspacing', 'normal')
-    await expect(page.locator('.bvi-body')).toHaveAttribute('data-bvi-lineheight', 'normal')
-    await expect(page.locator('.bvi-body')).toHaveAttribute('data-bvi-fontfamily', 'arial')
+    await expect(body).toHaveAttribute('data-bvi-theme', 'white')
+    await expect(body).toHaveAttribute('data-bvi-fontsize', '14')
+    await expect(body).toHaveAttribute('data-bvi-images', 'grayscale')
+    await expect(body).toHaveAttribute('data-bvi-letterspacing', 'normal')
+    await expect(body).toHaveAttribute('data-bvi-lineheight', 'normal')
+    await expect(body).toHaveAttribute('data-bvi-fontfamily', 'arial')
+    await expect(body).toHaveAttribute('data-bvi-speech', 'true')
+    await expect(page.locator('.bvi-speech-link').first()).toBeVisible()
   })
 
   test('увеличивает и уменьшает размер шрифта и отмечает активную кнопку', async ({ page }) => {
@@ -285,6 +329,301 @@ test.describe('Плагин Button visually impaired', () => {
 
     await page.locator('.bvi-font-size-minus').click()
     await expect(body).toHaveAttribute('data-bvi-fontsize', '14')
+    await page.evaluate(() => {
+      const heading = document.createElement('h1')
+      heading.id = 'top-h1'
+      heading.textContent = 'Прямой потомок'
+      document.querySelector('.bvi-body').prepend(heading)
+    })
+    expect(await page.locator('#sc-own-font').evaluate(element => parseFloat(getComputedStyle(element).fontSize))).toBe(14)
+    expect(await page.locator('#sc-h1').evaluate(element => parseFloat(getComputedStyle(element).fontSize))).toBe(21)
+    expect(await page.locator('#top-h1').evaluate(element => parseFloat(getComputedStyle(element).fontSize))).toBe(21)
+
+    await page.evaluate(() => { document.cookie = 'bvi_fontSize=;path=/;expires=Thu, 01 Jan 1970 00:00:01 GMT' })
+    await page.locator('.bvi-font-size-plus').click()
+    await expect(body).toHaveAttribute('data-bvi-fontsize', '15')
+  })
+
+  test('не отменяет переход по ссылке в настройках и закрывает окно по подложке', async ({ page }) => {
+    await enableBvi(page)
+    await openSettings(page)
+    expect(await page.locator('.bvi-copyright').evaluate(element => {
+      const event = new MouseEvent('click', { bubbles: true, cancelable: true })
+      element.dispatchEvent(event)
+      return event.defaultPrevented
+    })).toBe(false)
+    await page.locator('.bvi-modal').click({ position: { x: 1, y: 1 } })
+    await expect(page.locator('.bvi-modal')).not.toHaveClass(/show/)
+  })
+
+  test('исключает потомков bvi-no-styles и новые изображения', async ({ page }) => {
+    await enableBvi(page)
+    await page.locator('.bvi-theme-black').click()
+    const result = await page.evaluate(() => {
+      const block = document.createElement('div')
+      block.className = 'bvi-no-styles'
+      block.innerHTML = '<p style="background: rgb(255, 0, 0)">Текст</p><img alt="Тест">'
+      document.querySelector('.bvi-body').append(block)
+      return getComputedStyle(block.querySelector('p')).backgroundColor
+    })
+    expect(result).toBe('rgb(255, 0, 0)')
+    await expect(page.locator('.bvi-no-styles img')).not.toHaveClass(/bvi-img/)
+    await page.evaluate(() => {
+      const image = document.createElement('img')
+      image.id = 'excluded-image'
+      image.className = 'bvi-no-styles'
+      image.alt = 'Картинка с классом'
+      document.querySelector('.bvi-body').append(image)
+    })
+    await expect(page.locator('#excluded-image')).not.toHaveClass(/bvi-img/)
+    await expect(page.locator('#excluded-image + .bvi-img-caption')).toHaveCount(0)
+    await page.evaluate(() => {
+      const image = document.createElement('img')
+      image.id = 'dynamic-image'
+      image.alt = 'Новая картинка'
+      document.querySelector('.bvi-body').append(image)
+    })
+    await expect(page.locator('#dynamic-image')).toHaveClass(/bvi-img/)
+    await expect(page.locator('#dynamic-image + .bvi-img-caption')).toHaveCount(1)
+    await page.evaluate(() => {
+      const picture = document.createElement('picture')
+      picture.id = 'dyn-picture'
+      const image = document.createElement('img')
+      image.alt = 'В picture'
+      picture.append(image)
+      document.querySelector('.bvi-body').append(picture)
+    })
+    await expect(page.locator('#dyn-picture + .bvi-img-caption')).toHaveCount(1)
+    await expect(page.locator('#dyn-picture .bvi-img-caption')).toHaveCount(0)
+  })
+
+  test('сохраняет узлы и обработчики при подсветке речи', async ({ page }) => {
+    await enableBvi(page)
+    const result = await page.evaluate(() => {
+      const speech = window.bvi._speech
+      const block = document.createElement('div')
+      block.innerHTML = '<a href="#">Привет мир</a>'
+      document.querySelector('.bvi-body').append(block)
+      const link = block.querySelector('a')
+      let clicks = 0
+      link.addEventListener('click', event => { event.preventDefault(); clicks++ })
+      speech._prepareHighlighting(block)
+      const highlighted = block.querySelectorAll('.bvi-speech-word').length
+      speech._restoreHighlightedText(block)
+      link.click()
+      return { sameLink: block.querySelector('a') === link, clicks, highlighted, html: block.innerHTML }
+    })
+    expect(result).toEqual({ sameLink: true, clicks: 1, highlighted: 2, html: '<a href="#">Привет мир</a>' })
+  })
+
+  test('проверяет значения конфигурации и границы фрагментов речи', async ({ page }) => {
+    await enableBvi(page)
+    const result = await page.evaluate(() => {
+      const errors = ['whitesmoke', ''].map((value, index) => {
+        try {
+          new isvek.Bvi(index ? { target: value } : { theme: value })
+          return null
+        } catch (error) {
+          return error.name
+        }
+      })
+      const speech = window.bvi._speech
+      const chunks = speech._splitText('Первое предложение. ' + 'Второе слово '.repeat(12))
+      speech._playback = { position: 7, text: 'Привет мир тест' }
+      return { errors, chunksValid: chunks.every(chunk => chunk.text && !/^\s/.test(chunk.text) && chunk.text[0] !== ' '), resume: speech._getResumePosition() }
+    })
+    expect(result).toEqual({ errors: ['TypeError', 'TypeError'], chunksValid: true, resume: 7 })
+  })
+
+  test('переключает кнопки озвучки и не пересоздаёт ссылку внутри блока', async ({ page }) => {
+    await enableBvi(page, { speech: true })
+    await page.evaluate(() => {
+      const state = { speaking: false, paused: false, pending: false }
+      const synth = window.speechSynthesis
+
+      window.__speechCalls = []
+
+      const define = key => {
+        try {
+          Object.defineProperty(synth, key, {
+            configurable: true,
+            get: () => state[key],
+            set: value => {
+              state[key] = value
+            },
+          })
+        } catch (error) {
+          // У нативного синтезатора свойство может быть ненастраиваемым.
+        }
+      }
+
+      define('speaking')
+      define('paused')
+      define('pending')
+      synth.speak = utter => {
+        window.__speechCalls.push('speak')
+        state.speaking = true
+        state.paused = false
+        state.pending = false
+
+        if (typeof utter.onstart === 'function') {
+          utter.onstart()
+        }
+      }
+      synth.pause = () => {
+        window.__speechCalls.push('pause')
+        state.paused = true
+      }
+      synth.resume = () => {
+        window.__speechCalls.push('resume')
+        state.paused = false
+        state.speaking = true
+      }
+      synth.cancel = () => {
+        window.__speechCalls.push('cancel')
+        state.speaking = false
+        state.paused = false
+        state.pending = false
+      }
+      window.bvi._speech.stopStatusTimer()
+
+      const text = document.querySelector('#sc-speech-2 .bvi-speech-text')
+      const link = document.createElement('a')
+
+      link.id = 'speech-link-keep'
+      link.href = '#sc-speech-2'
+      link.textContent = ' ссылка'
+      text.append(link)
+      window.__speechLink = link
+    })
+
+    const block = page.locator('#sc-speech-2')
+
+    await block.locator('.bvi-speech-play').click()
+    await expect(block.locator('.bvi-speech-play')).toBeDisabled()
+    await expect(block.locator('.bvi-speech-pause')).toBeEnabled()
+    await expect(block.locator('.bvi-speech-resume')).toBeDisabled()
+    await expect(block.locator('.bvi-speech-stop')).toBeEnabled()
+
+    await block.locator('.bvi-speech-pause').click()
+    await expect(block.locator('.bvi-speech-pause')).toBeDisabled()
+    await expect(block.locator('.bvi-speech-resume')).toBeEnabled()
+    await expect(block.locator('.bvi-speech-stop')).toBeEnabled()
+
+    await block.locator('.bvi-speech-resume').click()
+    await expect(block.locator('.bvi-speech-pause')).toBeEnabled()
+    await expect(block.locator('.bvi-speech-resume')).toBeDisabled()
+
+    await block.locator('.bvi-speech-stop').click()
+    await expect(block.locator('.bvi-speech-play')).toBeEnabled()
+    await expect(block.locator('.bvi-speech-pause')).toBeDisabled()
+    await expect(block.locator('.bvi-speech-resume')).toBeDisabled()
+    await expect(block.locator('.bvi-speech-stop')).toBeDisabled()
+
+    const kept = await page.evaluate(() => ({
+      contains: document.contains(window.__speechLink),
+      calls: window.__speechCalls,
+    }))
+
+    expect(kept.contains).toBe(true)
+    expect(kept.calls).toContain('speak')
+    expect(kept.calls).toContain('pause')
+    expect(kept.calls).toContain('cancel')
+  })
+
+  test('восстанавливает чужой элемент и прекращает очередь после ошибки синтезатора', async ({ page }) => {
+    await enableBvi(page, { speech: true })
+    const result = await page.evaluate(() => {
+      const speech = window.bvi._speech
+      const element = document.createElement('div')
+      const link = document.createElement('a')
+
+      link.textContent = 'Чужой текст'
+      element.append(link)
+      document.querySelector('.bvi-body').append(element)
+      window.speechSynthesis.speak = () => {}
+      speech.speak('Чужой текст', element, true)
+
+      const split = element.querySelectorAll('.bvi-speech-word').length > 0
+
+      speech.speak('дальше', null, false)
+
+      let calls = 0
+
+      window.speechSynthesis.speak = () => {
+        calls += 1
+        throw new Error('fail')
+      }
+      speech.speak(`${'Один. '.repeat(30)}`, null, false)
+
+      return {
+        split,
+        words: element.querySelectorAll('.bvi-speech-word').length,
+        same: element.querySelector('a') === link,
+        calls,
+      }
+    })
+
+    expect(result).toEqual({ split: true, words: 0, same: true, calls: 1 })
+  })
+
+  test('кнопка обычной версии возвращает страницу и удаляет cookie', async ({ page }) => {
+    await enableBvi(page)
+    const panelCookie = (await page.context().cookies()).find(cookie => cookie.name === 'bvi_panelActive')
+
+    expect(panelCookie.expires).toBeGreaterThan(Date.now() / 1000 + 29 * 24 * 60 * 60)
+    await page.locator('[data-bvi="close"]').click()
+    await expect(page.locator('.bvi-panel')).toHaveCount(0)
+    await expect(page.locator('.bvi-body')).toHaveCount(0)
+    await expect(page.locator('.bvi-open').first()).toBeVisible()
+    expect((await page.context().cookies()).filter(cookie => cookie.name.startsWith('bvi_'))).toEqual([])
+  })
+
+  test('учитывает panelFixed, panelHide и reload', async ({ page }) => {
+    await enableBvi(page, { panelFixed: false })
+    await page.evaluate(() => scrollTo(0, 3000))
+    await expect(page.locator('.bvi-panel')).not.toHaveClass(/bvi-fixed-top/)
+    expect(await page.evaluate(() => document.documentElement.style.getPropertyValue('--bvi-panel-offset'))).toBe('')
+
+    await page.context().clearCookies()
+    await page.goto('/test/')
+    await page.evaluate(() => {
+      window.bvi.destroy()
+      window.bvi = new isvek.Bvi({ target: '.bvi-open', fontSize: 14, panelHide: true })
+    })
+    await page.locator('.bvi-open').first().click()
+    await expect(page.locator('.bvi-panel')).toBeHidden()
+    await expect(page.locator('[data-bvi="panel-show"]')).toBeVisible()
+
+    await page.context().clearCookies()
+    await page.goto('/test/')
+    await page.evaluate(() => {
+      window.bvi.destroy()
+      window.bvi = new isvek.Bvi({ target: '.bvi-open', fontSize: 14, reload: true })
+    })
+    await page.locator('.bvi-open').first().click()
+    await expect(page.locator('.bvi-panel')).toBeVisible()
+    await page.evaluate(() => {
+      window.__marker = true
+    })
+    const reloaded = page.waitForFunction(() => window.__marker !== true)
+    await page.locator('[data-bvi="close"]').click()
+    await reloaded
+    await expect(page.locator('.bvi-panel')).toHaveCount(0)
+    await expect(page.locator('.bvi-body')).toHaveCount(0)
+  })
+
+  test('сохраняет выбранный голос в cookie', async ({ page }) => {
+    await page.goto('/test/')
+    await page.evaluate(() => {
+      window.speechSynthesis.getVoices = () => [{ name: 'Анна', lang: 'ru-RU', voiceURI: 'anna-ru' }]
+    })
+    await page.locator('.bvi-open').first().click()
+    await expect(page.locator('.bvi-panel')).toBeVisible()
+    await openSettings(page)
+    await expect(page.locator('#bvi-speech-voice option[value="anna-ru"]')).toHaveCount(1)
+    await page.locator('#bvi-speech-voice').selectOption('anna-ru')
+    await expect.poll(() => page.evaluate(() => document.cookie)).toContain('bvi_speechVoice=anna-ru')
   })
 
   test('удерживает фокус в окне настроек, закрывает по Escape и возвращает фокус на кнопку открытия', async ({ page }) => {
@@ -313,6 +652,10 @@ test.describe('Плагин Button visually impaired', () => {
     await page.keyboard.press('ArrowRight')
     await expect(page.locator('.bvi-font-size-plus')).toBeFocused()
     await page.keyboard.press('Home')
+    await expect(firstControl).toBeFocused()
+    await page.keyboard.press('End')
+    await expect(page.locator('[data-bvi="panel-hide"]')).toBeFocused()
+    await page.keyboard.press('ArrowRight')
     await expect(firstControl).toBeFocused()
 
     await page.locator('[data-bvi="panel-hide"]').click()
@@ -344,7 +687,7 @@ test.describe('Плагин Button visually impaired', () => {
   })
 
   test('скругляет все .bvi-link одинаково: в панели, в тексте страницы и у кнопки «Показать панель»', async ({ page }) => {
-    await enableBvi(page)
+    await enableBvi(page, { speech: true })
 
     const radius = selector => page.locator(selector).first().evaluate(element => getComputedStyle(element).borderTopLeftRadius)
     const expected = await page.evaluate(() => {
@@ -505,6 +848,17 @@ test.describe('Плагин Button visually impaired', () => {
     }
 
     expect(problems).toEqual([])
+  })
+
+  test('panelMenuOpen сразу показывает настройки без кнопки «Меню»', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 900 })
+    await enableBvi(page, { panelMenuOpen: true })
+
+    await expect(page.locator('.bvi-menu-toggle')).toBeHidden()
+    await expect(page.locator('.bvi-font-size-plus')).toBeVisible()
+    await expect(page.locator('.bvi-theme-black')).toBeVisible()
+    await expect(page.locator('.bvi-images-grayscale')).toBeVisible()
+    expect(await page.evaluate(() => document.cookie.includes('bvi_panelMenuOpen'))).toBe(false)
   })
 
   test('прячет группы за кнопкой «Меню» ниже брейкпоинта desktop', async ({ page }) => {

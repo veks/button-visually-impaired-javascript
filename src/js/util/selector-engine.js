@@ -1,3 +1,5 @@
+import { isDomElement, isFunction } from './types'
+
 /**
  * Кандидаты на фокус: окончательно отбираются по tabIndex, доступности и видимости.
  * @type {string}
@@ -9,7 +11,7 @@ const FOCUSABLE = 'a[href], button, input, select, textarea, summary, [tabindex]
  * @param {Element} element - Проверяемый элемент.
  * @returns {boolean} Видим ли элемент.
  */
-const isVisible = element => typeof element.checkVisibility === 'function'
+const isVisible = element => isFunction(element.checkVisibility)
   ? element.checkVisibility({ visibilityProperty: true })
   : element.getClientRects().length > 0
 
@@ -84,7 +86,7 @@ const SelectorEngine = {
    * @returns {boolean} `true`, если это элемент и он подходит под селектор.
    */
   is (element, selector) {
-    return element instanceof Element && element.matches(selector)
+    return isDomElement(element) && element.matches(selector)
   },
 
   /**

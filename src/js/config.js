@@ -17,6 +17,7 @@ const Default = {
   builtElements: false,
   panelFixed: true,
   panelHide: false,
+  panelMenuOpen: false,
   reload: false,
   lang: 'ru-RU',
   copyright: true,
@@ -39,6 +40,7 @@ const DefaultType = {
   builtElements: 'boolean',
   panelFixed: 'boolean',
   panelHide: 'boolean',
+  panelMenuOpen: 'boolean',
   reload: 'boolean',
   lang: 'string',
   copyright: 'boolean',
@@ -49,8 +51,8 @@ const DefaultType = {
  * @type {Record<string, string>}
  */
 const DefaultOptions = {
-  target: '',
-  fontSize: '(^[1-9]$|^[1-3][0-9]?$|^39$)',
+  target: '.+',
+  fontSize: '[1-9]|[1-3][0-9]',
   theme: '(white|black|blue|brown|green)',
   images: '(true|false|grayscale)',
   letterSpacing: '(normal|average|big)',
@@ -61,6 +63,7 @@ const DefaultOptions = {
   builtElements: '(true|false)',
   panelFixed: '(true|false)',
   panelHide: '(true|false)',
+  panelMenuOpen: '(true|false)',
   reload: '(true|false)',
   lang: `(${LANGUAGES.join('|')})`,
   copyright: '(true|false)',

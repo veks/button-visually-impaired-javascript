@@ -5,10 +5,12 @@
  * @param {I18n} i18n - Локализатор подписей панели.
  * @param {boolean} [panelHidden=false] - Скрыть панель при создании.
  * @param {boolean} [copyright=true] - Добавить ссылку на проект.
+ * @param {boolean} [menuOpen=false] - Показать группы настроек сразу, без кнопки «Меню».
  * @returns {string} HTML-разметка панели.
  */
-const getPanelTemplate = (i18n, panelHidden = false, copyright = true) => {
+const getPanelTemplate = (i18n, panelHidden = false, copyright = true, menuOpen = false) => {
   const panelHide = panelHidden ? ' bvi-panel-hide' : ''
+  const menuExpandedClass = menuOpen ? ' bvi-menu-expanded' : ''
   /**
    * Атрибуты подписи кнопки без текста: `aria-label` и `title` с одним и тем же переводом.
    * @param {string} key - Ключ подписи в словаре.
@@ -23,7 +25,7 @@ const getPanelTemplate = (i18n, panelHidden = false, copyright = true) => {
   const toggle = key => `${label(key)} aria-pressed="false"`
 
   return `
-    <div class="bvi-panel${panelHide}" role="region" aria-label="${i18n.text('panelLabel')}">
+    <div class="bvi-panel${panelHide}${menuExpandedClass}" role="region" aria-label="${i18n.text('panelLabel')}">
       <button type="button" class="bvi-link bvi-menu-toggle" data-bvi="menu" aria-expanded="false" aria-controls="bvi-menu">
         <i class="bvi-images bvi-images-bars" aria-hidden="true"></i>
         <span>${i18n.text('menu')}</span>

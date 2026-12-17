@@ -10,7 +10,7 @@
   object,
   video,
   ymaps,
-  figure {
+  figure:has(> :is(iframe, video, audio, embed, object)) {
     @content;
   }
 }

@@ -137,6 +137,25 @@ html {
         margin-bottom: var(--bvi-panel-blocks-mobile-gap, #{variables.$panel-blocks-mobile-gap});
       }
 
+      // Настройка сайта: группы видны сразу, как на широком экране, без кнопки «Меню».
+      &.bvi-menu-expanded {
+        .bvi-menu-toggle {
+          display: none;
+        }
+
+        .bvi-menu {
+          display: contents;
+
+          > .bvi-blocks {
+            min-height: auto;
+            padding: 0;
+            overflow: visible;
+            visibility: visible;
+            opacity: 1;
+          }
+        }
+      }
+
       @media (prefers-reduced-motion: reduce) {
         .bvi-menu,
         .bvi-menu > .bvi-blocks {

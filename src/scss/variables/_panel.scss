@@ -21,7 +21,7 @@ $panel-font-family: Arial, sans-serif !default;
 $panel-font-size: 1rem !default;
 /// Внешние размеры и слой панели.
 $panel-padding: .5rem !default;
-$panel-shadow: 0 1.125rem 3rem -.375rem color-mix(in oklch, #676f7b 12%, transparent) !default;
+$panel-shadow: 0 1.125rem 3rem -.375rem rgba(103, 111, 123, .12) !default;
 $panel-z-index: 999999 !default;
 /// Анимация закрепления панели.
 $panel-slide-duration: .25s !default;

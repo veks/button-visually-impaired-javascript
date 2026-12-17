@@ -7,13 +7,17 @@ body {
   .bvi-body {
     &[data-bvi-builtelements='true']:not(.bvi-no-styles) {
       @include mixins.embedded-elements {
-        display: block !important;
+        &:not(.bvi-no-styles, .bvi-no-styles *) {
+          display: block !important;
+        }
       }
     }
 
     &[data-bvi-builtelements='false']:not(.bvi-no-styles) {
       @include mixins.embedded-elements {
-        display: none !important;
+        &:not(.bvi-no-styles, .bvi-no-styles *) {
+          display: none !important;
+        }
       }
     }
   }

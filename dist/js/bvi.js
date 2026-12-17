@@ -1,5 +1,5 @@
 /*!
-  * Button visually impaired - v2.0.0 https://bvi.isvek.ru
+  * Button visually impaired - v2.1.0 https://bvi.isvek.ru
   * Copyright 2014-2026 Oleg Korotenko <bvi@isvek.ru>.
   * Licensed MIT (https://github.com/veks/button-visually-impaired-javascript/blob/master/LICENSE.md)
   */
@@ -961,6 +961,7 @@
     builtElements: false,
     panelFixed: true,
     panelHide: false,
+    panelMenuOpen: false,
     reload: false,
     lang: 'ru-RU',
     copyright: true
@@ -983,6 +984,7 @@
     builtElements: 'boolean',
     panelFixed: 'boolean',
     panelHide: 'boolean',
+    panelMenuOpen: 'boolean',
     reload: 'boolean',
     lang: 'string',
     copyright: 'boolean'
@@ -993,8 +995,8 @@
    * @type {Record<string, string>}
    */
   const DefaultOptions = {
-    target: '',
-    fontSize: '(^[1-9]$|^[1-3][0-9]?$|^39$)',
+    target: '.+',
+    fontSize: '[1-9]|[1-3][0-9]',
     theme: '(white|black|blue|brown|green)',
     images: '(true|false|grayscale)',
     letterSpacing: '(normal|average|big)',
@@ -1005,6 +1007,7 @@
     builtElements: '(true|false)',
     panelFixed: '(true|false)',
     panelHide: '(true|false)',
+    panelMenuOpen: '(true|false)',
     reload: '(true|false)',
     lang: `(${LANGUAGES.join('|')})`,
     copyright: '(true|false)'
@@ -1089,6 +1092,92 @@
   };
 
   /**
+   * Проверяет, является ли значение `undefined`.
+   * @param {*} term - Проверяемое значение.
+   * @returns {boolean} `true`, если значение — `undefined`.
+   */
+  const isUndefined = term => term === undefined;
+
+  /**
+   * Проверяет, есть ли глобальное имя в `globalThis`.
+   *
+   * Прямое обращение к необъявленному имени бросает `ReferenceError`, поэтому смотрим свойство `globalThis`.
+   * @param {string} name - Имя глобальной переменной, например `ResizeObserver`.
+   * @returns {boolean} `true`, если имя объявлено и его значение не `undefined`.
+   */
+  const isGlobalDefined = name => !isUndefined(globalThis[name]);
+
+  /**
+   * Строго проверяет, является ли значение `null`.
+   * @param {*} term - Проверяемое значение.
+   * @returns {boolean} `true`, если значение строго равно `null`.
+   */
+  const isNull = term => term === null;
+
+  /**
+   * Проверяет, что значение не `null` и не `undefined`.
+   * @param {*} value - Проверяемое значение.
+   * @returns {boolean} `true`, если значение определено.
+   */
+  const nonNullable = value => !isNull(value) && !isUndefined(value);
+
+  /**
+   * Проверяет, является ли значение массивом.
+   *
+   * `null` и `undefined` возвращают `false`, как и `Array.isArray`.
+   * @param {*} term - Проверяемое значение.
+   * @returns {boolean} `true`, если значение — массив.
+   */
+  const isArray = term => nonNullable(term) && Array.isArray(term);
+
+  /**
+   * Проверяет, имеет ли значение тип `number`.
+   *
+   * Как и `typeof`, возвращает `true` для `NaN` и `Infinity`. Для конечного числа
+   * используйте `isFiniteNumber()`.
+   * @param {*} term - Проверяемое значение.
+   * @returns {boolean} `true`, если значение — число.
+   */
+  const isNumber = term => typeof term === 'number';
+
+  /**
+   * Проверяет, является ли значение конечным числом. `NaN` и `Infinity` не подходят.
+   * @param {*} term - Проверяемое значение.
+   * @returns {boolean} `true`, если значение — конечное число.
+   */
+  const isFiniteNumber = term => isNumber(term) && Number.isFinite(term);
+
+  /**
+   * Проверяет, является ли значение объектом, кроме `null` и массива.
+   *
+   * Подходят экземпляры классов, `Proxy` и объекты без прототипа.
+   * @param {*} term - Проверяемое значение.
+   * @returns {boolean} `true`, если значение — не-null объект и не массив.
+   */
+  const isObjectLike = term => !isNull(term) && typeof term === 'object' && !isArray(term);
+
+  /**
+   * Проверяет, является ли значение DOM-элементом `Element`.
+   * @param {*} term - Проверяемое значение.
+   * @returns {boolean} `true`, если значение — элемент документа.
+   */
+  const isDomElement = term => nonNullable(term) && isGlobalDefined('Element') && term instanceof globalThis.Element;
+
+  /**
+   * Проверяет, является ли значение строкой.
+   * @param {*} term - Проверяемое значение.
+   * @returns {boolean} `true`, если значение — строка, включая пустую.
+   */
+  const isString = term => typeof term === 'string';
+
+  /**
+   * Проверяет, является ли значение функцией, включая async-функции, генераторы и классы.
+   * @param {*} term - Проверяемое значение.
+   * @returns {boolean} `true`, если значение — функция.
+   */
+  const isFunction = term => typeof term === 'function';
+
+  /**
    * Кандидаты на фокус: окончательно отбираются по tabIndex, доступности и видимости.
    * @type {string}
    */
@@ -1099,7 +1188,7 @@
    * @param {Element} element - Проверяемый элемент.
    * @returns {boolean} Видим ли элемент.
    */
-  const isVisible = element => typeof element.checkVisibility === 'function' ? element.checkVisibility({
+  const isVisible = element => isFunction(element.checkVisibility) ? element.checkVisibility({
     visibilityProperty: true
   }) : element.getClientRects().length > 0;
 
@@ -1167,7 +1256,7 @@
      * @returns {boolean} `true`, если это элемент и он подходит под селектор.
      */
     is(element, selector) {
-      return element instanceof Element && element.matches(selector);
+      return isDomElement(element) && element.matches(selector);
     },
     /**
      * Элементы внутри, на которые можно перейти с клавиатуры: видимые, доступные и с tabIndex ≥ 0.
@@ -1186,10 +1275,10 @@
    * @returns {boolean} Является ли значение DOM-элементом.
    */
   const isElement = object => {
-    if (!object || typeof object !== 'object') {
+    if (!isObjectLike(object) || isUndefined(object.nodeType)) {
       return false;
     }
-    return typeof object.nodeType !== 'undefined';
+    return true;
   };
 
   /**
@@ -1202,7 +1291,7 @@
     if (isElement(object)) {
       return /** @type {Element} */object;
     }
-    return typeof object === 'string' && object.length > 0 ? SelectorEngine.one(object, root) : null;
+    return isString(object) && object.length > 0 ? SelectorEngine.one(object, root) : null;
   };
 
   /**
@@ -1227,7 +1316,7 @@
    * @returns {void}
    */
   const insert = (target, position, content) => {
-    if (typeof content === 'string') {
+    if (isString(content)) {
       target.insertAdjacentHTML(position, content);
     } else {
       target.insertAdjacentElement(position, content);
@@ -1253,7 +1342,7 @@
    * @returns {void}
    */
   const wrapInner = (parent, wrapper, className) => {
-    if (typeof wrapper === 'string') {
+    if (isString(wrapper)) {
       wrapper = createElement(wrapper);
     }
     parent.appendChild(wrapper).className = className;
@@ -1283,7 +1372,7 @@
    * @returns {string} Имя типа в нижнем регистре.
    */
   const toType = obj => {
-    if (obj === null || obj === undefined) {
+    if (isNull(obj) || isUndefined(obj)) {
       return `${obj}`;
     }
     const tag = {}.toString.call(obj).match(/\s([a-z]+)/i);
@@ -1303,14 +1392,14 @@
       const expectedTypes = configTypes[key];
       const value = config[key];
       const valueType = value && isElement(value) ? 'element' : toType(value);
-      if (!new RegExp(expectedTypes).test(valueType)) {
+      if (!new RegExp(`^(?:${expectedTypes})$`).test(valueType)) {
         throw new TypeError(`Bvi console: Опция "${key}" предоставленный тип "${valueType}", ожидаемый тип "${expectedTypes}".`);
       }
     });
     Object.keys(configOptions).forEach(key => {
       const expectedOptions = configOptions[key];
       const value = config[key];
-      if (!new RegExp(expectedOptions).test(value)) {
+      if (expectedOptions && !new RegExp(`^(?:${expectedOptions})$`).test(String(value))) {
         throw new TypeError(`Bvi console: Опция "${key}" параметр "${value}", ожидаемый параметр "${expectedOptions}".`);
       }
     });
@@ -1324,7 +1413,7 @@
    */
   const getObject = (object, callback) => {
     Object.keys(object).forEach(key => {
-      if (typeof callback === 'function') {
+      if (isFunction(callback)) {
         callback(key);
       }
     });
@@ -1338,7 +1427,7 @@
    */
   const getArray = (array, callback) => {
     Array.from(array).forEach(key => {
-      if (typeof callback === 'function') {
+      if (isFunction(callback)) {
         callback(key);
       }
     });
@@ -1566,7 +1655,9 @@
 
   /**
    * @file Утилита доступа к браузерному синтезатору речи.
-   *
+   */
+
+  /**
    * Возвращает браузерный API синтеза речи.
    * @returns {SpeechSynthesis} Экземпляр синтезатора речи.
    */
@@ -1598,13 +1689,13 @@
   };
 
   /**
-   * Сохраняет значение cookie с префиксом `bvi_` на один день.
+   * Сохраняет значение cookie с префиксом `bvi_` на 30 дней.
    * @param {string} name - Имя cookie без префикса.
    * @param {string|number|boolean} [value=''] - Значение, преобразуемое в строку.
    * @returns {void}
    */
   const setCookie = function (name = '', value = '') {
-    const expires = new Date(Date.now() + 24 * 60 * 60 * 1000);
+    const expires = new Date(Date.now() + 30 * 24 * 60 * 60 * 1000);
     document.cookie = `bvi_${name}=${encodeURIComponent(value)};path=/;expires=${expires.toUTCString()};SameSite=Lax`;
   };
 
@@ -1701,7 +1792,7 @@
     }
 
     /**
-     * Удаляет контролы речи и восстанавливает исходный текст.
+     * Снимает подсветку, разворачивает обёртку текста и удаляет кнопки озвучки.
      * @returns {void}
      */
     destroyControls() {
@@ -1753,6 +1844,7 @@
       if (!this.isEnabled()) {
         return;
       }
+      this._restoreHighlightedText(this._playback && this._playback.target);
       this._restoreAllHighlightedText();
       this._cancelSpeech();
       this._startPlayback(String(text), element, echo);
@@ -1781,7 +1873,7 @@
         text: sourceText
       };
       this._playback = playback;
-      chunks.forEach((chunk, index) => {
+      for (const [index, chunk] of chunks.entries()) {
         const utter = this._createUtterance(chunk.text);
         if (target) {
           this._addHighlighting(utter, target, chunk.start, index === chunks.length - 1, playback);
@@ -1791,8 +1883,9 @@
         } catch (error) {
           this._playback = null;
           this._restoreAllHighlightedText();
+          return;
         }
-      });
+      }
     }
 
     /**
@@ -1999,12 +2092,12 @@
      * @returns {boolean} `true`, если браузер — Firefox.
      */
     _needsCancelForPause() {
-      return typeof navigator !== 'undefined' && /firefox/i.test(navigator.userAgent);
+      return isGlobalDefined('navigator') && /firefox/i.test(navigator.userAgent);
     }
 
     /**
-     * Вычисляет позицию продолжения: ближайшая граница слова после последней произнесённой позиции,
-     * чтобы озвучка не начиналась с середины слова.
+     * Возвращает начало слова, на котором остановилась озвучка,
+     * чтобы продолжение не начиналось с середины этого слова.
      * @private
      * @returns {number} Индекс символа в полном тексте блока; `0`, если воспроизведения нет.
      */
@@ -2012,16 +2105,11 @@
       if (!this._playback) {
         return 0;
       }
-      const position = Number(this._playback.position) || 0;
+      const position = Math.max(0, Number(this._playback.position) || 0);
       const text = this._playback.text;
-      if (position <= 0) {
-        return 0;
-      }
-      const nextSpace = text.slice(position).search(/\s/);
-      if (nextSpace < 0) {
-        return position;
-      }
-      return Math.min(position + nextSpace + 1, text.length);
+      const before = text.slice(0, position);
+      const wordStart = before.search(/\S*$/);
+      return wordStart < 0 ? position : wordStart;
     }
 
     /**
@@ -2039,19 +2127,16 @@
       let value = String(text);
       while (value.length > 0) {
         const match = value.match(patternRegex);
-        if (!match) {
+        const raw = match ? match[0] : value.slice(0, chunkLength);
+        const lead = raw.length - raw.trimStart().length;
+        const chunk = raw.trimStart();
+        if (chunk.trim()) {
           chunks.push({
-            start: startOffset + String(text).length - value.length,
-            text: value.slice(0, chunkLength)
+            start: startOffset + String(text).length - value.length + lead,
+            text: chunk
           });
-          value = value.slice(chunkLength);
-          continue;
         }
-        chunks.push({
-          start: startOffset + String(text).length - value.length,
-          text: match[0]
-        });
-        value = value.substring(match[0].length);
+        value = value.slice(raw.length);
       }
       return chunks;
     }
@@ -2064,7 +2149,7 @@
      * @returns {SpeechSynthesisUtterance} Реплика с громкостью, скоростью, тоном, языком и голосом.
      */
     _createUtterance(text) {
-      const utter = new SpeechSynthesisUtterance(text.trim());
+      const utter = new SpeechSynthesisUtterance(text.trimEnd());
       const voices = synth().getVoices();
       const selectedVoice = getCookie('speechVoice');
       utter.volume = 1;
@@ -2100,41 +2185,43 @@
 
     /**
      * Оборачивает каждое слово блока в `span.bvi-speech-word` с границами в `data-bvi-start` и `data-bvi-end`,
-     * чтобы подсвечивать произносимое слово. Исходный HTML сохраняется для восстановления.
+     * чтобы подсвечивать произносимое слово, сохраняя остальные узлы блока.
      * @private
      * @param {HTMLElement} element - Блок с текстом.
      * @returns {HTMLElement} Тот же блок, готовый к подсветке.
      */
     _prepareHighlighting(element) {
-      if (!Manipulator.getData(element, 'originalHtml')) {
-        Manipulator.setData(element, 'originalHtml', element.innerHTML);
+      const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
+      const nodes = [];
+      while (walker.nextNode()) {
+        nodes.push(walker.currentNode);
       }
-      const text = element.textContent;
-      const fragment = document.createDocumentFragment();
-      const tokens = text.match(/\S+|\s+/g) || [];
       let offset = 0;
-      tokens.forEach(token => {
-        if (/^\s+$/.test(token)) {
-          fragment.appendChild(document.createTextNode(token));
-        } else {
-          const word = createElement('span');
-          word.className = 'bvi-speech-word';
-          Manipulator.setData(word, 'start', offset);
-          Manipulator.setData(word, 'end', offset + token.length);
-          word.textContent = token;
-          fragment.appendChild(word);
-        }
-        offset += token.length;
+      nodes.forEach(node => {
+        const fragment = document.createDocumentFragment();
+        const tokens = node.data.match(/\S+|\s+/g) || [];
+        tokens.forEach(token => {
+          if (/^\s+$/.test(token)) {
+            fragment.appendChild(document.createTextNode(token));
+          } else {
+            const word = createElement('span');
+            word.className = 'bvi-speech-word';
+            Manipulator.setData(word, 'start', offset);
+            Manipulator.setData(word, 'end', offset + token.length);
+            word.textContent = token;
+            fragment.appendChild(word);
+          }
+          offset += token.length;
+        });
+        node.replaceWith(fragment);
       });
-      element.innerHTML = '';
-      element.appendChild(fragment);
       Manipulator.addClass(element, 'bvi-highlighting');
       return element;
     }
 
     /**
      * Подписывает реплику на события синтезатора: `onboundary` подсвечивает слово и запоминает позицию,
-     * `onend` последней реплики убирает подсветку. Если границы слов не приходят 700 мс (браузер не даёт их),
+     * `onend` последней реплики убирает подсветку. Если через 700 мс после `onstart` границы слов так и не пришли,
      * включается запасная подсветка блока целиком.
      * @private
      * @param {SpeechSynthesisUtterance} utter - Реплика фрагмента.
@@ -2146,17 +2233,23 @@
      */
     _addHighlighting(utter, element, offset = 0, isLast = false, playback = null) {
       let hasBoundary = false;
-      const fallbackTimer = setTimeout(() => {
-        if (!hasBoundary) {
-          Manipulator.addClass(element, 'bvi-highlighting-fallback');
-        }
-      }, 700);
+      let fallbackTimer = null;
 
       /**
        * Относится ли событие к воспроизведению, которое уже прервали или заменили новым.
        * @returns {boolean} `true`, если событие устарело и его нужно игнорировать.
        */
-      const isStale = () => playback !== null && this._playback !== playback;
+      const isStale = () => !isNull(playback) && this._playback !== playback;
+      utter.onstart = () => {
+        if (isStale()) {
+          return;
+        }
+        fallbackTimer = setTimeout(() => {
+          if (!hasBoundary && !isStale()) {
+            Manipulator.addClass(element, 'bvi-highlighting-fallback');
+          }
+        }, 700);
+      };
       utter.onboundary = event => {
         if (isStale()) {
           return;
@@ -2218,18 +2311,18 @@
     }
 
     /**
-     * Снимает подсветку во всех блоках озвучки и возвращает им исходный HTML.
+     * Снимает подсветку со всех блоков `.bvi-highlighting`.
      * @private
      * @returns {void}
      */
     _restoreAllHighlightedText() {
-      SelectorEngine.all('.bvi-speech-text.bvi-highlighting').forEach(element => {
+      SelectorEngine.all('.bvi-highlighting').forEach(element => {
         this._restoreHighlightedText(element);
       });
     }
 
     /**
-     * Возвращает блоку исходный HTML и убирает классы подсветки.
+     * Убирает классы подсветки и заменяет каждый `span.bvi-speech-word` его текстовыми узлами, затем вызывает `normalize()`.
      * @private
      * @param {HTMLElement|null} element - Блок озвучки; `null` игнорируется.
      * @returns {void}
@@ -2239,11 +2332,10 @@
         return;
       }
       Manipulator.removeClass(element, 'bvi-highlighting', 'bvi-highlighting-fallback');
-      const original = Manipulator.getData(element, 'originalHtml');
-      if (original) {
-        element.innerHTML = original;
-        Manipulator.removeData(element, 'originalHtml');
-      }
+      SelectorEngine.all('.bvi-speech-word', element).forEach(word => {
+        word.replaceWith(...word.childNodes);
+      });
+      element.normalize();
     }
 
     /**
@@ -2263,7 +2355,7 @@
     }
   }
 
-  var version = "2.0.0";
+  var version = "2.1.0";
 
   /**
    * Связывает значения настроек с селекторами кнопок и ключами озвучки.
@@ -2313,10 +2405,12 @@
    * @param {I18n} i18n - Локализатор подписей панели.
    * @param {boolean} [panelHidden=false] - Скрыть панель при создании.
    * @param {boolean} [copyright=true] - Добавить ссылку на проект.
+   * @param {boolean} [menuOpen=false] - Показать группы настроек сразу, без кнопки «Меню».
    * @returns {string} HTML-разметка панели.
    */
-  const getPanelTemplate = (i18n, panelHidden = false, copyright = true) => {
+  const getPanelTemplate = (i18n, panelHidden = false, copyright = true, menuOpen = false) => {
     const panelHide = panelHidden ? ' bvi-panel-hide' : '';
+    const menuExpandedClass = menuOpen ? ' bvi-menu-expanded' : '';
     /**
      * Атрибуты подписи кнопки без текста: `aria-label` и `title` с одним и тем же переводом.
      * @param {string} key - Ключ подписи в словаре.
@@ -2330,7 +2424,7 @@
      */
     const toggle = key => `${label(key)} aria-pressed="false"`;
     return `
-    <div class="bvi-panel${panelHide}" role="region" aria-label="${i18n.text('panelLabel')}">
+    <div class="bvi-panel${panelHide}${menuExpandedClass}" role="region" aria-label="${i18n.text('panelLabel')}">
       <button type="button" class="bvi-link bvi-menu-toggle" data-bvi="menu" aria-expanded="false" aria-controls="bvi-menu">
         <i class="bvi-images bvi-images-bars" aria-hidden="true"></i>
         <span>${i18n.text('menu')}</span>
@@ -2456,7 +2550,7 @@
    * Параметры инициализации плагина.
    * @typedef {Object} BviOptions
    * @property {string} [target='.bvi-open'] - Селектор элементов открытия режима.
-   * @property {number} [fontSize=16] - Базовый размер шрифта.
+   * @property {number} [fontSize=16] - Начальный размер шрифта, от 1 до 39.
    * @property {'white'|'black'|'blue'|'brown'|'green'} [theme='white'] - Цветовая тема.
    * @property {boolean|'grayscale'} [images='grayscale'] - Режим показа изображений.
    * @property {'normal'|'average'|'big'} [letterSpacing='normal'] - Межбуквенный интервал.
@@ -2464,9 +2558,10 @@
    * @property {boolean} [speech=true] - Использовать синтез речи.
    * @property {string} [speechVoice=''] - Идентификатор голоса.
    * @property {'arial'|'times'} [fontFamily='arial'] - Семейство шрифта.
-   * @property {boolean} [builtElements=false] - Стилизовать встроенные элементы.
+   * @property {boolean} [builtElements=false] - Показывать встроенные элементы. `false` скрывает iframe, video и остальные медиа.
    * @property {boolean} [panelFixed=true] - Закреплять панель при прокрутке.
    * @property {boolean} [panelHide=false] - Скрывать панель при запуске.
+   * @property {boolean} [panelMenuOpen=false] - Сразу показать группы настроек и скрыть кнопку «Меню». В cookie не сохраняется.
    * @property {boolean} [reload=false] - Перезагружать страницу при отключении.
    * @property {'ru-RU'|'en-US'|'es-ES'|'de-DE'|'fr-FR'|'pt-BR'|'it-IT'|'tr-TR'|'pl-PL'|'zh-CN'|'ja-JP'} [lang='ru-RU'] - Язык интерфейса.
    * @property {boolean} [copyright=true] - Показывать ссылку на проект.
@@ -2482,6 +2577,13 @@
     ArrowLeft: -1,
     ArrowUp: -1
   };
+
+  /**
+   * Параметры сайта, а не выбора посетителя. Их не пишут в cookie: иначе новая опция
+   * выглядит как неполный набор настроек и выключает уже включённый режим.
+   * @type {Set<string>}
+   */
+  const SITE_OPTIONS = new Set(['panelMenuOpen']);
 
   /**
    * Управляет режимом сайта для слабовидящих: панелью, настройками, DOM и синтезом речи.
@@ -2528,6 +2630,8 @@
         this._remove();
         return;
       }
+      this._eachStoredSetting(key => setCookie(key, getCookie(key)));
+      setCookie('panelActive', true);
       this._set();
       this._renderPanel();
       this._addPanelListeners();
@@ -2599,7 +2703,7 @@
      */
     _observePanelSize() {
       const panel = SelectorEngine.one('.bvi-panel');
-      if (!panel || typeof ResizeObserver === 'undefined') {
+      if (!panel || !isGlobalDefined('ResizeObserver')) {
         return;
       }
       const observer = new ResizeObserver(() => this._syncPanelPlaceholder(panel));
@@ -2657,10 +2761,12 @@
       this._onClick('.bvi-reset', () => {
         this._speech.speak(this._i18n.voice('resetSettings'));
         const config = /** @type {Record<string, string|number|boolean>} */this._config;
-        getObject(config, key => {
+        this._eachStoredSetting(key => {
           this._setSetting(key, config[key]);
         });
         this._setActiveControls();
+        this._speech.mount();
+        this._speech.startStatusTimer();
       });
     }
 
@@ -2691,7 +2797,7 @@
         return;
       }
       const synth = window.speechSynthesis;
-      if (typeof synth.addEventListener === 'function') {
+      if (isFunction(synth.addEventListener)) {
         this._panelListeners.on(synth, 'voiceschanged', this._onVoicesChanged);
       } else {
         synth.onvoiceschanged = this._onVoicesChanged;
@@ -2824,7 +2930,7 @@
     }
 
     /**
-     * Раскрывает или сворачивает группы настроек на узких экранах.
+     * Раскрывает или сворачивает группы настроек по кнопке «Меню». При `panelMenuOpen` эта кнопка скрыта.
      * @private
      * @param {HTMLElement} toggle - Кнопка меню.
      * @returns {void}
@@ -2846,7 +2952,10 @@
      */
     _bindModalOverlay() {
       const modal = SelectorEngine.one('.bvi-modal');
-      this._onClick(modal, (element, event) => {
+      if (!modal) {
+        return;
+      }
+      this._panelListeners.on(modal, 'click', event => {
         if (event.target === modal) {
           this._hideModal();
         }
@@ -2862,7 +2971,8 @@
      * @returns {void}
      */
     _changeFontSize(delta, activeElement, speechKey) {
-      const size = parseFloat(getCookie('fontSize') || '') + delta;
+      const current = parseFloat(getCookie('fontSize') || '');
+      const size = (isFiniteNumber(current) ? current : this._config.fontSize) + delta;
       if (size <= 0 || size >= 40) {
         return;
       }
@@ -2949,8 +3059,9 @@
         return;
       }
       const panelHidden = stringToBoolean(getCookie('panelHide'));
-      insert(bviBody, 'beforebegin', getPanelTemplate(this._i18n, panelHidden, this._config.copyright));
+      insert(bviBody, 'beforebegin', getPanelTemplate(this._i18n, panelHidden, this._config.copyright, this._config.panelMenuOpen));
       insert(bviBody, 'afterbegin', getPanelShowLinkTemplate(this._i18n, panelHidden));
+      this._setAttrDataBviBody('theme', getCookie('theme'));
       this._handlePanelScroll();
     }
 
@@ -2964,7 +3075,7 @@
       if (!panel || !stringToBoolean(getCookie('panelFixed'))) {
         return;
       }
-      const scrollTop = window.pageYOffset !== undefined ? window.pageYOffset : (document.documentElement || document.body.parentNode || document.body).scrollTop;
+      const scrollTop = !isUndefined(window.pageYOffset) ? window.pageYOffset : (document.documentElement || document.body.parentNode || document.body).scrollTop;
       const fixed = scrollTop > 200;
       if (fixed !== Manipulator.hasClass(panel, 'bvi-fixed-top')) {
         if (fixed) {
@@ -3018,7 +3129,7 @@
         Manipulator.addClass(document.body, 'bvi-active');
         wrapInner(document.body, 'div', 'bvi-body');
       }
-      getObject(this._config, key => this._setAttrDataBviBody(key, getCookie(key)));
+      this._eachStoredSetting(key => this._setAttrDataBviBody(key, getCookie(key)));
       getArray(this._elements, element => {
         Manipulator.setStyle(element, 'display', 'none');
       });
@@ -3077,51 +3188,84 @@
      * @returns {void}
      */
     _remove() {
+      const reload = Boolean(SelectorEngine.one('.bvi-body')) && stringToBoolean(getCookie('reload'));
       this._teardown();
-      this._speech.speak(this._i18n.voice('panelOff'));
-      if (stringToBoolean(getCookie('reload'))) {
+      if (!reload) {
+        this._speech.speak(this._i18n.voice('panelOff'));
+      }
+      this._eachStoredSetting(key => removeCookie(key));
+      removeCookie('panelActive');
+      if (reload) {
         document.location.reload();
       }
-      getObject(this._config, key => removeCookie(key));
-      removeCookie('panelActive');
     }
 
     /**
-     * Маркирует изображения для применения специальных стилей.
+     * Помечает изображения классами стилей и подписями, пропускает `.bvi-no-styles`
+     * и повторяет обработку для узлов, добавленных в `.bvi-body` позже.
      * @private
      * @returns {void}
      */
     _images() {
-      SelectorEngine.all('img').forEach(element => {
-        if (!Manipulator.hasClass(element, 'bvi-no-style')) {
-          Manipulator.addClass(element, 'bvi-img');
-        }
+      const body = SelectorEngine.one('.bvi-body');
+      if (!body) {
+        return;
+      }
+      this._processImages(body);
+      const observer = new MutationObserver(records => {
+        records.forEach(record => {
+          record.addedNodes.forEach(node => {
+            if (node.nodeType === Node.ELEMENT_NODE && node.isConnected) {
+              this._processImages(/** @type {Element} */node);
+            }
+          });
+        });
       });
-      this._renderImageCaptions();
-      SelectorEngine.all('.bvi-body *').forEach(element => {
+      observer.observe(body, {
+        childList: true,
+        subtree: true
+      });
+      this._panelListeners.add(() => observer.disconnect());
+    }
+
+    /**
+     * Помечает изображения и фоны внутри элемента. Сам элемент и потомки `.bvi-no-styles` пропускаются.
+     * @private
+     * @param {Element} root - Корень обхода: `.bvi-body` или добавленный узел.
+     * @returns {void}
+     */
+    _processImages(root) {
+      const elements = [root, ...root.querySelectorAll('*')];
+      elements.forEach(element => {
+        if (element.closest('.bvi-no-styles')) {
+          return;
+        }
+        if (element.tagName === 'IMG' && !element.classList.contains('bvi-img')) {
+          Manipulator.addClass(element, 'bvi-img');
+          this._renderImageCaption(element);
+        }
         const style = getComputedStyle(element);
-        const hasBackgroundImage = style.backgroundImage !== 'none' && style.background !== 'none';
-        if (hasBackgroundImage && !Manipulator.hasClass(element, 'bvi-no-style')) {
+        const hasBackgroundImage = style.backgroundImage !== 'none';
+        if (hasBackgroundImage) {
           Manipulator.addClass(element, 'bvi-background-image');
         }
       });
     }
 
     /**
-     * Добавляет подписи к содержательным изображениям. Декоративные (`alt=""`) остаются без подписи.
+     * Добавляет подпись после изображения или его `<picture>`. Декоративное изображение (`alt=""`) остаётся без подписи.
      * @private
+     * @param {Element} image - Элемент `img`.
      * @returns {void}
      */
-    _renderImageCaptions() {
-      SelectorEngine.all('.bvi-body img.bvi-img').forEach(image => {
-        const alt = Manipulator.getAttr(image, 'alt');
-        if (alt !== null && !alt.trim()) {
-          return;
-        }
-        const caption = createElement('span', 'bvi-img-caption');
-        Manipulator.setData(caption, 'caption', alt === null ? this._i18n.text('imageWithoutDescription') : `${this._i18n.text('imageCaption')}: ${alt.trim()}`);
-        insert(image, 'afterend', caption);
-      });
+    _renderImageCaption(image) {
+      const alt = Manipulator.getAttr(image, 'alt');
+      if (!isNull(alt) && !alt.trim()) {
+        return;
+      }
+      const caption = createElement('span', 'bvi-img-caption');
+      Manipulator.setData(caption, 'caption', isNull(alt) ? this._i18n.text('imageWithoutDescription') : `${this._i18n.text('imageCaption')}: ${alt.trim()}`);
+      insert(image.closest('picture') || image, 'afterend', caption);
     }
 
     /**
@@ -3194,7 +3338,7 @@
     _handleArrowKeys(event) {
       const step = ARROW_STEPS[event.key];
       const edge = event.key === 'Home' || event.key === 'End';
-      if (step === undefined && !edge || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) {
+      if (isUndefined(step) && !edge || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) {
         return;
       }
       const current = /** @type {HTMLElement} */event.target;
@@ -3211,7 +3355,7 @@
         return;
       }
       let target = event.key === 'Home' ? 0 : buttons.length - 1;
-      if (step !== undefined) {
+      if (!isUndefined(step)) {
         target = (index + step + buttons.length) % buttons.length;
       }
       event.preventDefault();
@@ -3305,13 +3449,27 @@
     }
 
     /**
-     * Сохраняет исходные значения конфигурации.
+     * Перебирает настройки, которые сохраняются в cookie.
+     * @private
+     * @param {(key: string) => void} callback - Функция для каждого сохраняемого параметра.
+     * @returns {void}
+     */
+    _eachStoredSetting(callback) {
+      getObject(this._config, key => {
+        if (!SITE_OPTIONS.has(key)) {
+          callback(key);
+        }
+      });
+    }
+
+    /**
+     * Записывает в cookie значения конфигурации. Параметры из `SITE_OPTIONS` не записывает.
      * @private
      * @returns {void}
      */
     _saveDefaultSettings() {
       const config = /** @type {Record<string, string|number|boolean>} */this._config;
-      getObject(config, key => setCookie(key, config[key]));
+      this._eachStoredSetting(key => setCookie(key, config[key]));
     }
 
     /**
@@ -3320,8 +3478,8 @@
      * @returns {void}
      */
     _disablePanelIfSettingsAreMissing() {
-      getObject(this._config, key => {
-        if (typeof getCookie(key) === 'undefined') {
+      this._eachStoredSetting(key => {
+        if (isUndefined(getCookie(key))) {
           removeCookie('panelActive');
         }
       });
@@ -3349,7 +3507,7 @@
     }
 
     /**
-     * Устанавливает атрибут `data-bvi-*` на контейнере режима.
+     * Устанавливает атрибут `data-bvi-*` на `.bvi-body`. Для темы то же значение копируется на `.bvi-panel`.
      * @private
      * @param {string} [name=''] - Имя настройки.
      * @param {string|number|boolean} [value=''] - Значение настройки.
@@ -3359,6 +3517,12 @@
       const bviBody = SelectorEngine.one('.bvi-body');
       if (bviBody) {
         Manipulator.setData(bviBody, name, value);
+      }
+      if (name === 'theme') {
+        const panel = SelectorEngine.one('.bvi-panel');
+        if (panel) {
+          Manipulator.setData(panel, name, value);
+        }
       }
     }
 
